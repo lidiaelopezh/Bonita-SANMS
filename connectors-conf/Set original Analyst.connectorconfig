@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connectorconfiguration:ConnectorConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:connectorconfiguration="http://wwww.bonitasoft.org/model/connector/configuration" xmlns:expression="http://www.bonitasoft.org/ns/studio/expression" xmlns:process="http://www.bonitasoft.org/ns/studio/process" definitionId="scripting-groovy-script" version="1.0.1" name="Set original Analyst" modelVersion="7.12.0-004">
+  <parameters key="script">
+    <expression xsi:type="expression:Expression" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+  </parameters>
+  <parameters key="variables">
+    <expression xsi:type="expression:Expression" returnType="java.util.List" returnTypeFixed="true"/>
+  </parameters>
+  <parameters key="fakeScriptExpression">
+    <expression xsi:type="expression:Expression" name="asignarAnalistaOriginal()" content="import com.sanms.bonitasanms.Search&#xD;&#xA;&#xD;&#xA;def userId&#xD;&#xA;&#xD;&#xA;if (taskAssigneeId == 0) {&#xD;&#xA;&#x9;userId = administrationAnalyst.getId()&#xD;&#xA;} else {&#xD;&#xA;&#x9;def taskInstance = Search.SearchAHTI(apiAccessor, activityInstanceId, processInstanceId)&#xD;&#xA;&#x9;userId = taskInstance.getExecutedBy()&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;apiAccessor.getProcessAPI().assignUserTask(activityInstanceId, userId)" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+      <referencedElements xsi:type="expression:Expression" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+      <referencedElements xsi:type="expression:Expression" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+      <referencedElements xsi:type="expression:Expression" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+      <referencedElements xsi:type="expression:Expression" name="taskAssigneeId" content="taskAssigneeId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+      <referencedElements xsi:type="process:JavaObjectData" name="administrationAnalyst" className="org.bonitasoft.engine.identity.User">
+        <dataType xsi:type="process:JavaType" href="platform:/resource/bonita-soft-sanms/diagrams/Basic%20Approval%20Flow-1.0.proc#_yzlwZMZdEey1Ntki4RIgrg"/>
+      </referencedElements>
+    </expression>
+  </parameters>
+</connectorconfiguration:ConnectorConfiguration>
