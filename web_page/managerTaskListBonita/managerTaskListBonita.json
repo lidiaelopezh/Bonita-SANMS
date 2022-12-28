@@ -1,9 +1,9 @@
 {
   "modelVersion" : "2.2",
   "previousArtifactVersion" : "2.1",
-  "id" : "adminTaskListBonitaV2",
-  "name" : "adminTaskListBonitaV2",
-  "lastUpdate" : 1672088795121,
+  "id" : "managerTaskListBonita",
+  "name" : "managerTaskListBonita",
+  "lastUpdate" : 1672261036088,
   "rows" : [
     [
       {
@@ -679,7 +679,7 @@
                             },
                             "repeatedCollection" : {
                               "type" : "variable",
-                              "value" : "tasksData.displayedItems"
+                              "value" : "areaTasks"
                             }
                           },
                           "reference" : "bf9e5d97-7611-496b-94a3-843c151afd51",
@@ -2357,7 +2357,7 @@
                                         },
                                         "pageToken" : {
                                           "type" : "constant",
-                                          "value" : "admin-task-details-v2"
+                                          "value" : "manager-task-details"
                                         },
                                         "processName" : {
                                           "type" : "constant"
@@ -2799,7 +2799,7 @@
                             },
                             "repeatedCollection" : {
                               "type" : "variable",
-                              "value" : "tasksData.displayedItems"
+                              "value" : "areaTasks"
                             }
                           },
                           "reference" : "d41da5df-4935-4c98-9352-0a514ac3de0e",
@@ -4477,7 +4477,7 @@
                                         },
                                         "pageToken" : {
                                           "type" : "constant",
-                                          "value" : "admin-task-details-v2"
+                                          "value" : "manager-task-details"
                                         },
                                         "processName" : {
                                           "type" : "constant"
@@ -4544,7 +4544,7 @@
                     },
                     "disabled" : {
                       "type" : "constant",
-                      "value" : false
+                      "value" : true
                     },
                     "title" : {
                       "type" : "interpolation",
@@ -7035,6 +7035,17 @@
         "    $data.tasksData.refreshAction = [];",
         "    $data.tasksData.displayedItems = [];",
         "}"
+      ],
+      "exposed" : false
+    },
+    "areaTasks" : {
+      "type" : "expression",
+      "value" : [
+        "var displayedCases = $data.tasksData.displayedItems;",
+        "var processMetadata = $data.processMetadata;",
+        "var matches = processMetadata.map(({processInstanceId}) => processInstanceId)",
+        "const tasksCases = displayedCases.filter(displayedCase => matches.includes(displayedCase.id));",
+        "return tasksCases;"
       ],
       "exposed" : false
     }
