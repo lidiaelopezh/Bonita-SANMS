@@ -520,6 +520,18 @@
               <inputTypes>java.lang.String</inputTypes>
             </operator>
           </operations>
+          <operations xmi:type="expression:Operation" xmi:id="_SedY4Iq3Ee2rRrkZmymguA">
+            <leftOperand xmi:type="expression:Expression" xmi:id="_SedY4Yq3Ee2rRrkZmymguA" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_TBVccIq3Ee2rRrkZmymguA" name="processMetadata" dataType="_yzlwZsZdEey1Ntki4RIgrg" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+            </leftOperand>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_SedY4oq3Ee2rRrkZmymguA" name="setOriginArea()" content="import org.bonitasoft.engine.api.IdentityAPI&#xD;&#xA;import org.bonitasoft.engine.identity.UserMembership&#xD;&#xA;import org.bonitasoft.engine.identity.UserMembershipCriterion&#xD;&#xA;import org.bonitasoft.engine.identity.UserNotFoundException&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;IdentityAPI identityAPI = apiAccessor.getIdentityAPI()&#xD;&#xA;def processInitiator = apiAccessor.getProcessAPI().getProcessInstance(processInstanceId).getStartedBy()&#xD;&#xA;List&lt;UserMembership> memberships = identityAPI.getUserMemberships(processInitiator, 0, 1, UserMembershipCriterion.ASSIGNED_DATE_ASC)&#xD;&#xA;&#xD;&#xA;return identityAPI.getGroupByPath(memberships.first().getGroupParentPath()).getDisplayName()&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+              <referencedElements xmi:type="expression:Expression" xmi:id="_MMBJcIrCEe2rRrkZmymguA" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+              <referencedElements xmi:type="expression:Expression" xmi:id="_MMBJcYrCEe2rRrkZmymguA" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+            </rightOperand>
+            <operator xmi:type="expression:Operator" xmi:id="_SedY44q3Ee2rRrkZmymguA" type="JAVA_METHOD" expression="setOriginArea">
+              <inputTypes>java.lang.String</inputTypes>
+            </operator>
+          </operations>
           <loopCondition xmi:type="expression:Expression" xmi:id="_k_RaM3G0Ee2Jafu7fr2s6g" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_k_RaNHG0Ee2Jafu7fr2s6g" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_k_RaNXG0Ee2Jafu7fr2s6g" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -562,6 +574,33 @@
                 <referencedElements xmi:type="definition:Output" xmi:id="_1VVkwCV4Ee2bdfsZpUXzJQ" name="result" type="java.lang.Object"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_ujZNnCTNEe2n8fj5lFSl3w" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_YTVgwIrnEe21-84p7sFm3w" name="Asignar tarea actual" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_YTVgwYrnEe21-84p7sFm3w" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_YTVgwornEe21-84p7sFm3w" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_YTVgw4rnEe21-84p7sFm3w" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_YTVgxIrnEe21-84p7sFm3w" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_YTVgxYrnEe21-84p7sFm3w" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_YTVgxornEe21-84p7sFm3w" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_YTVgx4rnEe21-84p7sFm3w" name="getTaskName()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_E22LgIrqEe21-84p7sFm3w" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_E22ykIrqEe21-84p7sFm3w" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_4p7isIrpEe21-84p7sFm3w">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_4p7isYrpEe21-84p7sFm3w" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_E22ykYrqEe21-84p7sFm3w" name="processMetadata" dataType="_yzlwZsZdEey1Ntki4RIgrg" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_4p7isorpEe21-84p7sFm3w" name="setCurrentTask()" content="result" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="definition:Output" xmi:id="_Vca2oIrqEe21-84p7sFm3w" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_4p7itIrpEe21-84p7sFm3w" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
             </outputs>
           </connectors>
           <connectors xmi:type="process:Connector" xmi:id="_NphPcCV7Ee2bdfsZpUXzJQ" documentation="Asigna al analista original en caso de que la solicitud haya revotado y necesite revisión" name="Asignar al Analista para revisión" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
