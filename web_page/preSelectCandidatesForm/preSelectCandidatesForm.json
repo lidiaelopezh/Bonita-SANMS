@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "preSelectCandidatesForm",
   "name" : "preSelectCandidatesForm",
-  "lastUpdate" : 1675198881461,
+  "lastUpdate" : 1677777774776,
   "rows" : [
     [
       {
@@ -768,6 +768,30 @@
                   "dimension" : {
                     "type" : "constant",
                     "value" : 12
+                  },
+                  "assign" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "url" : {
+                    "type" : "interpolation"
+                  },
+                  "responseStatusCode" : {
+                    "type" : "variable"
+                  },
+                  "dataFromSuccess" : {
+                    "type" : "variable"
+                  },
+                  "closeOnSuccess" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "dataFromError" : {
+                    "type" : "variable"
+                  },
+                  "modalId" : {
+                    "type" : "constant",
+                    "value" : ""
                   }
                 },
                 "reference" : "28abcab4-3ec2-474b-a3e6-763d15a22116",
@@ -962,6 +986,22 @@
     "formOutput" : {
       "type" : "expression",
       "value" : [
+        "var names = [];",
+        "$data.context.cvDocuments_ref.forEach(prevDoc => {",
+        "   names.push(prevDoc.fileName);",
+        "});",
+        "$data.formInput.candidatesForJobInput.forEach(candidate => {",
+        "    var cvName = candidate.cvDocument.filename;",
+        "    var count = 1;",
+        "    while (names.includes(candidate.cvDocument.filename)) {",
+        "        var cvNameSplited = cvName.split(\".\");",
+        "        candidate.cvDocument.filename = cvNameSplited[0] ",
+        "                + \" (\" + count + \").\" + cvNameSplited[1];",
+        "        count++;",
+        "    }",
+        "    names.push(candidate.cvDocument.filename);",
+        "});",
+        "        ",
         "return {",
         "\tcandidatesForJobInput: $data.formInput.candidatesForJobInput",
         "}"
