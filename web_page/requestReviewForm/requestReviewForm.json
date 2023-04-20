@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "requestReviewForm",
   "name" : "requestReviewForm",
-  "lastUpdate" : 1670858587362,
+  "lastUpdate" : 1677707414591,
   "rows" : [
     [
       {
@@ -65,7 +65,16 @@
         "dimension" : {
           "xs" : 12
         },
-        "propertyValues" : { },
+        "propertyValues" : {
+          "cssClasses" : {
+            "type" : "constant",
+            "value" : ""
+          },
+          "hidden" : {
+            "type" : "constant",
+            "value" : false
+          }
+        },
         "reference" : "aae33c74-4f51-4941-a413-46b0e5867bf2",
         "hasValidationError" : false,
         "id" : "pbFormContainer",
@@ -103,7 +112,7 @@
                   },
                   "text" : {
                     "type" : "interpolation",
-                    "value" : "<strong>Validación de Solicitud</strong>"
+                    "value" : "<strong>Solicitud</strong>"
                   },
                   "alignment" : {
                     "type" : "constant",
@@ -343,8 +352,8 @@
                     "value" : ""
                   },
                   "hidden" : {
-                    "type" : "constant",
-                    "value" : false
+                    "type" : "expression",
+                    "value" : "!context.requestDocument_ref"
                   },
                   "repeatedCollection" : {
                     "type" : "variable",
@@ -393,7 +402,7 @@
                   ],
                   [
                     {
-                      "type" : "container",
+                      "type" : "component",
                       "dimension" : {
                         "xs" : 12,
                         "sm" : 12,
@@ -409,56 +418,26 @@
                           "type" : "constant",
                           "value" : false
                         },
-                        "repeatedCollection" : {
+                        "type" : {
+                          "type" : "constant",
+                          "value" : "Process document"
+                        },
+                        "url" : {
+                          "type" : "constant",
+                          "value" : ""
+                        },
+                        "document" : {
                           "type" : "variable",
                           "value" : "context.requestDocument_ref"
+                        },
+                        "showPreview" : {
+                          "type" : "constant",
+                          "value" : false
                         }
                       },
-                      "reference" : "70a5f708-90e9-4939-80e9-d56c201c6df2",
+                      "reference" : "82c7b334-b299-4913-b1f0-18052ee5d103",
                       "hasValidationError" : false,
-                      "id" : "pbContainer",
-                      "rows" : [
-                        [
-                          {
-                            "type" : "component",
-                            "dimension" : {
-                              "xs" : 12,
-                              "sm" : 12,
-                              "md" : 12,
-                              "lg" : 12
-                            },
-                            "propertyValues" : {
-                              "cssClasses" : {
-                                "type" : "constant",
-                                "value" : ""
-                              },
-                              "hidden" : {
-                                "type" : "constant",
-                                "value" : false
-                              },
-                              "type" : {
-                                "type" : "constant",
-                                "value" : "Process document"
-                              },
-                              "url" : {
-                                "type" : "constant",
-                                "value" : ""
-                              },
-                              "document" : {
-                                "type" : "variable",
-                                "value" : "$item"
-                              },
-                              "showPreview" : {
-                                "type" : "constant",
-                                "value" : false
-                              }
-                            },
-                            "reference" : "82c7b334-b299-4913-b1f0-18052ee5d103",
-                            "hasValidationError" : false,
-                            "id" : "pbFileViewer"
-                          }
-                        ]
-                      ]
+                      "id" : "pbFileViewer"
                     }
                   ]
                 ]
@@ -492,7 +471,7 @@
                   },
                   "label" : {
                     "type" : "interpolation",
-                    "value" : "Solicitud aprobada"
+                    "value" : "{{approve_text}}"
                   },
                   "dimension" : {
                     "type" : "constant",
@@ -769,6 +748,15 @@
         "{\r",
         "  \"approved\" : false\r",
         "}"
+      ],
+      "exposed" : false
+    },
+    "approve_text" : {
+      "type" : "expression",
+      "value" : [
+        "if ($data.task.name ==\"Validar reinicio de Solicitud\")",
+        "    return \"¿Reiniciar reclutamiento?\";",
+        "return \"Solicitud aprobada\""
       ],
       "exposed" : false
     }
