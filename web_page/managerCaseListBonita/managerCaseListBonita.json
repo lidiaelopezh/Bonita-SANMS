@@ -3,7 +3,7 @@
   "previousArtifactVersion" : "2.1",
   "id" : "managerCaseListBonita",
   "name" : "managerCaseListBonita",
-  "lastUpdate" : 1675962497340,
+  "lastUpdate" : 1685569920087,
   "rows" : [
     [
       {
@@ -764,7 +764,7 @@
                             },
                             "repeatedCollection" : {
                               "type" : "variable",
-                              "value" : "areaCases()"
+                              "value" : "casesData.displayedItems"
                             }
                           },
                           "reference" : "e0791f72-6d26-4340-b15c-1eceff8f43c6",
@@ -2491,7 +2491,7 @@
                             },
                             "repeatedCollection" : {
                               "type" : "variable",
-                              "value" : "areaCases()"
+                              "value" : "casesData.displayedItems"
                             }
                           },
                           "reference" : "3fb2b0a3-0999-48e4-a8aa-c1e9998a898a",
@@ -3586,7 +3586,7 @@
               },
               "reference" : "2c276e06-8f2b-4991-a31e-260488750935",
               "hasValidationError" : false,
-              "id" : "fragmentLoadMoreV1",
+              "id" : "fragmentLoadMoreV2",
               "binding" : {
                 "displayedItems" : "casesData.displayedItems",
                 "numberOfItemsPerPage" : "openCaseData.numberOfCasesPerPage",
@@ -3597,7 +3597,11 @@
                 "itemsShownMessage" : "\"Casos mostrados\"",
                 "filtersString" : "openCaseData.activeTab && !archivedCaseData.activeTab ? openCaseCtrl.openCasesQueryParameters() : archivedCaseCtrl. archivedCasesQueryParameters()",
                 "callStatusCode" : "casesData.statusCode",
-                "loadingItemsMessage" : "\"Cargando casos\""
+                "loadingItemsMessage" : "\"Cargando casos\"",
+                "areaCases" : "areaCases()",
+                "processMetadata" : "processMetadata",
+                "anthony" : "",
+                "allItemsFromAPI" : ""
               }
             }
           ]
@@ -4444,7 +4448,7 @@
         "    ],",
         "    filters: {",
         "        processDefinitionId: \"\",",
-        "        sortOrder: \"\",",
+        "        sortOrder: \"startDate+DESC\",",
         "        searchValue: \"\",",
         "        caseState: \"\"",
         "    },",
@@ -4573,7 +4577,7 @@
         "    ],",
         "    filters: {",
         "        processDefinitionId: \"\",",
-        "        sortOrder: \"\",",
+        "        sortOrder: \"startDate+DESC\",",
         "        searchValue: \"\",",
         "        caseState: \"\"",
         "    }",
@@ -4711,14 +4715,14 @@
         "    var processMetadata = $data.processMetadata;",
         "    const areaCases = displayedCases.filter(displayedCase => {",
         "        var match = processMetadata.find(x => {",
-        "            return x.processInstanceId == displayedCase.rootCaseId",
-        "        })",
+        "            return x.processInstanceId == displayedCase.rootCaseId;",
+        "        });",
         "        if (match === undefined) return false;",
-        "        Object.assign(displayedCase, match)",
+        "        Object.assign(displayedCase, match);",
         "        return true;",
-        "    })",
+        "    });",
         "    return areaCases;",
-        "}"
+        "};"
       ],
       "exposed" : false
     },
@@ -4727,7 +4731,11 @@
       "value" : [
         "../API/bdm/businessData/com.sanms.bonitasanms.model.ProcessMetadata?q=findByManager&p=0&c=500&f=manager={{session.user_name}}"
       ],
-      "advancedOptions" : { },
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
       "exposed" : false
     },
     "session" : {
