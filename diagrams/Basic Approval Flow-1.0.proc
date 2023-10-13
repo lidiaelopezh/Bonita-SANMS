@@ -61,6 +61,30 @@
               <operator xmi:type="expression:Operator" xmi:id="__-LtTeB5Ee2SsoUbiav1QQ" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_e1vPcN45Ee2PKsQCBI5uPA" name="Crear mensaje de correo" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_e1vPcd45Ee2PKsQCBI5uPA" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_e1vPct45Ee2PKsQCBI5uPA" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_e1vPc945Ee2PKsQCBI5uPA" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_e1vPdN45Ee2PKsQCBI5uPA" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_e1vPdd45Ee2PKsQCBI5uPA" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_e1vPdt45Ee2PKsQCBI5uPA" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_e1vPd945Ee2PKsQCBI5uPA" name="newScript()" content="//(String)&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Seleccionar candidatos para el puesto.&lt;br>&lt;br>&quot;&#xD;&#xA;&#xD;&#xA;def palabra =''&#xD;&#xA;candidatesForJob.eachWithIndex{ candidate,index ->&#xD;&#xA;&#x9;palabra = palabra + &quot;&lt;strong>Candidato: &lt;/strong> ${index+1}&lt;br>&quot;&#xD;&#xA;&#x9;palabra = palabra + &quot;&lt;ul>&quot;&#xD;&#xA;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Nombre: &lt;/strong> ${candidate.name}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Email: &lt;/strong> ${candidate.email}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;palabra = palabra + &quot;&lt;/ul>&quot;&#xD;&#xA;&#x9;palabra = palabra + &quot;&lt;br>&quot;&#xD;&#xA;}&#xD;&#xA;return (String )&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Revisa la solicitud.&lt;br>&lt;br>&quot; + palabra&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_no888GhvEe6gnv6Yse0Y_A" name="candidatesForJob" multiple="true" dataType="_yzlwZsZdEey1Ntki4RIgrg" className="com.sanms.bonitasanms.model.Candidate"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_e1vPeN45Ee2PKsQCBI5uPA">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_e1vPed45Ee2PKsQCBI5uPA" name="msj" content="msj" type="TYPE_VARIABLE">
+                <referencedElements xmi:type="process:Data" xmi:id="_e1vPet45Ee2PKsQCBI5uPA" name="msj" dataType="_yzlwY8ZdEey1Ntki4RIgrg"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_e1vPe945Ee2PKsQCBI5uPA" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_e1vPfN45Ee2PKsQCBI5uPA" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_e1vPfd45Ee2PKsQCBI5uPA" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
           <connectors xmi:type="process:Connector" xmi:id="_dkz2MII7Ee2ijZbShigusg" name="Notificar al Solicitante" definitionId="email" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.2.0">
             <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_dkz2MYI7Ee2ijZbShigusg" definitionId="email" version="1.2.0" modelVersion="7.12.0-004">
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dkz2MoI7Ee2ijZbShigusg" key="smtpHost">
@@ -111,7 +135,13 @@
                 <expression xmi:type="expression:Expression" xmi:id="_dkz2T4I7Ee2ijZbShigusg" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dkz2UII7Ee2ijZbShigusg" key="message">
-                <expression xmi:type="expression:Expression" xmi:id="_dkz2UYI7Ee2ijZbShigusg" name="&lt;pattern-expression>" content="&lt;p>Tienes una tarea pendiente asignada en BonitaSanms.&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true"/>
+                <expression xmi:type="expression:Expression" xmi:id="_dkz2UYI7Ee2ijZbShigusg" name="&lt;pattern-expression>" content="&lt;p>${msj.toString()}&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_x3UOYGhvEe6gnv6Yse0Y_A" name="msj.toString()" content="msj.toString()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                    <referencedElements xmi:type="expression:Expression" xmi:id="_x3UOYWhvEe6gnv6Yse0Y_A" name="msj" content="msj" type="TYPE_VARIABLE">
+                      <referencedElements xmi:type="process:Data" xmi:id="_x3UOYmhvEe6gnv6Yse0Y_A" name="msj" dataType="_yzlwY8ZdEey1Ntki4RIgrg"/>
+                    </referencedElements>
+                  </referencedElements>
+                </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dkz2UoI7Ee2ijZbShigusg" key="headers">
                 <expression xmi:type="expression:TableExpression" xmi:id="_dkz2U4I7Ee2ijZbShigusg"/>
@@ -173,30 +203,6 @@
                 <referencedElements xmi:type="definition:Output" xmi:id="_LHhrXN4sEe2PKsQCBI5uPA" name="result" type="java.lang.Object"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_LHhrXd4sEe2PKsQCBI5uPA" type="ASSIGNMENT"/>
-            </outputs>
-          </connectors>
-          <connectors xmi:type="process:Connector" xmi:id="_e1vPcN45Ee2PKsQCBI5uPA" name="Crear mensaje de correo" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
-            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_e1vPcd45Ee2PKsQCBI5uPA" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_e1vPct45Ee2PKsQCBI5uPA" key="script">
-                <expression xmi:type="expression:Expression" xmi:id="_e1vPc945Ee2PKsQCBI5uPA" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_e1vPdN45Ee2PKsQCBI5uPA" key="variables">
-                <expression xmi:type="expression:Expression" xmi:id="_e1vPdd45Ee2PKsQCBI5uPA" returnType="java.util.List" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_e1vPdt45Ee2PKsQCBI5uPA" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_e1vPd945Ee2PKsQCBI5uPA" name="newScript()" content="//(String)&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Seleccionar candidatos para el puesto.&lt;br>&lt;br>&quot;&#xD;&#xA;&#xD;&#xA;def palabra =''&#xD;&#xA;candidatesForJob.eachWithIndex{ candidate,index ->&#xD;&#xA;&#x9;palabra = palabra + &quot;&lt;strong>Candidato: &lt;/strong> ${index+1}&lt;br>&quot;&#xD;&#xA;&#x9;palabra = palabra + &quot;&lt;ul>&quot;&#xD;&#xA;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Nombre: &lt;/strong> ${candidate.name}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Email: &lt;/strong> ${candidate.email}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;palabra = palabra + &quot;&lt;/ul>&quot;&#xD;&#xA;&#x9;palabra = palabra + &quot;&lt;br>&quot;&#xD;&#xA;}&#xD;&#xA;return (String )&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Revisa la solicitud.&lt;br>&lt;br>&quot; + palabra" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_ICfxIF7uEe61MNFMWyQSRw" name="candidatesForJob" multiple="true" dataType="_yzlwZsZdEey1Ntki4RIgrg" className="com.sanms.bonitasanms.model.Candidate"/>
-                </expression>
-              </parameters>
-            </configuration>
-            <outputs xmi:type="expression:Operation" xmi:id="_e1vPeN45Ee2PKsQCBI5uPA">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_e1vPed45Ee2PKsQCBI5uPA" name="msj" content="msj" type="TYPE_VARIABLE">
-                <referencedElements xmi:type="process:Data" xmi:id="_e1vPet45Ee2PKsQCBI5uPA" name="msj" dataType="_yzlwY8ZdEey1Ntki4RIgrg"/>
-              </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_e1vPe945Ee2PKsQCBI5uPA" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
-                <referencedElements xmi:type="definition:Output" xmi:id="_e1vPfN45Ee2PKsQCBI5uPA" name="result" type="java.lang.Object"/>
-              </rightOperand>
-              <operator xmi:type="expression:Operator" xmi:id="_e1vPfd45Ee2PKsQCBI5uPA" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
           <connectors xmi:type="process:Connector" xmi:id="_X0HWwN-tEe20I_sTLLMWpg" name="Obtener email" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
@@ -1006,6 +1012,30 @@
               <operator xmi:type="expression:Operator" xmi:id="_uQoEvV4gEe65bvWOvspqXg" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_OBspoF4hEe65bvWOvspqXg" name="Crear mensaje de correo" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_OBspoV4hEe65bvWOvspqXg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_OBspol4hEe65bvWOvspqXg" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_OBspo14hEe65bvWOvspqXg" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_OBsppF4hEe65bvWOvspqXg" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_OBsppV4hEe65bvWOvspqXg" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_OBsppl4hEe65bvWOvspqXg" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_OBspp14hEe65bvWOvspqXg" name="newScript()" content="//(String)&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Seleccionar candidatos para el puesto por entrevista.&lt;br>&lt;br>&quot;&#xD;&#xA;&#xD;&#xA;def palabra = ''&#xD;&#xA;def index = 0&#xD;&#xA;candidatesForJob.each{ candidate ->&#xD;&#xA;&#x9;if(candidate.selected == true){&#xD;&#xA;&#x9;&#x9;index = index + 1&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;strong>Candidato: &lt;/strong> ${index}&lt;br>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Nombre: &lt;/strong> ${candidate.name}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Email: &lt;/strong> ${candidate.email}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por CV: &lt;/strong> ${candidate.assessment01}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por Antecedentes: &lt;/strong> ${candidate.assessment02}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;/ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;br>&quot;&#xD;&#xA;&#x9;}&#xD;&#xA;}&#xD;&#xA;candidatesForJob.each { candidate ->&#xD;&#xA;&#x9;if(candidate.selected == false){&#xD;&#xA;&#x9;&#x9;index = index + 1&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;strong>Candidato: &lt;/strong> ${index}&lt;br>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Nombre: &lt;/strong> ${candidate.name}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Email: &lt;/strong> ${candidate.email}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por CV: &lt;/strong> ${candidate.assessment01}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por Antecedentes: &lt;/strong> ${candidate.assessment02}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;/ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;br>&quot;&#xD;&#xA;&#x9;}&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;return (String )&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Revisa la solicitud.&lt;br>&lt;br>&quot; + palabra" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_v0uZoGhxEe6gnv6Yse0Y_A" name="candidatesForJob" multiple="true" dataType="_yzlwZsZdEey1Ntki4RIgrg" className="com.sanms.bonitasanms.model.Candidate"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_OBspqF4hEe65bvWOvspqXg">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_OBspqV4hEe65bvWOvspqXg" name="msj" content="msj" type="TYPE_VARIABLE">
+                <referencedElements xmi:type="process:Data" xmi:id="_OBspql4hEe65bvWOvspqXg" name="msj" dataType="_yzlwY8ZdEey1Ntki4RIgrg"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_OBspq14hEe65bvWOvspqXg" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_OBsprF4hEe65bvWOvspqXg" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_OBsprV4hEe65bvWOvspqXg" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
           <connectors xmi:type="process:Connector" xmi:id="_3O2ugF4hEe65bvWOvspqXg" name="Notificar al Solicitante" definitionId="email" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.2.0">
             <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_3O2ugV4hEe65bvWOvspqXg" definitionId="email" version="1.2.0" modelVersion="7.12.0-004">
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_3O2ugl4hEe65bvWOvspqXg" key="smtpHost">
@@ -1056,7 +1086,13 @@
                 <expression xmi:type="expression:Expression" xmi:id="_3O2un14hEe65bvWOvspqXg" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_3O2uoF4hEe65bvWOvspqXg" key="message">
-                <expression xmi:type="expression:Expression" xmi:id="_3O2uoV4hEe65bvWOvspqXg" name="&lt;pattern-expression>" content="&lt;p>Tienes una tarea pendiente asignada en BonitaSanms.&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true"/>
+                <expression xmi:type="expression:Expression" xmi:id="_3O2uoV4hEe65bvWOvspqXg" name="&lt;pattern-expression>" content="&lt;p>${msj.toString()}&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_YfwTwGhwEe6gnv6Yse0Y_A" name="msj.toString()" content="msj.toString()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                    <referencedElements xmi:type="expression:Expression" xmi:id="_YfwTwWhwEe6gnv6Yse0Y_A" name="msj" content="msj" type="TYPE_VARIABLE">
+                      <referencedElements xmi:type="process:Data" xmi:id="_YfwTwmhwEe6gnv6Yse0Y_A" name="msj" dataType="_yzlwY8ZdEey1Ntki4RIgrg"/>
+                    </referencedElements>
+                  </referencedElements>
+                </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_3O2uol4hEe65bvWOvspqXg" key="headers">
                 <expression xmi:type="expression:TableExpression" xmi:id="_3O2uo14hEe65bvWOvspqXg"/>
@@ -1118,30 +1154,6 @@
                 <referencedElements xmi:type="definition:Output" xmi:id="__BidLF4gEe65bvWOvspqXg" name="result" type="java.lang.Object"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="__BidLV4gEe65bvWOvspqXg" type="ASSIGNMENT"/>
-            </outputs>
-          </connectors>
-          <connectors xmi:type="process:Connector" xmi:id="_OBspoF4hEe65bvWOvspqXg" name="Crear mensaje de correo" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
-            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_OBspoV4hEe65bvWOvspqXg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_OBspol4hEe65bvWOvspqXg" key="script">
-                <expression xmi:type="expression:Expression" xmi:id="_OBspo14hEe65bvWOvspqXg" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_OBsppF4hEe65bvWOvspqXg" key="variables">
-                <expression xmi:type="expression:Expression" xmi:id="_OBsppV4hEe65bvWOvspqXg" returnType="java.util.List" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_OBsppl4hEe65bvWOvspqXg" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_OBspp14hEe65bvWOvspqXg" name="newScript()" content="//(String)&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Seleccionar candidatos para el puesto por entrevista.&lt;br>&lt;br>&quot;&#xD;&#xA;&#xD;&#xA;def palabra = ''&#xD;&#xA;def index = 0&#xD;&#xA;candidatesForJob.each{ candidate ->&#xD;&#xA;&#x9;if(candidate.selected == true){&#xD;&#xA;&#x9;&#x9;index = index + 1&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;strong>Candidato: &lt;/strong> ${index}&lt;br>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Nombre: &lt;/strong> ${candidate.name}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Email: &lt;/strong> ${candidate.email}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por CV: &lt;/strong> ${candidate.assessment01}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por Antecedentes: &lt;/strong> ${candidate.assessment02}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;/ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;br>&quot;&#xD;&#xA;&#x9;}&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;return (String )&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Revisa la solicitud.&lt;br>&lt;br>&quot; + palabra" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_Vj3IYGOkEe6AQZCWcbomhQ" name="candidatesForJob" multiple="true" dataType="_yzlwZsZdEey1Ntki4RIgrg" className="com.sanms.bonitasanms.model.Candidate"/>
-                </expression>
-              </parameters>
-            </configuration>
-            <outputs xmi:type="expression:Operation" xmi:id="_OBspqF4hEe65bvWOvspqXg">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_OBspqV4hEe65bvWOvspqXg" name="msj" content="msj" type="TYPE_VARIABLE">
-                <referencedElements xmi:type="process:Data" xmi:id="_OBspql4hEe65bvWOvspqXg" name="msj" dataType="_yzlwY8ZdEey1Ntki4RIgrg"/>
-              </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_OBspq14hEe65bvWOvspqXg" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
-                <referencedElements xmi:type="definition:Output" xmi:id="_OBsprF4hEe65bvWOvspqXg" name="result" type="java.lang.Object"/>
-              </rightOperand>
-              <operator xmi:type="expression:Operator" xmi:id="_OBsprV4hEe65bvWOvspqXg" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
           <connectors xmi:type="process:Connector" xmi:id="_UhHkIF4hEe65bvWOvspqXg" name="Obtener email" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
@@ -1362,9 +1374,8 @@
                 <expression xmi:type="expression:Expression" xmi:id="_aX-kVYIvEe2ijZbShigusg" content="" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_aX-kVoIvEe2ijZbShigusg" key="to">
-                <expression xmi:type="expression:Expression" xmi:id="_aX-kV4IvEe2ijZbShigusg" name="to()" content="import com.sanms.bonitasanms.BonitaLogger;&#xD;&#xA;//&quot;syo.test.sanms@gmail.com,rodrigoqp0722@gmail.com&quot;&#xD;&#xA;&#xD;&#xA;//apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()&#xD;&#xA;&#xD;&#xA;def emails = &quot;&quot;&#xD;&#xA;// Obtener IDs de usuarios involucrados en la tarea&#xD;&#xA;def userList = apiAccessor.getProcessAPI().getAssignedUsers(taskId, 0, 5) // Ajusta el límite según tus necesidades&#xD;&#xA;&#xD;&#xA;// Iterar a través de los IDs de usuarios y obtener sus correos electrónicos&#xD;&#xA;userList.each { userId ->&#xD;&#xA;&#x9;def contactData = apiAccessor.getIdentityAPI().getUserContactData(userId, false)&#xD;&#xA;&#x9;if (contactData) {&#xD;&#xA;&#x9;&#x9;def correo = contactData.getEmail()&#xD;&#xA;&#x9;&#x9;BonitaLogger.LogInfo(BonitaLogger.GROOVY, correo)&#xD;&#xA;&#x9;&#x9;if (correo) {&#xD;&#xA;&#x9;&#x9;&#x9;emails = emails + correo + &quot;,&quot;&#xD;&#xA;&#x9;&#x9;}&#xD;&#xA;&#x9;}&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;return emails" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_wacpIGPMEe6AQZCWcbomhQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="process:Data" xmi:id="_wadQMGPMEe6AQZCWcbomhQ" name="taskId" dataType="_yzlwYcZdEey1Ntki4RIgrg"/>
+                <expression xmi:type="expression:Expression" xmi:id="_aX-kV4IvEe2ijZbShigusg" name="to()" content="import com.sanms.bonitasanms.BonitaLogger;&#xD;&#xA;&#xD;&#xA;// Obtener el ID del grupo en tu organización (reemplaza 'nombreDelGrupo' con el nombre de tu grupo)&#xD;&#xA;def groupName = 'admi_ana'&#xD;&#xA;def groupId = apiAccessor.getIdentityAPI().getGroupByPath(&quot;/sanms/admi/${groupName}&quot;).id&#xD;&#xA;&#xD;&#xA;// Obtener la lista de usuarios en el grupo&#xD;&#xA;def usersInGroup = apiAccessor.getIdentityAPI().getUserMembershipsByGroup(groupId, 0, 10)&#xD;&#xA;&#xD;&#xA;// Crear una lista para almacenar los nombres de usuario&#xD;&#xA;def emails = &quot;&quot;&#xD;&#xA;&#xD;&#xA;usersInGroup.each { user ->&#xD;&#xA;&#x9;//BUSCA EL VERDADERO ID DEL USUARIO POR SU NOMBRE&#xD;&#xA;&#x9;def user_id = apiAccessor.getIdentityAPI().getUserByUserName(user.username)&#xD;&#xA;&#x9;//SE EXTRAE EL EMAIL&#xD;&#xA;&#x9;def user_email = apiAccessor.getIdentityAPI().getUserWithProfessionalDetails(user_id.id).getContactData().getEmail()&#xD;&#xA;&#x9;//BonitaLogger.LogInfo(BonitaLogger.GROOVY, &quot;user_email: &quot; + user_email)&#xD;&#xA;&#x9;//Se Concatena los emails&#xD;&#xA;&#x9;emails = emails + user_email + &quot;,&quot;&#xD;&#xA;}&#xD;&#xA;//return &quot;syo.test.sanms@gmail.com,rodrigoqp0722@gmail.com,&quot;&#xD;&#xA;return emails" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_rT4SMGhREe6rSYo36qKkWQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_aX-kWIIvEe2ijZbShigusg" key="bcc">
@@ -1477,9 +1488,8 @@
                 <expression xmi:type="expression:Expression" xmi:id="_dyljZd7IEe2vNvmEHEU5Xg" returnType="java.util.List" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dyljZt7IEe2vNvmEHEU5Xg" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_dyljZ97IEe2vNvmEHEU5Xg" name="newScript()" content="//&quot;syo.test.sanms@gmail.com&quot;&#xD;&#xA;apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_S-usoGO5Ee6AQZCWcbomhQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_S-usoWO5Ee6AQZCWcbomhQ" name="taskAssigneeId" content="taskAssigneeId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <expression xmi:type="expression:Expression" xmi:id="_dyljZ97IEe2vNvmEHEU5Xg" name="newScript()" content="//&quot;syo.test.sanms@gmail.com&quot;&#xD;&#xA;//apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()&#xD;&#xA;//--------------------------------------------------------------------------------&#xD;&#xA;import com.sanms.bonitasanms.BonitaLogger;&#xD;&#xA;&#xD;&#xA;// Obtener el ID del grupo en tu organización (reemplaza 'nombreDelGrupo' con el nombre de tu grupo)&#xD;&#xA;def groupName = 'admi_ana'&#xD;&#xA;def groupId = apiAccessor.getIdentityAPI().getGroupByPath(&quot;/sanms/admi/${groupName}&quot;).id&#xD;&#xA;&#xD;&#xA;// Obtener la lista de usuarios en el grupo&#xD;&#xA;def usersInGroup = apiAccessor.getIdentityAPI().getUserMembershipsByGroup(groupId, 0, 10)&#xD;&#xA;&#xD;&#xA;// Crear una lista para almacenar los nombres de usuario&#xD;&#xA;def emails = &quot;&quot;&#xD;&#xA;&#xD;&#xA;usersInGroup.each { user ->&#xD;&#xA;&#x9;//BUSCA EL VERDADERO ID DEL USUARIO POR SU NOMBRE&#xD;&#xA;&#x9;def user_id = apiAccessor.getIdentityAPI().getUserByUserName(user.username)&#xD;&#xA;&#x9;//SE EXTRAE EL EMAIL&#xD;&#xA;&#x9;def user_email = apiAccessor.getIdentityAPI().getUserWithProfessionalDetails(user_id.id).getContactData().getEmail()&#xD;&#xA;&#x9;//BonitaLogger.LogInfo(BonitaLogger.GROOVY, &quot;user_email: &quot; + user_email)&#xD;&#xA;&#x9;//Se Concatena los emails&#xD;&#xA;&#x9;emails = emails + user_email + &quot;,&quot;&#xD;&#xA;}&#xD;&#xA;//return &quot;syo.test.sanms@gmail.com,rodrigoqp0722@gmail.com,&quot;&#xD;&#xA;return emails&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_oR418GhTEe6rSYo36qKkWQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
                 </expression>
               </parameters>
             </configuration>
@@ -1527,7 +1537,7 @@
           </contract>
           <expectedDuration xmi:type="expression:Expression" xmi:id="_yzlJuMZdEey1Ntki4RIgrg" name="" content="" returnType="java.lang.Long" returnTypeFixed="true"/>
         </elements>
-        <elements xmi:type="process:Task" xmi:id="_VGXXgMZwEey1Ntki4RIgrg" name="Reclutar candidatos" outgoing="_g5VzAMf0EeyWo7F2zWlpxw" incoming="_1vLxkMfVEeyWo7F2zWlpxw _lefiAMdsEeyIHK9xeg9KaA _NkuOUFyjEe6We9Yef5DpZQ" overrideActorsOfTheLane="false">
+        <elements xmi:type="process:Task" xmi:id="_VGXXgMZwEey1Ntki4RIgrg" name="Reclutar candidatos" outgoing="_g5VzAMf0EeyWo7F2zWlpxw" incoming="_1vLxkMfVEeyWo7F2zWlpxw _lefiAMdsEeyIHK9xeg9KaA" overrideActorsOfTheLane="false">
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_NKRqscZwEey1Ntki4RIgrg" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_NKRqsMZwEey1Ntki4RIgrg" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_NKRqssZwEey1Ntki4RIgrg" name="" content="" returnTypeFixed="true"/>
@@ -1556,31 +1566,6 @@
               <operator xmi:type="expression:Operator" xmi:id="_DVISb4rwEe21-84p7sFm3w" type="JAVA_METHOD" expression="setCurrentTask">
                 <inputTypes>java.lang.String</inputTypes>
               </operator>
-            </outputs>
-          </connectors>
-          <connectors xmi:type="process:Connector" xmi:id="_qP-yUB8UEe2GMeAQSoxmew" documentation="Asigna al analista que evaluó la solicitud originalmente si es que no ha liberado la tarea." name="Asignar Analista para reclutamiento" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
-            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_qP-yUR8UEe2GMeAQSoxmew" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_qP-yUh8UEe2GMeAQSoxmew" key="script">
-                <expression xmi:type="expression:Expression" xmi:id="_qP-yUx8UEe2GMeAQSoxmew" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_qP-yVB8UEe2GMeAQSoxmew" key="variables">
-                <expression xmi:type="expression:Expression" xmi:id="_qP-yVR8UEe2GMeAQSoxmew" returnType="java.util.List" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_qP-yVh8UEe2GMeAQSoxmew" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_qP-yVx8UEe2GMeAQSoxmew" name="asignarAnalistaOriginal()" content="import com.sanms.bonitasanms.Search&#xD;&#xA;import com.sanms.bonitasanms.BonitaLogger;&#xD;&#xA;&#xD;&#xA;def userId&#xD;&#xA;&#xD;&#xA;if (taskAssigneeId == 0) {&#xD;&#xA;&#x9;userId = administrationAnalyst.getId()&#xD;&#xA;}/* else {&#xD;&#xA;&#x9;def taskInstance = Search.SearchAHTI(apiAccessor, activityInstanceId, processInstanceId)&#xD;&#xA;&#x9;userId = taskInstance.getExecutedBy()&#xD;&#xA;}*/&#xD;&#xA;&#xD;&#xA;BonitaLogger.LogInfo(BonitaLogger.GROOVY, &quot;Mensaje de Prueba&quot;)&#xD;&#xA;apiAccessor.getProcessAPI().assignUserTask(activityInstanceId, userId)" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_MzgxQNrlEe2WT5DHCQcaiQ" name="administrationAnalyst" dataType="_yzlwZMZdEey1Ntki4RIgrg" className="org.bonitasoft.engine.identity.User"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_MzgxQdrlEe2WT5DHCQcaiQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_MzgxQtrlEe2WT5DHCQcaiQ" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_MzgxQ9rlEe2WT5DHCQcaiQ" name="taskAssigneeId" content="taskAssigneeId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                </expression>
-              </parameters>
-            </configuration>
-            <outputs xmi:type="expression:Operation" xmi:id="_qP-yWh8UEe2GMeAQSoxmew">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_qP-yWx8UEe2GMeAQSoxmew"/>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_qP-yXB8UEe2GMeAQSoxmew" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
-                <referencedElements xmi:type="definition:Output" xmi:id="_qP-yXR8UEe2GMeAQSoxmew" name="result" type="java.lang.Object"/>
-              </rightOperand>
-              <operator xmi:type="expression:Operator" xmi:id="_qP-yXh8UEe2GMeAQSoxmew" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
           <connectors xmi:type="process:Connector" xmi:id="_ESH74II5Ee2ijZbShigusg" name="Notificar al Analista asignado" definitionId="email" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.2.0">
@@ -1613,9 +1598,8 @@
                 <expression xmi:type="expression:Expression" xmi:id="_ESH79YI5Ee2ijZbShigusg" content="" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_ESH79oI5Ee2ijZbShigusg" key="to">
-                <expression xmi:type="expression:Expression" xmi:id="_ESH794I5Ee2ijZbShigusg" name="to()" content="//'syo.test.sanms@gmail.com'&#xD;&#xA;apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_SSJ14OLVEe2Ds962GJkQXw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_SSLrEOLVEe2Ds962GJkQXw" name="taskAssigneeId" content="taskAssigneeId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <expression xmi:type="expression:Expression" xmi:id="_ESH794I5Ee2ijZbShigusg" name="to()" content="//'syo.test.sanms@gmail.com'&#xD;&#xA;//apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()&#xD;&#xA;&#xD;&#xA;import com.sanms.bonitasanms.BonitaLogger;&#xD;&#xA;&#xD;&#xA;// Obtener el ID del grupo en tu organización (reemplaza 'nombreDelGrupo' con el nombre de tu grupo)&#xD;&#xA;def groupName = 'admi_ana'&#xD;&#xA;def groupId = apiAccessor.getIdentityAPI().getGroupByPath(&quot;/sanms/admi/${groupName}&quot;).id&#xD;&#xA;&#xD;&#xA;// Obtener la lista de usuarios en el grupo&#xD;&#xA;def usersInGroup = apiAccessor.getIdentityAPI().getUserMembershipsByGroup(groupId, 0, 10)&#xD;&#xA;&#xD;&#xA;// Crear una lista para almacenar los nombres de usuario&#xD;&#xA;def emails = &quot;&quot;&#xD;&#xA;&#xD;&#xA;usersInGroup.each { user ->&#xD;&#xA;&#x9;//BUSCA EL VERDADERO ID DEL USUARIO POR SU NOMBRE&#xD;&#xA;&#x9;def user_id = apiAccessor.getIdentityAPI().getUserByUserName(user.username)&#xD;&#xA;&#x9;//SE EXTRAE EL EMAIL&#xD;&#xA;&#x9;def user_email = apiAccessor.getIdentityAPI().getUserWithProfessionalDetails(user_id.id).getContactData().getEmail()&#xD;&#xA;&#x9;//BonitaLogger.LogInfo(BonitaLogger.GROOVY, &quot;user_email: &quot; + user_email)&#xD;&#xA;&#x9;//Se Concatena los emails&#xD;&#xA;&#x9;emails = emails + user_email + &quot;,&quot;&#xD;&#xA;}&#xD;&#xA;//return &quot;syo.test.sanms@gmail.com,rodrigoqp0722@gmail.com,&quot;&#xD;&#xA;return emails" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_uUF64GhREe6rSYo36qKkWQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_ESH7-II5Ee2ijZbShigusg" key="bcc">
@@ -1915,9 +1899,8 @@
                 <expression xmi:type="expression:Expression" xmi:id="_9Qpsxd7IEe2vNvmEHEU5Xg" returnType="java.util.List" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_9Qpsxt7IEe2vNvmEHEU5Xg" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_9Qpsx97IEe2vNvmEHEU5Xg" name="newScript()" content="//'syo.test.sanms@gmail.com'&#xD;&#xA;apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_UfJR4OLVEe2Ds962GJkQXw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_UfJ48OLVEe2Ds962GJkQXw" name="taskAssigneeId" content="taskAssigneeId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <expression xmi:type="expression:Expression" xmi:id="_9Qpsx97IEe2vNvmEHEU5Xg" name="newScript()" content="//'syo.test.sanms@gmail.com'&#xD;&#xA;//apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()&#xD;&#xA;&#xD;&#xA;import com.sanms.bonitasanms.BonitaLogger;&#xD;&#xA;&#xD;&#xA;// Obtener el ID del grupo en tu organización (reemplaza 'nombreDelGrupo' con el nombre de tu grupo)&#xD;&#xA;def groupName = 'admi_ana'&#xD;&#xA;def groupId = apiAccessor.getIdentityAPI().getGroupByPath(&quot;/sanms/admi/${groupName}&quot;).id&#xD;&#xA;&#xD;&#xA;// Obtener la lista de usuarios en el grupo&#xD;&#xA;def usersInGroup = apiAccessor.getIdentityAPI().getUserMembershipsByGroup(groupId, 0, 10)&#xD;&#xA;&#xD;&#xA;// Crear una lista para almacenar los nombres de usuario&#xD;&#xA;def emails = &quot;&quot;&#xD;&#xA;&#xD;&#xA;usersInGroup.each { user ->&#xD;&#xA;&#x9;//BUSCA EL VERDADERO ID DEL USUARIO POR SU NOMBRE&#xD;&#xA;&#x9;def user_id = apiAccessor.getIdentityAPI().getUserByUserName(user.username)&#xD;&#xA;&#x9;//SE EXTRAE EL EMAIL&#xD;&#xA;&#x9;def user_email = apiAccessor.getIdentityAPI().getUserWithProfessionalDetails(user_id.id).getContactData().getEmail()&#xD;&#xA;&#x9;//BonitaLogger.LogInfo(BonitaLogger.GROOVY, &quot;user_email: &quot; + user_email)&#xD;&#xA;&#x9;//Se Concatena los emails&#xD;&#xA;&#x9;emails = emails + user_email + &quot;,&quot;&#xD;&#xA;}&#xD;&#xA;//return &quot;syo.test.sanms@gmail.com,rodrigoqp0722@gmail.com,&quot;&#xD;&#xA;return emails" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_sbl2QGhTEe6rSYo36qKkWQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
                 </expression>
               </parameters>
             </configuration>
@@ -2012,30 +1995,6 @@
               </operator>
             </outputs>
           </connectors>
-          <connectors xmi:type="process:Connector" xmi:id="_sLVyoCoTEe2LCOXFHImgyg" documentation="Asigna al analista que reclutó los candidatos originalmente." name="Asignar Analista para contratación" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
-            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_sLVyoSoTEe2LCOXFHImgyg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_sLVyoioTEe2LCOXFHImgyg" key="script">
-                <expression xmi:type="expression:Expression" xmi:id="_sLVyoyoTEe2LCOXFHImgyg" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_sLVypCoTEe2LCOXFHImgyg" key="variables">
-                <expression xmi:type="expression:Expression" xmi:id="_sLVypSoTEe2LCOXFHImgyg" returnType="java.util.List" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_sLVypioTEe2LCOXFHImgyg" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_sLVypyoTEe2LCOXFHImgyg" name="asignarAnalistaOriginal()" content="apiAccessor.getProcessAPI().assignUserTask(activityInstanceId, administrationAnalyst.getId())" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_ylmgUCoTEe2LCOXFHImgyg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_ylmgUSoTEe2LCOXFHImgyg" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_ylmgUioTEe2LCOXFHImgyg" name="administrationAnalyst" dataType="_yzlwZMZdEey1Ntki4RIgrg" className="org.bonitasoft.engine.identity.User"/>
-                </expression>
-              </parameters>
-            </configuration>
-            <outputs xmi:type="expression:Operation" xmi:id="_sLVyrSoTEe2LCOXFHImgyg">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_sLVyrioTEe2LCOXFHImgyg"/>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_sLVyryoTEe2LCOXFHImgyg" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
-                <referencedElements xmi:type="definition:Output" xmi:id="_sLVysCoTEe2LCOXFHImgyg" name="result" type="java.lang.Object"/>
-              </rightOperand>
-              <operator xmi:type="expression:Operator" xmi:id="_sLVysSoTEe2LCOXFHImgyg" type="ASSIGNMENT"/>
-            </outputs>
-          </connectors>
           <connectors xmi:type="process:Connector" xmi:id="_ptxJwOB6Ee2SsoUbiav1QQ" name="Asignar timer" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
             <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_ptxJweB6Ee2SsoUbiav1QQ" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_ptxJwuB6Ee2SsoUbiav1QQ" key="script">
@@ -2056,6 +2015,30 @@
                 <referencedElements xmi:type="definition:Output" xmi:id="_ptxJzOB6Ee2SsoUbiav1QQ" name="result" type="java.lang.Object"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_ptxJzeB6Ee2SsoUbiav1QQ" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_pk9LMN45Ee2PKsQCBI5uPA" name="Crear mensaje de correo" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_pk9LMd45Ee2PKsQCBI5uPA" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_pk9LMt45Ee2PKsQCBI5uPA" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_pk9LM945Ee2PKsQCBI5uPA" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_pk9LNN45Ee2PKsQCBI5uPA" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_pk9LNd45Ee2PKsQCBI5uPA" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_pk9LNt45Ee2PKsQCBI5uPA" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_pk9LN945Ee2PKsQCBI5uPA" name="newScript()" content="//(String)&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Contratar candidatos finales.&lt;br>&lt;br>&quot;&#xD;&#xA;&#xD;&#xA;def palabra =''&#xD;&#xA;def index = 0&#xD;&#xA;candidatesForJob.each { candidate ->&#xD;&#xA;&#x9;if(candidate.selected == true){&#xD;&#xA;&#x9;&#x9;index = index + 1&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;strong>Candidato: &lt;/strong> ${index}&lt;br>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Nombre: &lt;/strong> ${candidate.name}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Email: &lt;/strong> ${candidate.email}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por CV: &lt;/strong> ${candidate.assessment01}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por Antecedentes: &lt;/strong> ${candidate.assessment02}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por Entrevista: &lt;/strong> ${candidate.assessment03}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;/ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;br>&quot;&#xD;&#xA;&#x9;}&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;candidatesForJob.each { candidate ->&#xD;&#xA;&#x9;if(candidate.selected == false){&#xD;&#xA;&#x9;&#x9;index = index + 1&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;strong>Candidato: &lt;/strong> ${index}&lt;br>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Nombre: &lt;/strong> ${candidate.name}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Email: &lt;/strong> ${candidate.email}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por CV: &lt;/strong> ${candidate.assessment01}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por Antecedentes: &lt;/strong> ${candidate.assessment02}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por Entrevista: &lt;/strong> ${candidate.assessment03}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;/ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;br>&quot;&#xD;&#xA;&#x9;}&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;return (String )&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Revisa la solicitud.&lt;br>&lt;br>&quot; + palabra" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_2o1xwGhxEe6gnv6Yse0Y_A" name="candidatesForJob" multiple="true" dataType="_yzlwZsZdEey1Ntki4RIgrg" className="com.sanms.bonitasanms.model.Candidate"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_pk9LON45Ee2PKsQCBI5uPA">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_pk9LOd45Ee2PKsQCBI5uPA" name="msj" content="msj" type="TYPE_VARIABLE">
+                <referencedElements xmi:type="process:Data" xmi:id="_pk9LOt45Ee2PKsQCBI5uPA" name="msj" dataType="_yzlwY8ZdEey1Ntki4RIgrg"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_pk9LO945Ee2PKsQCBI5uPA" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_pk9LPN45Ee2PKsQCBI5uPA" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_pk9LPd45Ee2PKsQCBI5uPA" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
           <connectors xmi:type="process:Connector" xmi:id="_JmppMII8Ee2ijZbShigusg" name="Notificar al Analista asignado" definitionId="email" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.2.0">
@@ -2088,9 +2071,8 @@
                 <expression xmi:type="expression:Expression" xmi:id="_JmppRYI8Ee2ijZbShigusg" content="" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_JmppRoI8Ee2ijZbShigusg" key="to">
-                <expression xmi:type="expression:Expression" xmi:id="_JmppR4I8Ee2ijZbShigusg" name="to()" content="//'syo.test.sanms@gmail.com'&#xD;&#xA;apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_YgJCIOLVEe2Ds962GJkQXw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_YhqsIOLVEe2Ds962GJkQXw" name="taskAssigneeId" content="taskAssigneeId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <expression xmi:type="expression:Expression" xmi:id="_JmppR4I8Ee2ijZbShigusg" name="to()" content="//'syo.test.sanms@gmail.com'&#xD;&#xA;//apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()&#xD;&#xA;&#xD;&#xA;// Obtener el ID del grupo en tu organización (reemplaza 'nombreDelGrupo' con el nombre de tu grupo)&#xD;&#xA;def groupName = 'admi_ana'&#xD;&#xA;def groupId = apiAccessor.getIdentityAPI().getGroupByPath(&quot;/sanms/admi/${groupName}&quot;).id&#xD;&#xA;&#xD;&#xA;// Obtener la lista de usuarios en el grupo&#xD;&#xA;def usersInGroup = apiAccessor.getIdentityAPI().getUserMembershipsByGroup(groupId, 0, 10)&#xD;&#xA;&#xD;&#xA;// Crear una lista para almacenar los nombres de usuario&#xD;&#xA;def emails = &quot;&quot;&#xD;&#xA;&#xD;&#xA;usersInGroup.each { user ->&#xD;&#xA;&#x9;//BUSCA EL VERDADERO ID DEL USUARIO POR SU NOMBRE&#xD;&#xA;&#x9;def user_id = apiAccessor.getIdentityAPI().getUserByUserName(user.username)&#xD;&#xA;&#x9;//SE EXTRAE EL EMAIL&#xD;&#xA;&#x9;def user_email = apiAccessor.getIdentityAPI().getUserWithProfessionalDetails(user_id.id).getContactData().getEmail()&#xD;&#xA;&#x9;//BonitaLogger.LogInfo(BonitaLogger.GROOVY, &quot;user_email: &quot; + user_email)&#xD;&#xA;&#x9;//Se Concatena los emails&#xD;&#xA;&#x9;emails = emails + user_email + &quot;,&quot;&#xD;&#xA;}&#xD;&#xA;//return &quot;syo.test.sanms@gmail.com,rodrigoqp0722@gmail.com,&quot;&#xD;&#xA;return emails" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_LRLN4GhVEe6rSYo36qKkWQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_JmppSII8Ee2ijZbShigusg" key="bcc">
@@ -2108,7 +2090,13 @@
                 <expression xmi:type="expression:Expression" xmi:id="_JmppT4I8Ee2ijZbShigusg" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_JmppUII8Ee2ijZbShigusg" key="message">
-                <expression xmi:type="expression:Expression" xmi:id="_JmppUYI8Ee2ijZbShigusg" name="&lt;pattern-expression>" content="&lt;p>Tienes una tarea pendiente asignada en BonitaSanms.&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true"/>
+                <expression xmi:type="expression:Expression" xmi:id="_JmppUYI8Ee2ijZbShigusg" name="&lt;pattern-expression>" content="&lt;p>${msj.toString()}&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_bO0iEGhwEe6gnv6Yse0Y_A" name="msj.toString()" content="msj.toString()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                    <referencedElements xmi:type="expression:Expression" xmi:id="_bO0iEWhwEe6gnv6Yse0Y_A" name="msj" content="msj" type="TYPE_VARIABLE">
+                      <referencedElements xmi:type="process:Data" xmi:id="_bO0iEmhwEe6gnv6Yse0Y_A" name="msj" dataType="_yzlwY8ZdEey1Ntki4RIgrg"/>
+                    </referencedElements>
+                  </referencedElements>
+                </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_JmppUoI8Ee2ijZbShigusg" key="headers">
                 <expression xmi:type="expression:TableExpression" xmi:id="_JmppU4I8Ee2ijZbShigusg"/>
@@ -2172,30 +2160,6 @@
               <operator xmi:type="expression:Operator" xmi:id="_R9QNDd4sEe2PKsQCBI5uPA" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
-          <connectors xmi:type="process:Connector" xmi:id="_pk9LMN45Ee2PKsQCBI5uPA" name="Crear mensaje de correo" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
-            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_pk9LMd45Ee2PKsQCBI5uPA" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_pk9LMt45Ee2PKsQCBI5uPA" key="script">
-                <expression xmi:type="expression:Expression" xmi:id="_pk9LM945Ee2PKsQCBI5uPA" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_pk9LNN45Ee2PKsQCBI5uPA" key="variables">
-                <expression xmi:type="expression:Expression" xmi:id="_pk9LNd45Ee2PKsQCBI5uPA" returnType="java.util.List" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_pk9LNt45Ee2PKsQCBI5uPA" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_pk9LN945Ee2PKsQCBI5uPA" name="newScript()" content="//(String)&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Contratar candidatos finales.&lt;br>&lt;br>&quot;&#xD;&#xA;&#xD;&#xA;def palabra =''&#xD;&#xA;def index = 0&#xD;&#xA;candidatesForJob.each { candidate ->&#xD;&#xA;&#x9;if(candidate.selected == true){&#xD;&#xA;&#x9;&#x9;index = index + 1&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;strong>Candidato: &lt;/strong> ${index}&lt;br>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Nombre: &lt;/strong> ${candidate.name}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Email: &lt;/strong> ${candidate.email}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por CV: &lt;/strong> ${candidate.assessment01}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por Antecedentes: &lt;/strong> ${candidate.assessment02}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por Entrevista: &lt;/strong> ${candidate.assessment03}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;/ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;br>&quot;&#xD;&#xA;&#x9;}&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;return (String )&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Revisa la solicitud.&lt;br>&lt;br>&quot; + palabra" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_ZU2twGOkEe6AQZCWcbomhQ" name="candidatesForJob" multiple="true" dataType="_yzlwZsZdEey1Ntki4RIgrg" className="com.sanms.bonitasanms.model.Candidate"/>
-                </expression>
-              </parameters>
-            </configuration>
-            <outputs xmi:type="expression:Operation" xmi:id="_pk9LON45Ee2PKsQCBI5uPA">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_pk9LOd45Ee2PKsQCBI5uPA" name="msj" content="msj" type="TYPE_VARIABLE">
-                <referencedElements xmi:type="process:Data" xmi:id="_pk9LOt45Ee2PKsQCBI5uPA" name="msj" dataType="_yzlwY8ZdEey1Ntki4RIgrg"/>
-              </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_pk9LO945Ee2PKsQCBI5uPA" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
-                <referencedElements xmi:type="definition:Output" xmi:id="_pk9LPN45Ee2PKsQCBI5uPA" name="result" type="java.lang.Object"/>
-              </rightOperand>
-              <operator xmi:type="expression:Operator" xmi:id="_pk9LPd45Ee2PKsQCBI5uPA" type="ASSIGNMENT"/>
-            </outputs>
-          </connectors>
           <connectors xmi:type="process:Connector" xmi:id="_csKDwN-tEe20I_sTLLMWpg" name="Obtener email" definitionId="scripting-groovy-script" event="ON_ENTER" definitionVersion="1.0.1">
             <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_csKDwd-tEe20I_sTLLMWpg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_csKDwt-tEe20I_sTLLMWpg" key="script">
@@ -2205,9 +2169,8 @@
                 <expression xmi:type="expression:Expression" xmi:id="_csKDxd-tEe20I_sTLLMWpg" returnType="java.util.List" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_csKDxt-tEe20I_sTLLMWpg" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_csKDx9-tEe20I_sTLLMWpg" name="newScript()" content="//'syo.test.sanms@gmail.com'&#xD;&#xA;apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_mR1ikGOZEe6AQZCWcbomhQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_mR1ikWOZEe6AQZCWcbomhQ" name="taskAssigneeId" content="taskAssigneeId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <expression xmi:type="expression:Expression" xmi:id="_csKDx9-tEe20I_sTLLMWpg" name="newScript()" content="//'syo.test.sanms@gmail.com'&#xD;&#xA;//apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()&#xD;&#xA;// Obtener el ID del grupo en tu organización (reemplaza 'nombreDelGrupo' con el nombre de tu grupo)&#xD;&#xA;def groupName = 'admi_ana'&#xD;&#xA;def groupId = apiAccessor.getIdentityAPI().getGroupByPath(&quot;/sanms/admi/${groupName}&quot;).id&#xD;&#xA;&#xD;&#xA;// Obtener la lista de usuarios en el grupo&#xD;&#xA;def usersInGroup = apiAccessor.getIdentityAPI().getUserMembershipsByGroup(groupId, 0, 10)&#xD;&#xA;&#xD;&#xA;// Crear una lista para almacenar los nombres de usuario&#xD;&#xA;def emails = &quot;&quot;&#xD;&#xA;&#xD;&#xA;usersInGroup.each { user ->&#xD;&#xA;&#x9;//BUSCA EL VERDADERO ID DEL USUARIO POR SU NOMBRE&#xD;&#xA;&#x9;def user_id = apiAccessor.getIdentityAPI().getUserByUserName(user.username)&#xD;&#xA;&#x9;//SE EXTRAE EL EMAIL&#xD;&#xA;&#x9;def user_email = apiAccessor.getIdentityAPI().getUserWithProfessionalDetails(user_id.id).getContactData().getEmail()&#xD;&#xA;&#x9;//BonitaLogger.LogInfo(BonitaLogger.GROOVY, &quot;user_email: &quot; + user_email)&#xD;&#xA;&#x9;//Se Concatena los emails&#xD;&#xA;&#x9;emails = emails + user_email + &quot;,&quot;&#xD;&#xA;}&#xD;&#xA;//return &quot;syo.test.sanms@gmail.com,rodrigoqp0722@gmail.com,&quot;&#xD;&#xA;return emails" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_OjLKIGhVEe6rSYo36qKkWQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
                 </expression>
               </parameters>
             </configuration>
@@ -2267,7 +2230,7 @@
           </contract>
           <expectedDuration xmi:type="expression:Expression" xmi:id="_Ow5D-8cEEeykeZebE2XhJg" name="" content="" returnType="java.lang.Long" returnTypeFixed="true"/>
         </elements>
-        <elements xmi:type="process:XORGateway" xmi:id="_dmGYUMc-EeyWo7F2zWlpxw" name="Aprobado por el analista?" outgoing="_mIaXoMc-EeyWo7F2zWlpxw _pagzAMdpEeyIHK9xeg9KaA">
+        <elements xmi:type="process:XORGateway" xmi:id="_dmGYUMc-EeyWo7F2zWlpxw" name="Aprobado por el analista?" outgoing="_mIaXoMc-EeyWo7F2zWlpxw _pagzAMdpEeyIHK9xeg9KaA" incoming="_NkuOUFyjEe6We9Yef5DpZQ">
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_c69wocc-EeyWo7F2zWlpxw" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_c69woMc-EeyWo7F2zWlpxw" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_c69wosc-EeyWo7F2zWlpxw" name="" content="" returnTypeFixed="true"/>
@@ -2326,30 +2289,6 @@
               <operator xmi:type="expression:Operator" xmi:id="_-R2pjF1YEe6WI9fDR3Vn0w" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
-          <connectors xmi:type="process:Connector" xmi:id="_8HINUGO5Ee6AQZCWcbomhQ" documentation="Asigna al analista que evaluó la solicitud originalmente si es que no ha liberado la tarea." name="Asignar Analista para reclutamiento" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
-            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_8HINUWO5Ee6AQZCWcbomhQ" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_8HINUmO5Ee6AQZCWcbomhQ" key="script">
-                <expression xmi:type="expression:Expression" xmi:id="_8HINU2O5Ee6AQZCWcbomhQ" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_8HINVGO5Ee6AQZCWcbomhQ" key="variables">
-                <expression xmi:type="expression:Expression" xmi:id="_8HINVWO5Ee6AQZCWcbomhQ" returnType="java.util.List" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_8HINVmO5Ee6AQZCWcbomhQ" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_8HINV2O5Ee6AQZCWcbomhQ" name="asignarAnalistaOriginal()" content="apiAccessor.getProcessAPI().assignUserTask(activityInstanceId, administrationAnalyst.getId())" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_8HINWGO5Ee6AQZCWcbomhQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_8HINWWO5Ee6AQZCWcbomhQ" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_8HINWmO5Ee6AQZCWcbomhQ" name="administrationAnalyst" dataType="_yzlwZMZdEey1Ntki4RIgrg" className="org.bonitasoft.engine.identity.User"/>
-                </expression>
-              </parameters>
-            </configuration>
-            <outputs xmi:type="expression:Operation" xmi:id="_8HINW2O5Ee6AQZCWcbomhQ">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_8HINXGO5Ee6AQZCWcbomhQ"/>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_8HINXWO5Ee6AQZCWcbomhQ" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
-                <referencedElements xmi:type="definition:Output" xmi:id="_8HINXmO5Ee6AQZCWcbomhQ" name="result" type="java.lang.Object"/>
-              </rightOperand>
-              <operator xmi:type="expression:Operator" xmi:id="_8HINX2O5Ee6AQZCWcbomhQ" type="ASSIGNMENT"/>
-            </outputs>
-          </connectors>
           <connectors xmi:type="process:Connector" xmi:id="_z_rPAF4cEe65bvWOvspqXg" name="Asignar timer" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
             <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_z_rPAV4cEe65bvWOvspqXg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_z_rPAl4cEe65bvWOvspqXg" key="script">
@@ -2370,6 +2309,30 @@
                 <referencedElements xmi:type="definition:Output" xmi:id="_z_rPDF4cEe65bvWOvspqXg" name="result" type="java.lang.Object"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_z_rPDV4cEe65bvWOvspqXg" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_0w_sUF4eEe65bvWOvspqXg" name="Crear mensaje de correo" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_0w_sUV4eEe65bvWOvspqXg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_0w_sUl4eEe65bvWOvspqXg" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_0w_sU14eEe65bvWOvspqXg" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_0w_sVF4eEe65bvWOvspqXg" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_0w_sVV4eEe65bvWOvspqXg" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_0w_sVl4eEe65bvWOvspqXg" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_0w_sV14eEe65bvWOvspqXg" name="newScript()" content="//(String)&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Seleccionar candidatos para el puesto por antecedente.&lt;br>&lt;br>&quot;&#xD;&#xA;&#xD;&#xA;def palabra =''&#xD;&#xA;def index = 0&#xD;&#xA;candidatesForJob.each { candidate ->&#xD;&#xA;&#x9;if(candidate.selected == true){&#xD;&#xA;&#x9;&#x9;index = index + 1&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;strong>Candidato: &lt;/strong> ${index}&lt;br>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Nombre: &lt;/strong> ${candidate.name}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Email: &lt;/strong> ${candidate.email}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por CV: &lt;/strong> ${candidate.assessment01}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;/ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;br>&quot;&#xD;&#xA;&#x9;}&#xD;&#xA;}&#xD;&#xA;candidatesForJob.each { candidate ->&#xD;&#xA;&#x9;if(candidate.selected == false){&#xD;&#xA;&#x9;&#x9;index = index + 1&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;strong>Candidato: &lt;/strong> ${index}&lt;br>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Nombre: &lt;/strong> ${candidate.name}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Email: &lt;/strong> ${candidate.email}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por CV: &lt;/strong> ${candidate.assessment01}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;/ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;br>&quot;&#xD;&#xA;&#x9;}&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;return (String )&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Revisa la solicitud.&lt;br>&lt;br>&quot; + palabra" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_kBbxwGhxEe6gnv6Yse0Y_A" name="candidatesForJob" multiple="true" dataType="_yzlwZsZdEey1Ntki4RIgrg" className="com.sanms.bonitasanms.model.Candidate"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_0w_sWF4eEe65bvWOvspqXg">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_0w_sWV4eEe65bvWOvspqXg" name="msj" content="msj" type="TYPE_VARIABLE">
+                <referencedElements xmi:type="process:Data" xmi:id="_0w_sWl4eEe65bvWOvspqXg" name="msj" dataType="_yzlwY8ZdEey1Ntki4RIgrg"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_0w_sW14eEe65bvWOvspqXg" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_0w_sXF4eEe65bvWOvspqXg" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_0w_sXV4eEe65bvWOvspqXg" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
           <connectors xmi:type="process:Connector" xmi:id="_uFBq8F4bEe65bvWOvspqXg" name="Notificar al Analista Asignado" definitionId="email" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.2.0">
@@ -2402,9 +2365,8 @@
                 <expression xmi:type="expression:Expression" xmi:id="_uFBrA14bEe65bvWOvspqXg" content="" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_uFBrBF4bEe65bvWOvspqXg" key="to">
-                <expression xmi:type="expression:Expression" xmi:id="_uFBrBV4bEe65bvWOvspqXg" name="to()" content="//'syo.test.sanms@gmail.com'&#xD;&#xA;&#xD;&#xA;apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_cYjwUGOZEe6AQZCWcbomhQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_cYjwUWOZEe6AQZCWcbomhQ" name="taskAssigneeId" content="taskAssigneeId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <expression xmi:type="expression:Expression" xmi:id="_uFBrBV4bEe65bvWOvspqXg" name="to()" content="//'syo.test.sanms@gmail.com'&#xD;&#xA;//apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()&#xD;&#xA;&#xD;&#xA;import com.sanms.bonitasanms.BonitaLogger;&#xD;&#xA;&#xD;&#xA;// Obtener el ID del grupo en tu organización (reemplaza 'nombreDelGrupo' con el nombre de tu grupo)&#xD;&#xA;def groupName = 'admi_ana'&#xD;&#xA;def groupId = apiAccessor.getIdentityAPI().getGroupByPath(&quot;/sanms/admi/${groupName}&quot;).id&#xD;&#xA;&#xD;&#xA;// Obtener la lista de usuarios en el grupo&#xD;&#xA;def usersInGroup = apiAccessor.getIdentityAPI().getUserMembershipsByGroup(groupId, 0, 10)&#xD;&#xA;&#xD;&#xA;// Crear una lista para almacenar los nombres de usuario&#xD;&#xA;def emails = &quot;&quot;&#xD;&#xA;&#xD;&#xA;usersInGroup.each { user ->&#xD;&#xA;&#x9;//BUSCA EL VERDADERO ID DEL USUARIO POR SU NOMBRE&#xD;&#xA;&#x9;def user_id = apiAccessor.getIdentityAPI().getUserByUserName(user.username)&#xD;&#xA;&#x9;//SE EXTRAE EL EMAIL&#xD;&#xA;&#x9;def user_email = apiAccessor.getIdentityAPI().getUserWithProfessionalDetails(user_id.id).getContactData().getEmail()&#xD;&#xA;&#x9;//BonitaLogger.LogInfo(BonitaLogger.GROOVY, &quot;user_email: &quot; + user_email)&#xD;&#xA;&#x9;//Se Concatena los emails&#xD;&#xA;&#x9;emails = emails + user_email + &quot;,&quot;&#xD;&#xA;}&#xD;&#xA;//return &quot;syo.test.sanms@gmail.com,rodrigoqp0722@gmail.com,&quot;&#xD;&#xA;return emails" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_Hpn4YGhVEe6rSYo36qKkWQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_uFBrCF4bEe65bvWOvspqXg" key="bcc">
@@ -2422,7 +2384,13 @@
                 <expression xmi:type="expression:Expression" xmi:id="_uFBrD14bEe65bvWOvspqXg" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_uFBrEF4bEe65bvWOvspqXg" key="message">
-                <expression xmi:type="expression:Expression" xmi:id="_uFBrEV4bEe65bvWOvspqXg" name="&lt;pattern-expression>" content="&lt;p>Tienes una tarea pendiente asignada en BonitaSanms.&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true"/>
+                <expression xmi:type="expression:Expression" xmi:id="_uFBrEV4bEe65bvWOvspqXg" name="&lt;pattern-expression>" content="&lt;p>${msj.toString()}&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_UfDecGhwEe6gnv6Yse0Y_A" name="msj.toString()" content="msj.toString()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                    <referencedElements xmi:type="expression:Expression" xmi:id="_UfDecWhwEe6gnv6Yse0Y_A" name="msj" content="msj" type="TYPE_VARIABLE">
+                      <referencedElements xmi:type="process:Data" xmi:id="_UfDecmhwEe6gnv6Yse0Y_A" name="msj" dataType="_yzlwY8ZdEey1Ntki4RIgrg"/>
+                    </referencedElements>
+                  </referencedElements>
+                </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_uFBrEl4bEe65bvWOvspqXg" key="headers">
                 <expression xmi:type="expression:TableExpression" xmi:id="_uFBrE14bEe65bvWOvspqXg"/>
@@ -2491,30 +2459,6 @@
               <operator xmi:type="expression:Operator" xmi:id="_MADpbV4eEe65bvWOvspqXg" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
-          <connectors xmi:type="process:Connector" xmi:id="_0w_sUF4eEe65bvWOvspqXg" name="Crear mensaje de correo" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
-            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_0w_sUV4eEe65bvWOvspqXg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_0w_sUl4eEe65bvWOvspqXg" key="script">
-                <expression xmi:type="expression:Expression" xmi:id="_0w_sU14eEe65bvWOvspqXg" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_0w_sVF4eEe65bvWOvspqXg" key="variables">
-                <expression xmi:type="expression:Expression" xmi:id="_0w_sVV4eEe65bvWOvspqXg" returnType="java.util.List" returnTypeFixed="true"/>
-              </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_0w_sVl4eEe65bvWOvspqXg" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_0w_sV14eEe65bvWOvspqXg" name="newScript()" content="//(String)&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Seleccionar candidatos para el puesto por antecedente.&lt;br>&lt;br>&quot;&#xD;&#xA;&#xD;&#xA;def palabra =''&#xD;&#xA;def index = 0&#xD;&#xA;candidatesForJob.each { candidate ->&#xD;&#xA;&#x9;if(candidate.selected == true){&#xD;&#xA;&#x9;&#x9;index = index + 1&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;strong>Candidato: &lt;/strong> ${index}&lt;br>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Nombre: &lt;/strong> ${candidate.name}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Email: &lt;/strong> ${candidate.email}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;li>&lt;strong>Evaluacion por CV: &lt;/strong> ${candidate.assessment01}&lt;br>&lt;/li>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;/ul>&quot;&#xD;&#xA;&#x9;&#x9;palabra = palabra + &quot;&lt;br>&quot;&#xD;&#xA;&#x9;}&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;return (String )&quot;&lt;strong>Tienes una actividad pendiente:&lt;/strong> Revisa la solicitud.&lt;br>&lt;br>&quot; + palabra" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_KyDXYGO_Ee6AQZCWcbomhQ" name="candidatesForJob" multiple="true" dataType="_yzlwZsZdEey1Ntki4RIgrg" className="com.sanms.bonitasanms.model.Candidate"/>
-                </expression>
-              </parameters>
-            </configuration>
-            <outputs xmi:type="expression:Operation" xmi:id="_0w_sWF4eEe65bvWOvspqXg">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_0w_sWV4eEe65bvWOvspqXg" name="msj" content="msj" type="TYPE_VARIABLE">
-                <referencedElements xmi:type="process:Data" xmi:id="_0w_sWl4eEe65bvWOvspqXg" name="msj" dataType="_yzlwY8ZdEey1Ntki4RIgrg"/>
-              </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_0w_sW14eEe65bvWOvspqXg" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
-                <referencedElements xmi:type="definition:Output" xmi:id="_0w_sXF4eEe65bvWOvspqXg" name="result" type="java.lang.Object"/>
-              </rightOperand>
-              <operator xmi:type="expression:Operator" xmi:id="_0w_sXV4eEe65bvWOvspqXg" type="ASSIGNMENT"/>
-            </outputs>
-          </connectors>
           <connectors xmi:type="process:Connector" xmi:id="_Me5sEF4fEe65bvWOvspqXg" name="Obtener email" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
             <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_Me5sEV4fEe65bvWOvspqXg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_Me5sEl4fEe65bvWOvspqXg" key="script">
@@ -2524,9 +2468,8 @@
                 <expression xmi:type="expression:Expression" xmi:id="_Me5sFV4fEe65bvWOvspqXg" returnType="java.util.List" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_Me5sFl4fEe65bvWOvspqXg" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_Me5sF14fEe65bvWOvspqXg" name="newScript()" content="//'syo.test.sanms@gmail.com'&#xD;&#xA;&#xD;&#xA;apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_Me5sGF4fEe65bvWOvspqXg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_Me5sGV4fEe65bvWOvspqXg" name="taskAssigneeId" content="taskAssigneeId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <expression xmi:type="expression:Expression" xmi:id="_Me5sF14fEe65bvWOvspqXg" name="newScript()" content="//'syo.test.sanms@gmail.com'&#xD;&#xA;//apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()&#xD;&#xA;//'syo.test.sanms@gmail.com'&#xD;&#xA;//apiAccessor.getIdentityAPI().getUserContactData(taskAssigneeId, false).getEmail()&#xD;&#xA;&#xD;&#xA;import com.sanms.bonitasanms.BonitaLogger;&#xD;&#xA;&#xD;&#xA;// Obtener el ID del grupo en tu organización (reemplaza 'nombreDelGrupo' con el nombre de tu grupo)&#xD;&#xA;def groupName = 'admi_ana'&#xD;&#xA;def groupId = apiAccessor.getIdentityAPI().getGroupByPath(&quot;/sanms/admi/${groupName}&quot;).id&#xD;&#xA;&#xD;&#xA;// Obtener la lista de usuarios en el grupo&#xD;&#xA;def usersInGroup = apiAccessor.getIdentityAPI().getUserMembershipsByGroup(groupId, 0, 10)&#xD;&#xA;&#xD;&#xA;// Crear una lista para almacenar los nombres de usuario&#xD;&#xA;def emails = &quot;&quot;&#xD;&#xA;&#xD;&#xA;usersInGroup.each { user ->&#xD;&#xA;&#x9;//BUSCA EL VERDADERO ID DEL USUARIO POR SU NOMBRE&#xD;&#xA;&#x9;def user_id = apiAccessor.getIdentityAPI().getUserByUserName(user.username)&#xD;&#xA;&#x9;//SE EXTRAE EL EMAIL&#xD;&#xA;&#x9;def user_email = apiAccessor.getIdentityAPI().getUserWithProfessionalDetails(user_id.id).getContactData().getEmail()&#xD;&#xA;&#x9;//BonitaLogger.LogInfo(BonitaLogger.GROOVY, &quot;user_email: &quot; + user_email)&#xD;&#xA;&#x9;//Se Concatena los emails&#xD;&#xA;&#x9;emails = emails + user_email + &quot;,&quot;&#xD;&#xA;}&#xD;&#xA;//return &quot;syo.test.sanms@gmail.com,rodrigoqp0722@gmail.com,&quot;&#xD;&#xA;return emails" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_BkAlAGhVEe6rSYo36qKkWQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
                 </expression>
               </parameters>
             </configuration>
@@ -3411,7 +3354,7 @@
         <decisionTable xmi:type="decision:DecisionTable" xmi:id="_G_h5Ad4dEe2PKsQCBI5uPA"/>
         <condition xmi:type="expression:Expression" xmi:id="_G_h5At4dEe2PKsQCBI5uPA" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
       </connections>
-      <connections xmi:type="process:SequenceFlow" xmi:id="_NkuOUFyjEe6We9Yef5DpZQ" target="_VGXXgMZwEey1Ntki4RIgrg" source="_yzlJgcZdEey1Ntki4RIgrg">
+      <connections xmi:type="process:SequenceFlow" xmi:id="_NkuOUFyjEe6We9Yef5DpZQ" target="_dmGYUMc-EeyWo7F2zWlpxw" source="_yzlJgcZdEey1Ntki4RIgrg">
         <decisionTable xmi:type="decision:DecisionTable" xmi:id="_Nku1YFyjEe6We9Yef5DpZQ"/>
         <condition xmi:type="expression:Expression" xmi:id="_Nku1YVyjEe6We9Yef5DpZQ" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
       </connections>
@@ -4219,14 +4162,13 @@
       <styles xmi:type="notation:FontStyle" xmi:id="_G_h5BN4dEe2PKsQCBI5uPA" fontName="Segoe UI"/>
       <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_G_h5Bd4dEe2PKsQCBI5uPA" points="[2, 13, -136, -40]$[2, 52, -136, -1]$[121, 52, -17, -1]"/>
     </edges>
-    <edges xmi:type="notation:Connector" xmi:id="_NkvccFyjEe6We9Yef5DpZQ" type="4001" element="_NkuOUFyjEe6We9Yef5DpZQ" source="_yzlwisZdEey1Ntki4RIgrg" target="_VGXXjcZwEey1Ntki4RIgrg" roundedBendpointsRadius="10" routing="Rectilinear">
+    <edges xmi:type="notation:Connector" xmi:id="_NkvccFyjEe6We9Yef5DpZQ" type="4001" element="_NkuOUFyjEe6We9Yef5DpZQ" source="_yzlwisZdEey1Ntki4RIgrg" target="_dmGYVMc-EeyWo7F2zWlpxw" roundedBendpointsRadius="10" routing="Rectilinear">
       <children xmi:type="notation:DecorationNode" xmi:id="_NkwDgFyjEe6We9Yef5DpZQ" type="6001">
         <layoutConstraint xmi:type="notation:Location" xmi:id="_NkwDgVyjEe6We9Yef5DpZQ" y="-10"/>
       </children>
       <styles xmi:type="notation:FontStyle" xmi:id="_NkvccVyjEe6We9Yef5DpZQ" fontName="Segoe UI"/>
       <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_NkvcclyjEe6We9Yef5DpZQ" points="[0, 1, 2, -79]$[0, 60, 2, -20]"/>
       <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_NkzG0FyjEe6We9Yef5DpZQ" id="(0.4879518072289157,0.9879518072289156)"/>
-      <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_kTDFYGO_Ee6AQZCWcbomhQ" id="(0.1724137931034483,0.5205479452054794)"/>
     </edges>
     <edges xmi:type="notation:Connector" xmi:id="_drdEgFynEe6We9Yef5DpZQ" type="4001" element="_drcdcFynEe6We9Yef5DpZQ" source="_CY1n7VynEe6We9Yef5DpZQ" target="_XW5WMFynEe6We9Yef5DpZQ" roundedBendpointsRadius="10" routing="Rectilinear">
       <children xmi:type="notation:DecorationNode" xmi:id="_drdEg1ynEe6We9Yef5DpZQ" type="6001">
@@ -4246,7 +4188,7 @@
     </edges>
     <edges xmi:type="notation:Connector" xmi:id="_udhTg1ynEe6We9Yef5DpZQ" type="4001" element="_udhTgFynEe6We9Yef5DpZQ" source="_XW5WMFynEe6We9Yef5DpZQ" target="_UgZ_7cfSEeyWo7F2zWlpxw" roundedBendpointsRadius="10" routing="Rectilinear">
       <children xmi:type="notation:DecorationNode" xmi:id="_udnaIFynEe6We9Yef5DpZQ" type="6001">
-        <layoutConstraint xmi:type="notation:Location" xmi:id="_udnaIVynEe6We9Yef5DpZQ" y="-10"/>
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_udnaIVynEe6We9Yef5DpZQ" x="48" y="-6"/>
       </children>
       <styles xmi:type="notation:FontStyle" xmi:id="_udhThFynEe6We9Yef5DpZQ" fontName="Segoe UI"/>
       <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_udhThVynEe6We9Yef5DpZQ" points="[-25, -29, 446, 490]$[-25, -514, 446, 5]$[-396, -514, 75, 5]"/>
@@ -4286,7 +4228,7 @@
     </edges>
     <edges xmi:type="notation:Connector" xmi:id="_S8Ics2OaEe6AQZCWcbomhQ" type="4001" element="_S8IcsGOaEe6AQZCWcbomhQ" source="_H5PXBGOaEe6AQZCWcbomhQ" target="_UgZ_7cfSEeyWo7F2zWlpxw" roundedBendpointsRadius="10" routing="Rectilinear">
       <children xmi:type="notation:DecorationNode" xmi:id="_S8IctmOaEe6AQZCWcbomhQ" type="6001">
-        <layoutConstraint xmi:type="notation:Location" xmi:id="_S8Ict2OaEe6AQZCWcbomhQ" y="-10"/>
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_S8Ict2OaEe6AQZCWcbomhQ" x="-198" y="-7"/>
       </children>
       <styles xmi:type="notation:FontStyle" xmi:id="_S8IctGOaEe6AQZCWcbomhQ" fontName="Segoe UI"/>
       <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_S8IctWOaEe6AQZCWcbomhQ" points="[-23, -27, 756, 130]$[-23, -172, 756, -15]$[-704, -172, 75, -15]"/>
