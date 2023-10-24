@@ -74,7 +74,7 @@
         </elements>
       </elements>
       <elements xmi:type="process:Lane" xmi:id="_hiDQkHG5Ee6b185bHjSV4w" name="Analista de Administración" actor="_u5GxQHG5Ee6b185bHjSV4w">
-        <elements xmi:type="process:Task" xmi:id="_y6X_kHG_Ee6b185bHjSV4w" name="Elaborar Documento de Desvinculación" outgoing="_Q9N5YHHGEe6b185bHjSV4w" incoming="_qAj-AHK2Ee60E4vniTa_Ng" overrideActorsOfTheLane="false">
+        <elements xmi:type="process:Task" xmi:id="_y6X_kHG_Ee6b185bHjSV4w" name="Elaborar Documento de Desvinculación" outgoing="_Q9N5YHHGEe6b185bHjSV4w" incoming="_qAj-AHK2Ee60E4vniTa_Ng _iiu0MHHqEe6CltSSisCQPQ" overrideActorsOfTheLane="false">
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_y6X_knG_Ee6b185bHjSV4w" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_y6X_kXG_Ee6b185bHjSV4w" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_y6X_k3G_Ee6b185bHjSV4w" name="" content="" returnTypeFixed="true"/>
@@ -388,7 +388,7 @@
         </elements>
       </elements>
       <elements xmi:type="process:Lane" xmi:id="_hviS8HG5Ee6b185bHjSV4w" name="Gerente de Administración" actor="_waMwkHG5Ee6b185bHjSV4w">
-        <elements xmi:type="process:Task" xmi:id="_RqU3AHHGEe6b185bHjSV4w" name="Aprobar Documento" outgoing="_UoSYwHHNEe6CltSSisCQPQ" incoming="_Q9N5YHHGEe6b185bHjSV4w _iiu0MHHqEe6CltSSisCQPQ" overrideActorsOfTheLane="false">
+        <elements xmi:type="process:Task" xmi:id="_RqU3AHHGEe6b185bHjSV4w" name="Aprobar Documento" outgoing="_UoSYwHHNEe6CltSSisCQPQ" incoming="_Q9N5YHHGEe6b185bHjSV4w" overrideActorsOfTheLane="false">
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_Q9EvcnHGEe6b185bHjSV4w" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_Q9EvcXHGEe6b185bHjSV4w" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_Q9Evc3HGEe6b185bHjSV4w" name="" content="" returnTypeFixed="true"/>
@@ -411,6 +411,15 @@
           <formMapping xmi:type="process:FormMapping" xmi:id="_RqU3CnHGEe6b185bHjSV4w">
             <targetForm xmi:type="expression:Expression" xmi:id="_m1e-cHHMEe6CltSSisCQPQ" name="terminationApproval" content="0a651ace-cc86-4375-a1a3-8dd4742e0bde" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
           </formMapping>
+          <filters xmi:type="process:ActorFilter" xmi:id="__8heAHLBEe60E4vniTa_Ng" name="getGerenteAdministracion" definitionId="bonita-actorfilter-single-user" definitionVersion="1.0.0">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="__8heAXLBEe60E4vniTa_Ng" definitionId="bonita-actorfilter-single-user" version="1.0.0">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__8heAnLBEe60E4vniTa_Ng" key="userId">
+                <expression xmi:type="expression:Expression" xmi:id="__8heA3LBEe60E4vniTa_Ng" name="userId()" content="import org.bonitasoft.engine.search.SearchOptionsBuilder&#xD;&#xA;import org.bonitasoft.engine.search.SearchResult&#xD;&#xA;import org.bonitasoft.engine.identity.User&#xD;&#xA;import org.bonitasoft.engine.identity.UserSearchDescriptor&#xD;&#xA;&#xD;&#xA;def groupId = apiAccessor.getIdentityAPI().getGroupByPath(&quot;/sanms/admi/ga&quot;).getId()&#xD;&#xA;&#xD;&#xA;final SearchOptionsBuilder searchOptionsBuilder = new SearchOptionsBuilder(0, 1)&#xD;&#xA;.filter(UserSearchDescriptor.GROUP_ID, groupId)&#xD;&#xA;&#xD;&#xA;SearchResult&lt;User> searchResult = apiAccessor.identityAPI.searchUsers(searchOptionsBuilder.done())&#xD;&#xA;final List&lt;User> users = searchResult.result&#xD;&#xA;&#xD;&#xA;users.first().getId()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Long" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="__8heBHLBEe60E4vniTa_Ng" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                </expression>
+              </parameters>
+            </configuration>
+          </filters>
           <contract xmi:type="process:Contract" xmi:id="_RqU3CXHGEe6b185bHjSV4w">
             <inputs xmi:type="process:ContractInput" xmi:id="_F-GuMHHLEe6CltSSisCQPQ" name="requestInput" type="COMPLEX" dataReference="request" createMode="false">
               <inputs xmi:type="process:ContractInput" xmi:id="_F-GuMXHLEe6CltSSisCQPQ" name="approved" type="BOOLEAN" createMode="false"/>
@@ -728,7 +737,7 @@
         <decisionTable xmi:type="decision:DecisionTable" xmi:id="_dHcXkXHnEe6CltSSisCQPQ"/>
         <condition xmi:type="expression:Expression" xmi:id="_JcKUMHHxEe6CltSSisCQPQ" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
       </connections>
-      <connections xmi:type="process:SequenceFlow" xmi:id="_iiu0MHHqEe6CltSSisCQPQ" name="No" target="_RqU3AHHGEe6b185bHjSV4w" source="_y3zlMHHqEe6CltSSisCQPQ">
+      <connections xmi:type="process:SequenceFlow" xmi:id="_iiu0MHHqEe6CltSSisCQPQ" name="No" target="_y6X_kHG_Ee6b185bHjSV4w" source="_y3zlMHHqEe6CltSSisCQPQ">
         <decisionTable xmi:type="decision:DecisionTable" xmi:id="_iiu0MXHqEe6CltSSisCQPQ"/>
         <condition xmi:type="expression:Expression" xmi:id="_iiu0MnHqEe6CltSSisCQPQ" name="newScript()" content="request.approved == false " interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Boolean" returnTypeFixed="true">
           <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_87xkgHHqEe6CltSSisCQPQ" name="request" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.TerminationRequest"/>
@@ -996,7 +1005,7 @@
             </children>
             <children xmi:type="notation:Shape" xmi:id="_y3zlNHHqEe6CltSSisCQPQ" type="3008" element="_y3zlMHHqEe6CltSSisCQPQ" fontName="Segoe UI">
               <children xmi:type="notation:DecorationNode" xmi:id="_y3zlNnHqEe6CltSSisCQPQ" type="5026">
-                <layoutConstraint xmi:type="notation:Location" xmi:id="_y3zlN3HqEe6CltSSisCQPQ" y="5"/>
+                <layoutConstraint xmi:type="notation:Location" xmi:id="_y3zlN3HqEe6CltSSisCQPQ" x="75" y="-21"/>
               </children>
               <layoutConstraint xmi:type="notation:Bounds" xmi:id="_y3zlNXHqEe6CltSSisCQPQ" x="230" y="167" width="42" height="42"/>
             </children>
@@ -1088,7 +1097,7 @@
         <layoutConstraint xmi:type="notation:Location" xmi:id="_Q9N5Z3HGEe6b185bHjSV4w" y="-10"/>
       </children>
       <styles xmi:type="notation:FontStyle" xmi:id="_Q9N5ZHHGEe6b185bHjSV4w" fontName="Segoe UI"/>
-      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Q9N5ZXHGEe6b185bHjSV4w" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Q9N5ZXHGEe6b185bHjSV4w" points="[0, 46, 14, -202]$[0, 240, 14, -8]"/>
       <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_FZCiMHHfEe6CltSSisCQPQ" id="(0.46285714285714286,0.09195402298850575)"/>
     </edges>
     <edges xmi:type="notation:Connector" xmi:id="_UoSYw3HNEe6CltSSisCQPQ" type="4001" element="_UoSYwHHNEe6CltSSisCQPQ" source="_RqU3DXHGEe6b185bHjSV4w" target="_y3zlNHHqEe6CltSSisCQPQ" roundedBendpointsRadius="10" routing="Rectilinear">
@@ -1107,7 +1116,7 @@
     </edges>
     <edges xmi:type="notation:Connector" xmi:id="_rSkXUHHYEe6CltSSisCQPQ" type="4001" element="_rSgF4HHYEe6CltSSisCQPQ" source="_y3zlNHHqEe6CltSSisCQPQ" target="_Vynd43HNEe6CltSSisCQPQ" roundedBendpointsRadius="10" routing="Rectilinear">
       <children xmi:type="notation:DecorationNode" xmi:id="_rSkXU3HYEe6CltSSisCQPQ" type="6001">
-        <layoutConstraint xmi:type="notation:Location" xmi:id="_rSkXVHHYEe6CltSSisCQPQ" y="-10"/>
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_rSkXVHHYEe6CltSSisCQPQ" x="-37" y="10"/>
       </children>
       <styles xmi:type="notation:FontStyle" xmi:id="_rSkXUXHYEe6CltSSisCQPQ" fontName="Segoe UI"/>
       <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_rSkXUnHYEe6CltSSisCQPQ" points="[-27, 23, 5, -150]$[-31, 172, 1, -1]"/>
@@ -1158,14 +1167,14 @@
       <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_dHcXmHHnEe6CltSSisCQPQ" id="(0.5116279069767442,0.20930232558139536)"/>
       <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_dHcXmXHnEe6CltSSisCQPQ" id="(0.0,0.4752475247524752)"/>
     </edges>
-    <edges xmi:type="notation:Connector" xmi:id="_ii4lMHHqEe6CltSSisCQPQ" type="4001" element="_iiu0MHHqEe6CltSSisCQPQ" source="_y3zlNHHqEe6CltSSisCQPQ" target="_RqU3DXHGEe6b185bHjSV4w" roundedBendpointsRadius="10" routing="Rectilinear">
+    <edges xmi:type="notation:Connector" xmi:id="_ii4lMHHqEe6CltSSisCQPQ" type="4001" element="_iiu0MHHqEe6CltSSisCQPQ" source="_y3zlNHHqEe6CltSSisCQPQ" target="_y6X_nXG_Ee6b185bHjSV4w" roundedBendpointsRadius="10" routing="Rectilinear">
       <children xmi:type="notation:DecorationNode" xmi:id="_ii4lM3HqEe6CltSSisCQPQ" type="6001">
-        <layoutConstraint xmi:type="notation:Location" xmi:id="_ii4lNHHqEe6CltSSisCQPQ" y="-10"/>
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_ii4lNHHqEe6CltSSisCQPQ" x="-147" y="95"/>
       </children>
       <styles xmi:type="notation:FontStyle" xmi:id="_ii4lMXHqEe6CltSSisCQPQ" fontName="Segoe UI"/>
-      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_ii4lMnHqEe6CltSSisCQPQ" points="[0, -13, -56, 98]$[100, -13, 44, 98]$[100, -117, 44, -6]$[59, -117, 3, -6]"/>
-      <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_ii4lNXHqEe6CltSSisCQPQ" id="(1.0,0.7906976744186046)"/>
-      <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_ii4lNnHqEe6CltSSisCQPQ" id="(0.9828571428571429,0.5632183908045977)"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_ii4lMnHqEe6CltSSisCQPQ" points="[-6, -13, -73, 345]$[-139, -13, -206, 345]$[-139, -398, -206, -40]$[-75, -398, -142, -40]"/>
+      <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_ii4lNXHqEe6CltSSisCQPQ" id="(0.13953488372093023,0.7906976744186046)"/>
+      <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_ii4lNnHqEe6CltSSisCQPQ" id="(0.7675675675675676,0.9340659340659341)"/>
     </edges>
     <edges xmi:type="notation:Connector" xmi:id="_hi5SY3HrEe6CltSSisCQPQ" type="4001" element="_hi5SYHHrEe6CltSSisCQPQ" source="_sAttZHHxEe6CltSSisCQPQ" target="_fHx63XHrEe6CltSSisCQPQ" roundedBendpointsRadius="10" routing="Rectilinear">
       <children xmi:type="notation:DecorationNode" xmi:id="_hi5SZnHrEe6CltSSisCQPQ" type="6001">
