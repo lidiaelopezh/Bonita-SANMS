@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "equimentStatusCheckTest",
   "name" : "equimentStatusCheckTest",
-  "lastUpdate" : 1698095874571,
+  "lastUpdate" : 1698265986643,
   "rows" : [
     [
       {
@@ -151,7 +151,7 @@
                   },
                   "text" : {
                     "type" : "interpolation",
-                    "value" : "Request"
+                    "value" : "<strong>Solicitud"
                   },
                   "alignment" : {
                     "type" : "constant",
@@ -227,11 +227,11 @@
                         },
                         "label" : {
                           "type" : "interpolation",
-                          "value" : "Requester Id"
+                          "value" : "Solicitante"
                         },
                         "text" : {
                           "type" : "interpolation",
-                          "value" : "{{request.requesterId}}"
+                          "value" : "{{requesterName}}"
                         },
                         "alignment" : {
                           "type" : "constant",
@@ -240,107 +240,21 @@
                         "dimension" : {
                           "type" : "constant",
                           "value" : 12
+                        },
+                        "labelPosition" : {
+                          "type" : "constant",
+                          "value" : "top"
+                        },
+                        "labelWidth" : {
+                          "type" : "constant",
+                          "value" : 4
+                        },
+                        "allowHTML" : {
+                          "type" : "constant",
+                          "value" : true
                         }
                       },
                       "reference" : "bba9feee-6513-4404-876c-1a5497970c5d",
-                      "hasValidationError" : false,
-                      "id" : "pbText",
-                      "description" : ""
-                    }
-                  ],
-                  [
-                    {
-                      "type" : "component",
-                      "dimension" : {
-                        "md" : 12,
-                        "sm" : 12,
-                        "xs" : 12,
-                        "lg" : 12
-                      },
-                      "propertyValues" : {
-                        "allowHtml" : {
-                          "type" : "constant",
-                          "value" : true
-                        },
-                        "labelHidden" : {
-                          "type" : "constant",
-                          "value" : false
-                        },
-                        "hidden" : {
-                          "type" : "expression",
-                          "value" : "!request.subject"
-                        },
-                        "cssClasses" : {
-                          "type" : "constant",
-                          "value" : ""
-                        },
-                        "label" : {
-                          "type" : "interpolation",
-                          "value" : "Subject"
-                        },
-                        "text" : {
-                          "type" : "interpolation",
-                          "value" : "{{request.subject}}"
-                        },
-                        "alignment" : {
-                          "type" : "constant",
-                          "value" : "left"
-                        },
-                        "dimension" : {
-                          "type" : "constant",
-                          "value" : 12
-                        }
-                      },
-                      "reference" : "c64b2f24-82e8-4935-90ad-d7500d1b7d12",
-                      "hasValidationError" : false,
-                      "id" : "pbText",
-                      "description" : ""
-                    }
-                  ],
-                  [
-                    {
-                      "type" : "component",
-                      "dimension" : {
-                        "md" : 12,
-                        "sm" : 12,
-                        "xs" : 12,
-                        "lg" : 12
-                      },
-                      "propertyValues" : {
-                        "allowHtml" : {
-                          "type" : "constant",
-                          "value" : true
-                        },
-                        "labelHidden" : {
-                          "type" : "constant",
-                          "value" : false
-                        },
-                        "hidden" : {
-                          "type" : "expression",
-                          "value" : "!request.terminationType"
-                        },
-                        "cssClasses" : {
-                          "type" : "constant",
-                          "value" : ""
-                        },
-                        "label" : {
-                          "type" : "interpolation",
-                          "value" : "Termination Type"
-                        },
-                        "text" : {
-                          "type" : "interpolation",
-                          "value" : "{{request.terminationType}}"
-                        },
-                        "alignment" : {
-                          "type" : "constant",
-                          "value" : "left"
-                        },
-                        "dimension" : {
-                          "type" : "constant",
-                          "value" : 12
-                        }
-                      },
-                      "reference" : "a6b72ba4-3e71-497e-ae09-eaa6eae5737b",
                       "hasValidationError" : false,
                       "id" : "pbText",
                       "description" : ""
@@ -374,11 +288,11 @@
                         },
                         "label" : {
                           "type" : "interpolation",
-                          "value" : "Employee Id"
+                          "value" : "Colaborador a Desvincular"
                         },
                         "text" : {
                           "type" : "interpolation",
-                          "value" : "{{request.employeeId}}"
+                          "value" : "{{employeeName}}"
                         },
                         "alignment" : {
                           "type" : "constant",
@@ -435,7 +349,7 @@
                         },
                         "label" : {
                           "type" : "interpolation",
-                          "value" : "Retrival Date"
+                          "value" : "Fecha de devolución de Equipos y Pertenencias"
                         },
                         "text" : {
                           "type" : "interpolation",
@@ -815,6 +729,36 @@
       "type" : "urlparameter",
       "value" : [
         "id"
+      ],
+      "exposed" : false
+    },
+    "requester" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user/{{request.requesterId}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "requesterName" : {
+      "type" : "expression",
+      "value" : [
+        "return $data.requester.firstname + \" \" + $data.requester.lastname;"
+      ],
+      "exposed" : false
+    },
+    "employee" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user/{{request.employeeId}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "employeeName" : {
+      "type" : "expression",
+      "value" : [
+        "return $data.employee.firstname + \" \" + $data.employee.lastname;"
       ],
       "exposed" : false
     }
