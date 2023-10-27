@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "terminationProcessForm",
   "name" : "terminationProcessForm",
-  "lastUpdate" : 1698245233365,
+  "lastUpdate" : 1698421075747,
   "rows" : [
     [
       {
@@ -545,7 +545,11 @@
       "value" : [
         "../API/system/session/unusedId"
       ],
-      "advancedOptions" : { },
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
       "exposed" : false
     },
     "idManager" : {
@@ -566,12 +570,30 @@
     "user" : {
       "type" : "expression",
       "value" : [
+        "var userSeisiManager = 'malvarez';\r",
+        "//Id Group Manager\r",
+        "var IdGroupManager = $data.apiMembership[0].group_id\r",
+        "console.log(IdGroupManager)\r",
+        "//Si pertenece al /sanms/admi/ga\r",
+        "var objGroupManager = $data.apiGroups.find(function(elemento) {\r",
+        "  return elemento.id === IdGroupManager;\r",
+        "});\r",
+        "console.log(objGroupManager)\r",
+        "\r",
+        "var UserSeisiObject = null\r",
+        "if(objGroupManager.path === \"/sanms/admi/ga\"){\r",
+        "    UserSeisiObject = $data.apiUsers.find(function(elemento) {\r",
+        "        return elemento.userName === userSeisiManager;\r",
+        "    });\r",
+        "}\r",
+        "console.log(UserSeisiObject)\r",
         "var datosFiltrados = $data.apiUsers\r",
         "    .filter(function(objeto) {\r",
-        "        if ($data.idManager === \"32\"){\r",
-        "            return objeto.manager_id ===\"35\";\r",
-        "        }else{\r",
-        "            return objeto.manager_id ===$data.idManager;\r",
+        "        if (UserSeisiObject === null){\r",
+        "            return objeto.manager_id === $data.idManager;\r",
+        "        }\r",
+        "        else{\r",
+        "            return objeto.manager_id === UserSeisiObject.id;   \r",
         "        }\r",
         "    })\r",
         "    .map(function(objetoFiltrado) {\r",
@@ -609,6 +631,26 @@
         "\r",
         "return idEmployee[0]\r"
       ],
+      "exposed" : false
+    },
+    "apiGroups" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/group?p=0&c=50"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "apiMembership" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/membership?p=0&c=10&f=user_id={{apiManager.user_id}}"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
       "exposed" : false
     }
   },
