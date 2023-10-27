@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "CorrectDisconnectionDocument",
   "name" : "CorrectDisconnectionDocument",
-  "lastUpdate" : 1698426370032,
+  "lastUpdate" : 1698444329868,
   "rows" : [
     [
       {
@@ -562,11 +562,11 @@
                         },
                         "labelHidden" : {
                           "type" : "constant",
-                          "value" : true
+                          "value" : false
                         },
                         "label" : {
                           "type" : "interpolation",
-                          "value" : "Default label"
+                          "value" : "Nuevo Documento de Solicitud"
                         },
                         "labelPosition" : {
                           "type" : "constant",
@@ -586,7 +586,7 @@
                         },
                         "value" : {
                           "type" : "variable",
-                          "value" : "context.requestDocument_ref.newValue"
+                          "value" : "context.terminationDoc_ref.newValue"
                         },
                         "errorContent" : {
                           "type" : "variable",
@@ -778,8 +778,18 @@
     "formOutput" : {
       "type" : "expression",
       "value" : [
-        "return {",
+        "if( $data.request && $data.context ){",
         "",
+        "\tvar response = {};",
+        "\tif ($data.context.terminationDoc_ref && $data.context.terminationDoc_ref.newValue) {",
+        "\t    response.terminationDocInput = {",
+        "\t\t    id: $data.context.terminationDoc_ref && $data.context.terminationDoc_ref.id ? $data.context.terminationDoc_ref.id.toString() : null,",
+        "\t\t\tfilename: $data.context.terminationDoc_ref.newValue && $data.context.terminationDoc_ref.newValue.filename ? $data.context.terminationDoc_ref.newValue.filename : null,",
+        "\t\t\ttempPath: $data.context.terminationDoc_ref.newValue && $data.context.terminationDoc_ref.newValue.tempPath ? $data.context.terminationDoc_ref.newValue.tempPath : null,",
+        "\t\t\tcontentType: $data.context.terminationDoc_ref.newValue && $data.context.terminationDoc_ref.newValue.contentType ? $data.context.terminationDoc_ref.newValue.contentType : null",
+        "\t\t}",
+        "    }",
+        "\treturn response;",
         "}"
       ],
       "exposed" : false
@@ -810,6 +820,14 @@
       "type" : "url",
       "value" : [
         "../API/identity/user/{{request.employeeId}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "requester" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user/{{request.requesterId}}"
       ],
       "advancedOptions" : { },
       "exposed" : false
