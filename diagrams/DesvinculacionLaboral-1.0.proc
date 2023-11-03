@@ -24,6 +24,52 @@
               <inputTypes>java.lang.Long</inputTypes>
             </operator>
           </operations>
+          <operations xmi:type="expression:Operation" xmi:id="_JjKCcHpUEe6N_J3M6-PVaw">
+            <leftOperand xmi:type="expression:Expression" xmi:id="_JjKCcXpUEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_KgnwQHpUEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+            </leftOperand>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_JjKCcnpUEe6N_J3M6-PVaw" name="newScript()" content="processInstanceId" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+              <referencedElements xmi:type="expression:Expression" xmi:id="_RndQEHpUEe6N_J3M6-PVaw" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+            </rightOperand>
+            <operator xmi:type="expression:Operator" xmi:id="_JjKCc3pUEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setProcessInstanceId">
+              <inputTypes>java.lang.String</inputTypes>
+            </operator>
+          </operations>
+          <operations xmi:type="expression:Operation" xmi:id="_KmnqkHpUEe6N_J3M6-PVaw">
+            <leftOperand xmi:type="expression:Expression" xmi:id="_KmnqkXpUEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_LQ59sHpUEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+            </leftOperand>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_KmnqknpUEe6N_J3M6-PVaw" name="newScript()" content="import org.bonitasoft.engine.identity.UserNotFoundException&#xD;&#xA;import org.bonitasoft.engine.search.SearchOptionsBuilder&#xD;&#xA;import org.bonitasoft.engine.search.SearchResult&#xD;&#xA;import org.bonitasoft.engine.identity.User&#xD;&#xA;import org.bonitasoft.engine.identity.UserSearchDescriptor&#xD;&#xA;&#xD;&#xA;try{&#xD;&#xA;&#x9;def processInitiator = apiAccessor.getIdentityAPI().getUser(apiAccessor.getProcessAPI()&#xD;&#xA;&#x9;&#x9;&#x9;.getProcessInstance(processInstanceId)&#xD;&#xA;&#x9;&#x9;&#x9;.getStartedBy())&#xD;&#xA;&#x9;def managerUser = apiAccessor.getIdentityAPI().getUser(processInitiator.getManagerUserId())&#xD;&#xA;&#x9;&#xD;&#xA;&#x9;def groupId = apiAccessor.getIdentityAPI().getGroupByPath(&quot;/sanms/seg_cali/seg_cali_g&quot;).getId()&#xD;&#xA;&#x9;&#xD;&#xA;&#x9;final SearchOptionsBuilder searchOptionsBuilder = new SearchOptionsBuilder(0, 1)&#xD;&#xA;&#x9;.filter(UserSearchDescriptor.GROUP_ID, groupId)&#xD;&#xA;&#x9;&#xD;&#xA;&#x9;SearchResult&lt;User> searchResult = apiAccessor.identityAPI.searchUsers(searchOptionsBuilder.done())&#xD;&#xA;&#x9;final List&lt;User> users = searchResult.result&#xD;&#xA;&#x9;&#xD;&#xA;&#x9;List&lt;String> managersToProcess = [managerUser.getUserName(), users.first().getUserName()]&#xD;&#xA;}catch(UserNotFoundException e){&#xD;&#xA;&#x9;// Handle UserNotFoundException here&#xD;&#xA;&#x9;// Was the process started by the system (e.g.: a start event) ?&#xD;&#xA;&#x9;// Has the user who started the process instance been deleted ?&#xD;&#xA;}" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.util.List">
+              <referencedElements xmi:type="expression:Expression" xmi:id="_VabLYHpUEe6N_J3M6-PVaw" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+              <referencedElements xmi:type="expression:Expression" xmi:id="_VabLYXpUEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+            </rightOperand>
+            <operator xmi:type="expression:Operator" xmi:id="_Kmnqk3pUEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setManagers">
+              <inputTypes>java.util.List</inputTypes>
+            </operator>
+          </operations>
+          <operations xmi:type="expression:Operation" xmi:id="_KtDpwHpUEe6N_J3M6-PVaw">
+            <leftOperand xmi:type="expression:Expression" xmi:id="_KtDpwXpUEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_L6bb0HpUEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+            </leftOperand>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_KtDpwnpUEe6N_J3M6-PVaw" name="newScript()" content="import org.bonitasoft.engine.api.IdentityAPI&#xD;&#xA;import org.bonitasoft.engine.identity.UserMembership&#xD;&#xA;import org.bonitasoft.engine.identity.UserMembershipCriterion&#xD;&#xA;import org.bonitasoft.engine.identity.UserNotFoundException&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;IdentityAPI identityAPI = apiAccessor.getIdentityAPI()&#xD;&#xA;def processInitiator = apiAccessor.getProcessAPI().getProcessInstance(processInstanceId).getStartedBy()&#xD;&#xA;List&lt;UserMembership> memberships = identityAPI.getUserMemberships(processInitiator, 0, 1, UserMembershipCriterion.ASSIGNED_DATE_ASC)&#xD;&#xA;&#xD;&#xA;return identityAPI.getGroupByPath(memberships.first().getGroupParentPath()).getDisplayName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+              <referencedElements xmi:type="expression:Expression" xmi:id="_ZDlqcHpUEe6N_J3M6-PVaw" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+              <referencedElements xmi:type="expression:Expression" xmi:id="_ZDlqcXpUEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+            </rightOperand>
+            <operator xmi:type="expression:Operator" xmi:id="_KtDpw3pUEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setOriginArea">
+              <inputTypes>java.lang.String</inputTypes>
+            </operator>
+          </operations>
+          <operations xmi:type="expression:Operation" xmi:id="_Kz878HpUEe6N_J3M6-PVaw">
+            <leftOperand xmi:type="expression:Expression" xmi:id="_Kz878XpUEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_MfTDcHpUEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+            </leftOperand>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_Kz878npUEe6N_J3M6-PVaw" name="newScript()" content="request.subject" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_cAgHgHpUEe6N_J3M6-PVaw" name="request" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.TerminationRequest"/>
+            </rightOperand>
+            <operator xmi:type="expression:Operator" xmi:id="_Kz8783pUEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setSubject">
+              <inputTypes>java.lang.String</inputTypes>
+            </operator>
+          </operations>
           <loopCondition xmi:type="expression:Expression" xmi:id="_ZPOey3G5Ee6b185bHjSV4w" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_ZPOezHG5Ee6b185bHjSV4w" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_ZPOezXG5Ee6b185bHjSV4w" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -39,6 +85,33 @@
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_-6lzwnNtEe60bcBWnpiarQ" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_-6lzwXNtEe60bcBWnpiarQ" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_-6lzw3NtEe60bcBWnpiarQ" name="" content="" returnTypeFixed="true"/>
+          <connectors xmi:type="process:Connector" xmi:id="_csLFQHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_csLFQXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_csLFQnpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_csLFQ3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_csLFRHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_csLFRXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_csLFRnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_csLFR3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_csLFSHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_csLFSXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_csLFSnpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_csLFS3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_csLFTHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_csLFTXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_csLFTnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_csLFT3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <loopCondition xmi:type="expression:Expression" xmi:id="_-6lzxHNtEe60bcBWnpiarQ" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_-6lzxXNtEe60bcBWnpiarQ" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_-6lzxnNtEe60bcBWnpiarQ" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -61,6 +134,33 @@
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_fHx60nHrEe6CltSSisCQPQ" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_fHx60XHrEe6CltSSisCQPQ" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_fHx603HrEe6CltSSisCQPQ" name="" content="" returnTypeFixed="true"/>
+          <connectors xmi:type="process:Connector" xmi:id="_dkQj0HpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_dkQj0XpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dkQj0npVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_dkQj03pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dkQj1HpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_dkQj1XpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dkQj1npVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_dkQj13pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_dkQj2HpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_dkQj2XpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_dkQj2npVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_dkQj23pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_dkQj3HpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_dkQj3XpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_dkQj3npVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_dkQj33pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_FH9GUHHsEe6CltSSisCQPQ">
             <leftOperand xmi:type="expression:Expression" xmi:id="_FH9GUXHsEe6CltSSisCQPQ" name="employeeReport" content="employeeReport" type="DOCUMENT_REF_TYPE">
               <referencedElements xmi:type="process:Document" xmi:id="_FH9GUnHsEe6CltSSisCQPQ" name="employeeReport"/>
@@ -163,6 +263,33 @@
               <operator xmi:type="expression:Operator" xmi:id="_CmPFH3gOEe6zL-xvv1lA0w" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_27AJoHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_27AJoXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_27AJonpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_27AJo3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_27AJpHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_27AJpXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_27AJpnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_27AJp3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_27AJqHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_27AJqXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_27AJqnpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_27AJq3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_27AJrHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_27AJrXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_27AJrnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_27AJr3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_pJHuoXHEEe6b185bHjSV4w">
             <leftOperand xmi:type="expression:Expression" xmi:id="_pJHuonHEEe6b185bHjSV4w" name="terminationDoc" content="terminationDoc" type="DOCUMENT_REF_TYPE">
               <referencedElements xmi:type="process:Document" xmi:id="_pJHuo3HEEe6b185bHjSV4w" name="terminationDoc"/>
@@ -230,6 +357,33 @@
               </parameters>
             </configuration>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_flyWsHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_flyWsXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_flyWsnpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_flyWs3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_flyWtHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_flyWtXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_flyWtnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_flyWt3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_flyWuHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_flyWuXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_flyWunpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_flyWu3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_flyWvHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_flyWvXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_flyWvnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_flyWv3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_nfACQnHcEe6CltSSisCQPQ">
             <leftOperand xmi:type="expression:Expression" xmi:id="_nfACQ3HcEe6CltSSisCQPQ" name="request" content="request" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.TerminationRequest">
               <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_nfACRHHcEe6CltSSisCQPQ" name="request" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.TerminationRequest"/>
@@ -287,6 +441,33 @@
               </parameters>
             </configuration>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_gWfa4HpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_gWfa4XpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_gWfa4npVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_gWfa43pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_gWfa5HpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_gWfa5XpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_gWfa5npVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_gWfa53pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_gWfa6HpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_gWfa6XpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_gWfa6npVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_gWfa63pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_gWfa7HpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_gWfa7XpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_gWfa7npVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_gWfa73pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_TRW1gnHiEe6CltSSisCQPQ">
             <leftOperand xmi:type="expression:Expression" xmi:id="_TRW1g3HiEe6CltSSisCQPQ" name="request" content="request" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.TerminationRequest">
               <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_TRW1hHHiEe6CltSSisCQPQ" name="request" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.TerminationRequest"/>
@@ -333,6 +514,33 @@
                 </expression>
               </parameters>
             </configuration>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_i0ThIHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_i0ThIXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_i0ThInpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_i0ThI3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_i0ThJHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_i0ThJXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_i0ThJnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_i0ThJ3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_i0ThKHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_i0ThKXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_i0ThKnpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_i0ThK3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_i0ThLHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_i0ThLXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_i0ThLnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_i0ThL3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
           </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_6vr843HpEe6CltSSisCQPQ">
             <leftOperand xmi:type="expression:Expression" xmi:id="_6vr85HHpEe6CltSSisCQPQ" name="request" content="request" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.TerminationRequest">
@@ -398,6 +606,33 @@
               </parameters>
             </configuration>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_jo608HpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_jo608XpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_jo608npVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_jo6083pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_jo609HpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_jo609XpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_jo609npVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_jo6093pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_jo60-HpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_jo60-XpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_jo60-npVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_jo60-3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_jo60_HpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_jo60_XpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_jo60_npVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_jo60_3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_hp-foXKMEe60E4vniTa_Ng">
             <leftOperand xmi:type="expression:Expression" xmi:id="_hp-fonKMEe60E4vniTa_Ng" name="constanciaDesafiliacion" content="constanciaDesafiliacion" type="DOCUMENT_REF_TYPE">
               <referencedElements xmi:type="process:Document" xmi:id="_hp-fo3KMEe60E4vniTa_Ng" name="constanciaDesafiliacion"/>
@@ -443,6 +678,33 @@
                 </expression>
               </parameters>
             </configuration>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_kahRAHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_kahRAXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_kahRAnpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_kahRA3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_kahRBHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_kahRBXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_kahRBnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_kahRB3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_kahRCHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_kahRCXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_kahRCnpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_kahRC3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_kahRDHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_kahRDXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_kahRDnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_kahRD3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
           </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_j5H3wXKMEe60E4vniTa_Ng">
             <leftOperand xmi:type="expression:Expression" xmi:id="_j5H3wnKMEe60E4vniTa_Ng" name="constanciaBajaTrabajador" content="constanciaBajaTrabajador" type="DOCUMENT_REF_TYPE">
@@ -490,6 +752,33 @@
               </parameters>
             </configuration>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_lRFsoHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_lRFsoXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_lRFsonpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_lRFso3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_lRFspHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_lRFspXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_lRFspnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_lRFsp3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_lRFsqHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_lRFsqXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_lRFsqnpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_lRFsq3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_lRFsrHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_lRFsrXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_lRFsrnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_lRFsr3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <loopCondition xmi:type="expression:Expression" xmi:id="_zjOuRHKOEe60E4vniTa_Ng" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_zjOuRXKOEe60E4vniTa_Ng" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_zjOuRnKOEe60E4vniTa_Ng" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -525,6 +814,33 @@
                 </expression>
               </parameters>
             </configuration>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_mapVsHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_mapVsXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_mapVsnpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_mapVs3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_mapVtHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_mapVtXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_mapVtnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_mapVt3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_mapVuHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_mapVuXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_mapVunpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_mapVu3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_mapVvHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_mapVvXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_mapVvnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_mapVv3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
           </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_Sl5SoXgBEe6zL-xvv1lA0w">
             <leftOperand xmi:type="expression:Expression" xmi:id="_Sl5SongBEe6zL-xvv1lA0w" name="checklistDesvinculacion" content="checklistDesvinculacion" type="DOCUMENT_REF_TYPE">
@@ -578,6 +894,33 @@
               </parameters>
             </configuration>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_nHChoHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_nHChoXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_nHChonpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_nHCho3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_nHChpHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_nHChpXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_nHChpnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_nHChp3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_nHChqHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_nHChqXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_nHChqnpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_nHChq3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_nHChrHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_nHChrXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_nHChrnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_nHChr3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <loopCondition xmi:type="expression:Expression" xmi:id="_gzZUg3NeEe60bcBWnpiarQ" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_gzZUhHNeEe60bcBWnpiarQ" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_gzZUhXNeEe60bcBWnpiarQ" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -612,6 +955,33 @@
               </parameters>
             </configuration>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_n-7L4HpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_n-7L4XpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_n-7L4npVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_n-7L43pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_n-7L5HpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_n-7L5XpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_n-7L5npVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_n-7L53pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_n-7L6HpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_n-7L6XpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_n-7L6npVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_n-7L63pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_n-7L7HpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_n-7L7XpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_n-7L7npVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_n-7L73pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <loopCondition xmi:type="expression:Expression" xmi:id="_kDDtdHNpEe60bcBWnpiarQ" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_kDDtdXNpEe60bcBWnpiarQ" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_kDDtdnNpEe60bcBWnpiarQ" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -644,6 +1014,33 @@
                 </expression>
               </parameters>
             </configuration>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_opo80HpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_opo80XpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_opo80npVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_opo803pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_opo81HpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_opo81XpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_opo81npVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_opo813pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_opo82HpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_opo82XpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_opo82npVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_opo823pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_opo83HpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_opo83XpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_opo83npVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_opo833pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
           </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_dCqf0HUJEe6ZIrJA4q-DbA">
             <leftOperand xmi:type="expression:Expression" xmi:id="_dCqf0XUJEe6ZIrJA4q-DbA" name="terminationDoc" content="terminationDoc" type="DOCUMENT_REF_TYPE">
@@ -701,6 +1098,33 @@
               </parameters>
             </configuration>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_wOiRoHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_wOiRoXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_wOiRonpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_wOiRo3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_wOiRpHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_wOiRpXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_wOiRpnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_wOiRp3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_wOiRqHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_wOiRqXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_wOiRqnpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_wOiRq3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_wOiRrHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_wOiRrXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_wOiRrnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_wOiRr3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_4x1nUXTiEe6QnfWCCSuFCQ">
             <leftOperand xmi:type="expression:Expression" xmi:id="_4x1nUnTiEe6QnfWCCSuFCQ" name="terminationDoc" content="terminationDoc" type="DOCUMENT_REF_TYPE">
               <referencedElements xmi:type="process:Document" xmi:id="_4x1nU3TiEe6QnfWCCSuFCQ" name="terminationDoc"/>
@@ -744,6 +1168,33 @@
               </parameters>
             </configuration>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_w8I-gHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_w8I-gXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_w8I-gnpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_w8I-g3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_w8I-hHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_w8I-hXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_w8I-hnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_w8I-h3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_w8I-iHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_w8I-iXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_w8I-inpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_w8I-i3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_w8I-jHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_w8I-jXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_w8I-jnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_w8I-j3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <loopCondition xmi:type="expression:Expression" xmi:id="_xGXudHKHEe60E4vniTa_Ng" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_xGXudXKHEe60E4vniTa_Ng" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_xGXudnKHEe60E4vniTa_Ng" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -776,6 +1227,33 @@
               </parameters>
             </configuration>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_xrA2sHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_xrA2sXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_xrA2snpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_xrA2s3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_xrA2tHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_xrA2tXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_xrA2tnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_xrA2t3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_xrA2uHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_xrA2uXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_xrA2unpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_xrA2u3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_xrA2vHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_xrA2vXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_xrA2vnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_xrA2v3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <loopCondition xmi:type="expression:Expression" xmi:id="_jIMCtHKPEe60E4vniTa_Ng" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_jIMCtXKPEe60E4vniTa_Ng" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_jIMCtnKPEe60E4vniTa_Ng" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -798,6 +1276,33 @@
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_Q9EvcnHGEe6b185bHjSV4w" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_Q9EvcXHGEe6b185bHjSV4w" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_Q9Evc3HGEe6b185bHjSV4w" name="" content="" returnTypeFixed="true"/>
+          <connectors xmi:type="process:Connector" xmi:id="_Z6UBoHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_Z6UBoXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_Z6UBonpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_Z6UBo3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_Z6UBpHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_Z6UBpXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_Z6UBpnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_Z6UBp3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_Z6UBqHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_Z6UBqXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_Z6UBqnpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_Z6UBq3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_Z6UBrHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_Z6UBrXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_Z6UBrnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_Z6UBr3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_F-GuMnHLEe6CltSSisCQPQ">
             <leftOperand xmi:type="expression:Expression" xmi:id="_F-GuM3HLEe6CltSSisCQPQ" name="request" content="request" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.TerminationRequest">
               <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_F-GuNHHLEe6CltSSisCQPQ" name="request" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.TerminationRequest"/>
@@ -870,6 +1375,33 @@
               <operator xmi:type="expression:Operator" xmi:id="_72I5bnNvEe60bcBWnpiarQ" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_8bsLAHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_8bsLAXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_8bsLAnpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_8bsLA3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_8bsLBHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_8bsLBXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_8bsLBnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_8bsLB3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_8bsLCHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_8bsLCXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_8bsLCnpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_8bsLC3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_8bsLDHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_8bsLDXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_8bsLDnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_8bsLD3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_e9XtgXHeEe6CltSSisCQPQ">
             <leftOperand xmi:type="expression:Expression" xmi:id="_e9XtgnHeEe6CltSSisCQPQ" name="changeDocument" content="changeDocument" type="DOCUMENT_REF_TYPE">
               <referencedElements xmi:type="process:Document" xmi:id="_e9Xtg3HeEe6CltSSisCQPQ" name="changeDocument"/>
@@ -912,6 +1444,33 @@
                 </expression>
               </parameters>
             </configuration>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_9FWzEHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_9FWzEXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_9FWzEnpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_9FWzE3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_9FWzFHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_9FWzFXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_9FWzFnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_9FWzF3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_9FWzGHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_9FWzGXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_9FWzGnpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_9FWzG3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_9FWzHHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_9FWzHXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_9FWzHnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_9FWzH3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
           </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_DbWh8nHpEe6CltSSisCQPQ">
             <leftOperand xmi:type="expression:Expression" xmi:id="_DbWh83HpEe6CltSSisCQPQ" name="request" content="request" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.TerminationRequest">
@@ -964,6 +1523,33 @@
                 </expression>
               </parameters>
             </configuration>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_9v6L8HpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_9v6L8XpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_9v6L8npVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_9v6L83pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_9v6L9HpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_9v6L9XpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_9v6L9npVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_9v6L93pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_9v6L-HpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_9v6L-XpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_9v6L-npVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_9v6L-3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_9v6L_HpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_9v6L_XpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_9v6L_npVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_9v6L_3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
           </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_QlKKMHKAEe60E4vniTa_Ng">
             <leftOperand xmi:type="expression:Expression" xmi:id="_QlKKMXKAEe60E4vniTa_Ng" name="cartaDevEqComputo" content="cartaDevEqComputo" type="DOCUMENT_REF_TYPE">
@@ -1027,6 +1613,33 @@
                 </expression>
               </parameters>
             </configuration>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_-RB8AHpVEe6N_J3M6-PVaw" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_-RB8AXpVEe6N_J3M6-PVaw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_-RB8AnpVEe6N_J3M6-PVaw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_-RB8A3pVEe6N_J3M6-PVaw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_-RB8BHpVEe6N_J3M6-PVaw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_-RB8BXpVEe6N_J3M6-PVaw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_-RB8BnpVEe6N_J3M6-PVaw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_-RB8B3pVEe6N_J3M6-PVaw" name="asignarTarea()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_-RB8CHpVEe6N_J3M6-PVaw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_-RB8CXpVEe6N_J3M6-PVaw" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_-RB8CnpVEe6N_J3M6-PVaw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_-RB8C3pVEe6N_J3M6-PVaw" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_-RB8DHpVEe6N_J3M6-PVaw" name="processMetadata" dataType="_ZPPF8XG5Ee6b185bHjSV4w" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_-RB8DXpVEe6N_J3M6-PVaw" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_-RB8DnpVEe6N_J3M6-PVaw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_-RB8D3pVEe6N_J3M6-PVaw" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
           </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_sJsp8XNUEe60bcBWnpiarQ">
             <leftOperand xmi:type="expression:Expression" xmi:id="_sJsp8nNUEe60bcBWnpiarQ" name="technicalReport" content="technicalReport" type="DOCUMENT_REF_TYPE">
