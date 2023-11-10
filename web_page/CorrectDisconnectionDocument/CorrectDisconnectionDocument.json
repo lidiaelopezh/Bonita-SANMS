@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "CorrectDisconnectionDocument",
   "name" : "CorrectDisconnectionDocument",
-  "lastUpdate" : 1699390861353,
+  "lastUpdate" : 1699637166729,
   "rows" : [
     [
       {
@@ -484,7 +484,7 @@
                         },
                         "text" : {
                           "type" : "interpolation",
-                          "value" : "<strong>Solicitud original</strong>"
+                          "value" : "<strong>{{tipoDoc}} original</strong>"
                         },
                         "level" : {
                           "type" : "constant",
@@ -618,7 +618,7 @@
                         },
                         "label" : {
                           "type" : "interpolation",
-                          "value" : "Nuevo Documento de Solicitud"
+                          "value" : "Nueva {{tipoDoc}}"
                         },
                         "labelPosition" : {
                           "type" : "constant",
@@ -630,7 +630,7 @@
                         },
                         "placeholder" : {
                           "type" : "interpolation",
-                          "value" : "Ingrese un nuevo documento o deje vacío para no realizar cambios..."
+                          "value" : "Ingrese un nuevo documento"
                         },
                         "url" : {
                           "type" : "constant",
@@ -722,6 +722,29 @@
                   "dimension" : {
                     "type" : "constant",
                     "value" : 12
+                  },
+                  "assign" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "url" : {
+                    "type" : "interpolation"
+                  },
+                  "responseStatusCode" : {
+                    "type" : "variable",
+                    "value" : ""
+                  },
+                  "dataFromSuccess" : {
+                    "type" : "variable",
+                    "value" : ""
+                  },
+                  "closeOnSuccess" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "modalId" : {
+                    "type" : "constant",
+                    "value" : ""
                   }
                 },
                 "reference" : "2842962e-413c-48cf-97f6-bbaaca81c21b",
@@ -882,6 +905,17 @@
         "../API/identity/user/{{request.requesterId}}"
       ],
       "advancedOptions" : { },
+      "exposed" : false
+    },
+    "tipoDoc" : {
+      "type" : "expression",
+      "value" : [
+        "if ($data.request.terminationType == \"Despido o Término de contrato\"){",
+        "    return \"Carta de No renovación\"",
+        "}else{",
+        "    return \"Carta de Aceptación de renuncia\"",
+        "}"
+      ],
       "exposed" : false
     }
   },
