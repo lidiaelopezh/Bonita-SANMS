@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "mrktRequestApproval",
   "name" : "mrktRequestApproval",
-  "lastUpdate" : 1701446462411,
+  "lastUpdate" : 1701710438128,
   "rows" : [
     [
       {
@@ -357,7 +357,7 @@
                   },
                   "value" : {
                     "type" : "variable",
-                    "value" : "request.requestAutorization"
+                    "value" : "auxRechazo"
                   },
                   "required" : {
                     "type" : "expression",
@@ -386,6 +386,75 @@
                 "hasValidationError" : false,
                 "id" : "pbInput",
                 "description" : ""
+              }
+            ],
+            [
+              {
+                "type" : "component",
+                "dimension" : {
+                  "xs" : 12,
+                  "sm" : 12,
+                  "md" : 12,
+                  "lg" : 12
+                },
+                "propertyValues" : {
+                  "cssClasses" : {
+                    "type" : "constant",
+                    "value" : ""
+                  },
+                  "hidden" : {
+                    "type" : "expression",
+                    "value" : "auth != \"Si se autoriza\""
+                  },
+                  "disabled" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "required" : {
+                    "type" : "expression",
+                    "value" : "auth == \"Si se autoriza\""
+                  },
+                  "labelHidden" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "label" : {
+                    "type" : "interpolation",
+                    "value" : "¿El producto de Marketing requiere un presupuesto adicional?"
+                  },
+                  "labelPosition" : {
+                    "type" : "constant",
+                    "value" : "top"
+                  },
+                  "labelWidth" : {
+                    "type" : "constant",
+                    "value" : 4
+                  },
+                  "inline" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "availableValues" : {
+                    "type" : "constant",
+                    "value" : [
+                      "Si",
+                      "No"
+                    ]
+                  },
+                  "displayedKey" : {
+                    "type" : "constant"
+                  },
+                  "returnedKey" : {
+                    "type" : "constant"
+                  },
+                  "selectedValue" : {
+                    "type" : "variable",
+                    "value" : "auxImport"
+                  }
+                },
+                "reference" : "f7648801-cf30-4017-8a51-8fbda6ab2cd6",
+                "hasValidationError" : false,
+                "id" : "pbRadioButtons"
               }
             ],
             [
@@ -599,7 +668,8 @@
         "\treturn {",
         "\t\t//map request variable to expected task contract input",
         "\t\trequestInput: {",
-        "\t\t\trequestAutorization: $data.auth == \"No se autoriza\" ? $data.request.requestAutorization : \"Se autoriza\"",
+        "\t\t\trequestAutorization: $data.auth == \"No se autoriza\" ? $data.auxRechazo : \"Se autoriza\",",
+        "\t\t\timportRequired: $data.auxImport == \"Si\"",
         "\t\t}",
         "\t}",
         "}"
@@ -637,6 +707,14 @@
       "exposed" : false
     },
     "auth" : {
+      "type" : "constant",
+      "exposed" : false
+    },
+    "auxRechazo" : {
+      "type" : "constant",
+      "exposed" : false
+    },
+    "auxImport" : {
       "type" : "constant",
       "exposed" : false
     }
