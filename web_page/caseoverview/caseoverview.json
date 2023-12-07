@@ -3,7 +3,7 @@
   "previousArtifactVersion" : "2.1",
   "id" : "caseoverview",
   "name" : "caseoverview",
-  "lastUpdate" : 1701451238223,
+  "lastUpdate" : 1701902733799,
   "rows" : [
     [
       {
@@ -120,7 +120,7 @@
                 },
                 "hidden" : {
                   "type" : "constant",
-                  "value" : false
+                  "value" : true
                 },
                 "text" : {
                   "type" : "interpolation",
@@ -254,7 +254,7 @@
                 },
                 "hidden" : {
                   "type" : "constant",
-                  "value" : false
+                  "value" : true
                 },
                 "repeatedCollection" : {
                   "type" : "variable",
@@ -1182,6 +1182,10 @@
         "    });",
         "",
         "var documentRefs = $data.data.documents ? groupBy($data.data.documents, \"name\") : [];",
+        "if($data.currentUser.user_id==$data.requester_Id.value || $data.currentUser.user_id==$data.ana_id.value){",
+        "    documentRefs = documentRefs.filter(obj=>$data.nameDocumentsReqAna.includes(obj.name));",
+        "}",
+        "",
         "for(var index = 0; index < documentRefs.length; index++){",
         "          var doc = documentRefs[index];",
         "          var allVersionsById = groupBy(doc.documents, $data.openedContext ? \"id\" : \"sourceObjectId\");",
@@ -1426,6 +1430,48 @@
       "type" : "expression",
       "value" : [
         "return \"&f=caseId=\" + $data.caseId;"
+      ],
+      "exposed" : false
+    },
+    "path_filtered_roles" : {
+      "type" : "expression",
+      "value" : [
+        "return [\"/sanms/seg_cali/seg_cali_g\",\"/sanms/seg_cali/seg_jun\"]"
+      ],
+      "exposed" : false
+    },
+    "currentUser" : {
+      "type" : "url",
+      "value" : [
+        "../API/system/session/unusedId"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
+      "exposed" : false
+    },
+    "ana_id" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/caseVariable/{{caseId}}/ana_mrkt_id"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "requester_Id" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/caseVariable/{{caseId}}/requester_id"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "nameDocumentsReqAna" : {
+      "type" : "expression",
+      "value" : [
+        "return [\"solicitud_a_Marketing\",\"informe_de_Atencion\"];"
       ],
       "exposed" : false
     }
