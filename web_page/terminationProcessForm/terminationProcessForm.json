@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "terminationProcessForm",
   "name" : "terminationProcessForm",
-  "lastUpdate" : 1701459413102,
+  "lastUpdate" : 1702566473794,
   "rows" : [
     [
       {
@@ -647,10 +647,15 @@
     "user" : {
       "type" : "expression",
       "value" : [
-        "\r",
+        "var useId = 0;\r",
+        "if ($data.apiMembership[0].group_id == $data.idAdminGroup[0].id && $data.requester.manager_id != \"0\"){\r",
+        "    useId = $data.requester.manager_id;\r",
+        "}else{\r",
+        "    useId = $data.idManager;\r",
+        "}\r",
         "var datosFiltrados = $data.apiUsers\r",
         "    .filter(function(objeto) {\r",
-        "            return objeto.manager_id === $data.idManager;\r",
+        "            return objeto.manager_id === useId && $data.requester.id != objeto.id;\r",
         "    })\r",
         "    .map(function(objetoFiltrado) {\r",
         "        return objetoFiltrado.firstname +\" \" +objetoFiltrado.lastname;\r",
@@ -692,7 +697,7 @@
     "apiGroups" : {
       "type" : "url",
       "value" : [
-        "../API/identity/group?p=0&c=50"
+        "../API/identity/group/{{apiMembership[0].group_id}}"
       ],
       "advancedOptions" : { },
       "exposed" : false
@@ -702,11 +707,31 @@
       "value" : [
         "../API/identity/membership?p=0&c=10&f=user_id={{apiManager.user_id}}"
       ],
-      "advancedOptions" : {
-        "headers" : "",
-        "statusCode" : "",
-        "failedResponseValue" : ""
-      },
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "GAdmin" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user?f=group_id={{idAdminGroup[0].id}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "idAdminGroup" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/group?f=name=gg"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "requester" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user/{{apiManager.user_id}}"
+      ],
+      "advancedOptions" : { },
       "exposed" : false
     }
   },
