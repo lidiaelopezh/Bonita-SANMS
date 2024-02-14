@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "rhcreqSetAdmiAna",
   "name" : "rhcreqSetAdmiAna",
-  "lastUpdate" : 1705530533035,
+  "lastUpdate" : 1707937242288,
   "rows" : [
     [
       {
@@ -165,7 +165,16 @@
         "dimension" : {
           "xs" : 12
         },
-        "propertyValues" : { },
+        "propertyValues" : {
+          "cssClasses" : {
+            "type" : "constant",
+            "value" : ""
+          },
+          "hidden" : {
+            "type" : "constant",
+            "value" : false
+          }
+        },
         "reference" : "75c7f03f-1a27-41a7-b4ad-db95ae934d06",
         "hasValidationError" : false,
         "id" : "pbFormContainer",
@@ -227,7 +236,7 @@
                   },
                   "availableValues" : {
                     "type" : "expression",
-                    "value" : "analistas"
+                    "value" : "arrayUsuarios.sort()"
                   },
                   "displayedKey" : {
                     "type" : "constant"
@@ -454,28 +463,7 @@
     "apiUsers" : {
       "type" : "url",
       "value" : [
-        "../API/identity/user?p=0&c=100&f=group_id={{analistaGroup[0].id}}"
-      ],
-      "advancedOptions" : { },
-      "exposed" : false
-    },
-    "analistas" : {
-      "type" : "expression",
-      "value" : [
-        "var datosFiltrados = $data.apiUsers\r",
-        "    .map(function(objetoFiltrado) {\r",
-        "        \r",
-        "        return objetoFiltrado.firstname +\" \" +objetoFiltrado.lastname;\r",
-        "    });\r",
-        "    \r",
-        "return datosFiltrados"
-      ],
-      "exposed" : false
-    },
-    "analistaGroup" : {
-      "type" : "url",
-      "value" : [
-        "../API/identity/group?p=0&c=100&f=name=admi_ana"
+        "../API/identity/user?p=0&c=100"
       ],
       "advancedOptions" : { },
       "exposed" : false
@@ -501,6 +489,21 @@
         "});\r",
         "\r",
         "return idEmployee[0]"
+      ],
+      "exposed" : false
+    },
+    "listaUsuarios" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/caseVariable/{{task.caseId}}/admiAnaUsers"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "arrayUsuarios" : {
+      "type" : "expression",
+      "value" : [
+        "return $data.listaUsuarios.value.split(\",\")"
       ],
       "exposed" : false
     }
