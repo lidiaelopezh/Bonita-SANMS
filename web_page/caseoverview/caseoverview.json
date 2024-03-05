@@ -3,7 +3,7 @@
   "previousArtifactVersion" : "2.1",
   "id" : "caseoverview",
   "name" : "caseoverview",
-  "lastUpdate" : 1672783934658,
+  "lastUpdate" : 1707924024401,
   "rows" : [
     [
       {
@@ -1182,6 +1182,10 @@
         "    });",
         "",
         "var documentRefs = $data.data.documents ? groupBy($data.data.documents, \"name\") : [];",
+        "if($data.path_seg_cali.includes($data.path_userSession)){",
+        "    documentRefs = documentRefs.filter(objeto => $data.nameDocumentSegCalidad.includes(objeto.name));",
+        "}",
+        "console.log(documentRefs)",
         "for(var index = 0; index < documentRefs.length; index++){",
         "          var doc = documentRefs[index];",
         "          var allVersionsById = groupBy(doc.documents, $data.openedContext ? \"id\" : \"sourceObjectId\");",
@@ -1427,6 +1431,90 @@
       "value" : [
         "return \"&f=caseId=\" + $data.caseId;"
       ],
+      "exposed" : false
+    },
+    "path_seg_cali" : {
+      "type" : "expression",
+      "value" : [
+        "var listaColaboracionSegCal = $data.parametroPathAnaSegCalidad.value.split(\",\");",
+        "listaColaboracionSegCal.push($data.parametroPathGerSegCalidad.value)",
+        "console.log(listaColaboracionSegCal)",
+        "return listaColaboracionSegCal"
+      ],
+      "exposed" : false
+    },
+    "apiSessionUser" : {
+      "type" : "url",
+      "value" : [
+        "../API/system/session/unusedId"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "apiMembership" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/membership?p=0&c=10&f=user_id={{apiSessionUser.user_id}}"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
+      "exposed" : false
+    },
+    "apiGroups" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/group?p=0&c=50"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "path_userSession" : {
+      "type" : "expression",
+      "value" : [
+        "var objetoEncontrado = $data.apiGroups.find(function(objeto) {",
+        "    return objeto.id === $data.apiMembership[0].group_id;",
+        "});",
+        "",
+        "return objetoEncontrado.path;"
+      ],
+      "exposed" : false
+    },
+    "nameDocumentSegCalidad" : {
+      "type" : "expression",
+      "value" : [
+        "return [\"documento_de_desvinculacion\", \"informe_tecnico_de_equipos_en_mal_estado\",\"carta_de_devolucion_de_equipos_de_computo\",\"carta_de_devolucion_de_equipos_moviles\",\"carta_de_devolucion_de_pertenencias\"]"
+      ],
+      "exposed" : false
+    },
+    "apiCase" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/case/{{caseId}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "parametroPathAnaSegCalidad" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/processParameter/{{apiCase.processDefinitionId}}/pathAnalistaSegCalidad"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
+      "exposed" : false
+    },
+    "parametroPathGerSegCalidad" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/processParameter/{{apiCase.processDefinitionId}}/pathGerenteSegCalidad"
+      ],
+      "advancedOptions" : { },
       "exposed" : false
     }
   },
