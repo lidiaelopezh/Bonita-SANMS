@@ -1652,8 +1652,15 @@
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_37wOQdv4Ee6IN9E7adyQqQ" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_37wOQ9v4Ee6IN9E7adyQqQ" name="" content="" returnTypeFixed="true"/>
         </elements>
+        <filters xmi:type="process:ActorFilter" xmi:id="_XwXEgN_MEe6BTpOhpf3BjQ" name="Iniciador" definitionId="bonita-actorfilter-initiator" definitionVersion="1.0">
+          <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_XwXEgd_MEe6BTpOhpf3BjQ" definitionId="bonita-actorfilter-initiator" version="1.0">
+            <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_XwXEgt_MEe6BTpOhpf3BjQ" key="autoAssign">
+              <expression xmi:type="expression:Expression" xmi:id="_XwXEg9_MEe6BTpOhpf3BjQ" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+            </parameters>
+          </configuration>
+        </filters>
       </elements>
-      <elements xmi:type="process:Lane" xmi:id="_vVfoEM0bEe6h569gockE9A" name="Gerente Solicitante" actor="_-0Y_AM0bEe6h569gockE9A">
+      <elements xmi:type="process:Lane" xmi:id="_vVfoEM0bEe6h569gockE9A" name="Solicitante" actor="_-0Y_AM0bEe6h569gockE9A">
         <elements xmi:type="process:Task" xmi:id="_QB-dR7bfEe6VnqR2eJ5NUg" name="Completar Formato Ficha de Capacitación" outgoing="_ezbX4NDUEe68P9ywsRnitQ" incoming="_7acfIM0EEe6h569gockE9A" overrideActorsOfTheLane="false">
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_QB-dSLbfEe6VnqR2eJ5NUg" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_QB-dSbbfEe6VnqR2eJ5NUg" name="" content="" returnTypeFixed="true"/>
@@ -2011,6 +2018,16 @@
               <operator xmi:type="expression:Operator" xmi:id="_NcUM4tZTEe6czs75jjEdMA" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
+          <operations xmi:type="expression:Operation" xmi:id="_XwY5oOCQEe6lNPqQpnRv-Q">
+            <leftOperand xmi:type="expression:Expression" xmi:id="_XwY5oeCQEe6lNPqQpnRv-Q" name="asistenciaDocFecha" content="asistenciaDocFecha" type="TYPE_VARIABLE">
+              <referencedElements xmi:type="process:Data" xmi:id="_YKFMAOCQEe6lNPqQpnRv-Q" name="asistenciaDocFecha" dataType="_QB-dcbbfEe6VnqR2eJ5NUg"/>
+            </leftOperand>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_XwY5ouCQEe6lNPqQpnRv-Q" name="newScript()" content="def author = apiAccessor.getIdentityAPI().getUser(registro_de_Asistencia.author)&#xD;&#xA;def date = registro_de_Asistencia.creationDate.format(&quot;dd/MM/yyyy 'a las' hh:mm:ss a&quot;)&#xD;&#xA;return &quot;Subido por &quot;+author.firstName+&quot; &quot;+author.lastName+&quot; el &quot;+date;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+              <referencedElements xmi:type="expression:Expression" xmi:id="_1ow3kOCQEe6lNPqQpnRv-Q" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+              <referencedElements xmi:type="process:Document" xmi:id="_1ow3keCQEe6lNPqQpnRv-Q" name="registro_de_Asistencia"/>
+            </rightOperand>
+            <operator xmi:type="expression:Operator" xmi:id="_XwY5o-CQEe6lNPqQpnRv-Q" type="ASSIGNMENT"/>
+          </operations>
           <loopCondition xmi:type="expression:Expression" xmi:id="_Qj8aJNZVEe6czs75jjEdMA" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_Qj8aJdZVEe6czs75jjEdMA" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_Qj8aJtZVEe6czs75jjEdMA" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -2095,6 +2112,9 @@
       </data>
       <data xmi:type="process:JavaObjectData" xmi:id="_TzXUwNZbEe6czs75jjEdMA" name="notificaciones" dataType="_QB-dcrbfEe6VnqR2eJ5NUg" className="com.sanms.bonitasanms.model.Notifications">
         <defaultValue xmi:type="expression:Expression" xmi:id="_TzXUwdZbEe6czs75jjEdMA" name="init_notificaciones()" content="import com.sanms.bonitasanms.model.Notifications&#xD;&#xA;&#xD;&#xA;return new Notifications()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.Notifications"/>
+      </data>
+      <data xmi:type="process:Data" xmi:id="_VEtWgOCQEe6lNPqQpnRv-Q" name="asistenciaDocFecha" dataType="_QB-dcbbfEe6VnqR2eJ5NUg">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_VEtWgeCQEe6lNPqQpnRv-Q" content=""/>
       </data>
       <formMapping xmi:type="process:FormMapping" xmi:id="_QB-dVLbfEe6VnqR2eJ5NUg">
         <targetForm xmi:type="expression:Expression" xmi:id="_6_LC8M0FEe6h569gockE9A" name="rhcIndRequest" content="71e4ea54-e85b-435f-ab09-105ef646ecea" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
@@ -2191,7 +2211,7 @@
         <condition xmi:type="expression:Expression" xmi:id="_7H5aItv4Ee6IN9E7adyQqQ" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
       </connections>
       <actors xmi:type="process:Actor" xmi:id="_QB-dW7bfEe6VnqR2eJ5NUg" documentation="Analista de Administracion" name="Analista de Administracion" initiator="true"/>
-      <actors xmi:type="process:Actor" xmi:id="_-0Y_AM0bEe6h569gockE9A" name="Gerente Solicitante"/>
+      <actors xmi:type="process:Actor" xmi:id="_-0Y_AM0bEe6h569gockE9A" name="Solicitante"/>
       <actors xmi:type="process:Actor" xmi:id="_FFi8ENDiEe68P9ywsRnitQ" name="Sistema"/>
       <configurations xmi:type="configuration:Configuration" xmi:id="_smcsEM0UEe6h569gockE9A" name="Qualification" version="7.12.0-004" username="asandoval" password="asandoval">
         <actorMappings xmi:type="actormapping:ActorMappingsType" xmi:id="_smcsF80UEe6h569gockE9A">
@@ -2201,7 +2221,7 @@
             <roles xmi:type="actormapping:Roles" xmi:id="_smcsG80UEe6h569gockE9A"/>
             <users xmi:type="actormapping:Users" xmi:id="_smcsHM0UEe6h569gockE9A"/>
           </actorMapping>
-          <actorMapping xmi:type="actormapping:ActorMapping" xmi:id="_Fe6eUNDiEe68P9ywsRnitQ" name="Gerente Solicitante">
+          <actorMapping xmi:type="actormapping:ActorMapping" xmi:id="_Fe6eUNDiEe68P9ywsRnitQ" name="Solicitante">
             <groups xmi:type="actormapping:Groups" xmi:id="_Fe6eUdDiEe68P9ywsRnitQ"/>
             <memberships xmi:type="actormapping:Membership" xmi:id="_Fe6eUtDiEe68P9ywsRnitQ"/>
             <roles xmi:type="actormapping:Roles" xmi:id="_Fe6eU9DiEe68P9ywsRnitQ"/>

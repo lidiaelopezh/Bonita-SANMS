@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "rhcIndRequest",
   "name" : "rhcIndRequest",
-  "lastUpdate" : 1708122522630,
+  "lastUpdate" : 1710285565325,
   "rows" : [
     [
       {
@@ -235,7 +235,7 @@
                         },
                         "availableValues" : {
                           "type" : "expression",
-                          "value" : "listaManagers"
+                          "value" : "listaAnaAdmi"
                         },
                         "displayedKey" : {
                           "type" : "constant"
@@ -421,7 +421,7 @@
                           "value" : "left"
                         }
                       },
-                      "reference" : "62391d67-05d1-4cb0-91f6-a23cc07d2541",
+                      "reference" : "4311b509-0536-4d36-8da4-ce7b4cfed4e8",
                       "hasValidationError" : false,
                       "id" : "pbText"
                     }
@@ -748,7 +748,7 @@
         "var firstName = partes[0]; // \"Jorge\"\r",
         "var lastName = partes[1]; // \"Marin\"\r",
         "\r",
-        "var idEmployee = $data.apiManagers\r",
+        "var idEmployee = $data.apiAdmiAnaUsers\r",
         "    .filter(function(objeto) {\r",
         "        return objeto.firstname === firstName && objeto.lastname === lastName;\r",
         "    })\r",
@@ -772,6 +772,39 @@
       "type" : "urlparameter",
       "value" : [
         "id"
+      ],
+      "exposed" : false
+    },
+    "apiAdmiManagerGroup" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/group?p=0&c=100&f=name=ga"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "apiAdmiManager" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user?p=0&c=2&f=group_id={{apiAdmiManagerGroup[0].id}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "apiAdmiAnaUsers" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user?p=0&c=200&f=manager_id={{apiAdmiManager[0].id}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "listaAnaAdmi" : {
+      "type" : "expression",
+      "value" : [
+        "var apiManager = $data.apiAdmiAnaUsers;",
+        "var listaManagers = apiManager.map((m) => m.firstname + \" \" + m.lastname);",
+        "return listaManagers.sort()"
       ],
       "exposed" : false
     }
