@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "rhcreqInit",
   "name" : "rhcreqInit",
-  "lastUpdate" : 1709566201806,
+  "lastUpdate" : 1710457829329,
   "rows" : [
     [
       {
@@ -476,16 +476,16 @@
                     "value" : ""
                   },
                   "hidden" : {
-                    "type" : "constant",
-                    "value" : false
+                    "type" : "expression",
+                    "value" : "boolEsGerenteGeneral"
                   },
                   "disabled" : {
                     "type" : "constant",
                     "value" : false
                   },
                   "required" : {
-                    "type" : "constant",
-                    "value" : true
+                    "type" : "expression",
+                    "value" : "!boolEsGerenteGeneral"
                   },
                   "labelHidden" : {
                     "type" : "constant",
@@ -515,7 +515,8 @@
                     ]
                   },
                   "displayedKey" : {
-                    "type" : "constant"
+                    "type" : "constant",
+                    "value" : "No"
                   },
                   "returnedKey" : {
                     "type" : "constant"
@@ -558,7 +559,7 @@
                   },
                   "label" : {
                     "type" : "interpolation",
-                    "value" : "He gestionado internamente con la alta dirección en relación a las capacitaciones planificadas para mi área, en caso de que sea requerida alguna aprobación."
+                    "value" : "{{txtConfirmacion}}"
                   },
                   "value" : {
                     "type" : "variable",
@@ -772,6 +773,48 @@
       "type" : "urlparameter",
       "value" : [
         "id"
+      ],
+      "exposed" : false
+    },
+    "usuarioActual" : {
+      "type" : "url",
+      "value" : [
+        "../API/system/session/unusedId"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "apiGrupoGerenteGeneral" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/group?p=0&c=200&f=name=gg"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "apiUsuarioGerenteGeneral" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user?p=0&c=100&f=group_id={{apiGrupoGerenteGeneral[0].id}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "boolEsGerenteGeneral" : {
+      "type" : "expression",
+      "value" : [
+        "return $data.usuarioActual.user_id == $data.apiUsuarioGerenteGeneral[0].id;"
+      ],
+      "exposed" : false
+    },
+    "txtConfirmacion" : {
+      "type" : "expression",
+      "value" : [
+        "if($data.boolEsGerenteGeneral){",
+        "    return \"Como Gerente General, he validado el Documento de Requerimientos.\"",
+        "}else{",
+        "    return \"He gestionado internamente con la alta dirección en relación a las capacitaciones planificadas para mi área, en caso de que sea requerida alguna aprobación.\"",
+        "}"
       ],
       "exposed" : false
     }
