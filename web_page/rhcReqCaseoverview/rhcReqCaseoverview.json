@@ -3,7 +3,7 @@
   "previousArtifactVersion" : "2.1",
   "id" : "rhcReqCaseoverview",
   "name" : "rhcReqCaseoverview",
-  "lastUpdate" : 1710451643494,
+  "lastUpdate" : 1710780660477,
   "rows" : [
     [
       {
@@ -1181,10 +1181,14 @@
         "        };",
         "    });",
         "",
+        "//DOCUMENTOS",
         "var documentRefs = $data.data.documents ? groupBy($data.data.documents, \"name\") : [];",
-        "if($data.ggUpload.value != \"Si\"){",
+        "//Requerimiento de Capacitacion",
+        "var upload = ($data.ggUploadResponse == 200)? $data.ggUpload.value: $data.ggUploadArchived.value",
+        "if(upload != \"Si\"){",
         "    documentRefs = documentRefs.filter(objeto => objeto.name != \"requerimiento_de_Capacitacion_comentado\");",
         "}",
+        "",
         "for(var index = 0; index < documentRefs.length; index++){",
         "          var doc = documentRefs[index];",
         "          var allVersionsById = groupBy(doc.documents, $data.openedContext ? \"id\" : \"sourceObjectId\");",
@@ -1472,7 +1476,21 @@
       "value" : [
         "../API/bpm/caseVariable/{{caseId}}/ggUpload"
       ],
+      "advancedOptions" : {
+        "failedResponseValue" : "ggUploadResponse"
+      },
+      "exposed" : false
+    },
+    "ggUploadArchived" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/archivedCaseVariable/{{caseId}}/ggUpload"
+      ],
       "advancedOptions" : { },
+      "exposed" : false
+    },
+    "ggUploadResponse" : {
+      "type" : "constant",
       "exposed" : false
     }
   },

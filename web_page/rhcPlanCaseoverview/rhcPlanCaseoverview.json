@@ -3,7 +3,7 @@
   "previousArtifactVersion" : "2.1",
   "id" : "rhcPlanCaseoverview",
   "name" : "rhcPlanCaseoverview",
-  "lastUpdate" : 1710451556291,
+  "lastUpdate" : 1710780311514,
   "rows" : [
     [
       {
@@ -1181,10 +1181,14 @@
         "        };",
         "    });",
         "",
+        "//DOCUMENTOS",
         "var documentRefs = $data.data.documents ? groupBy($data.data.documents, \"name\") : [];",
-        "if($data.ggUpload.value != \"Si\"){",
+        "//Documento de Requerimineto",
+        "var upload = ($data.ggUploadResponse == \"200\")? $data.ggUpload.value: $data.ggUploadArchived.value;",
+        "if(upload != \"Si\"){",
         "    documentRefs = documentRefs.filter(objeto => objeto.name != \"plan_De_Capacitacion_Comentado\");",
         "}",
+        "",
         "for(var index = 0; index < documentRefs.length; index++){",
         "          var doc = documentRefs[index];",
         "          var allVersionsById = groupBy(doc.documents, $data.openedContext ? \"id\" : \"sourceObjectId\");",
@@ -1471,6 +1475,22 @@
       "type" : "url",
       "value" : [
         "../API/bpm/caseVariable/{{caseId}}/ggDocument"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "ggUploadResponse",
+        "failedResponseValue" : "ggUploadFail"
+      },
+      "exposed" : false
+    },
+    "ggUploadResponse" : {
+      "type" : "constant",
+      "exposed" : false
+    },
+    "ggUploadArchived" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/archivedCaseVariable/{{caseId}}/ggDocument"
       ],
       "advancedOptions" : { },
       "exposed" : false
