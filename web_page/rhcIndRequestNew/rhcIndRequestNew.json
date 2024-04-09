@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "rhcIndRequestNew",
   "name" : "rhcIndRequestNew",
-  "lastUpdate" : 1712078288964,
+  "lastUpdate" : 1712678896663,
   "rows" : [
     [
       {
@@ -390,74 +390,6 @@
                           "type" : "constant",
                           "value" : false
                         },
-                        "readOnly" : {
-                          "type" : "constant",
-                          "value" : false
-                        },
-                        "required" : {
-                          "type" : "constant",
-                          "value" : true
-                        },
-                        "labelHidden" : {
-                          "type" : "constant",
-                          "value" : false
-                        },
-                        "label" : {
-                          "type" : "interpolation",
-                          "value" : "Fecha de Capacitación"
-                        },
-                        "labelPosition" : {
-                          "type" : "constant",
-                          "value" : "top"
-                        },
-                        "labelWidth" : {
-                          "type" : "constant",
-                          "value" : 4
-                        },
-                        "value" : {
-                          "type" : "variable",
-                          "value" : "formInput.requestInput.fechaCapacitacion"
-                        },
-                        "dateFormat" : {
-                          "type" : "constant",
-                          "value" : "dd/MM/yyyy"
-                        },
-                        "placeholder" : {
-                          "type" : "interpolation",
-                          "value" : "Ingrese la Fecha de la Capacitación"
-                        },
-                        "showToday" : {
-                          "type" : "constant",
-                          "value" : false
-                        },
-                        "todayLabel" : {
-                          "type" : "interpolation",
-                          "value" : "Today"
-                        }
-                      },
-                      "reference" : "5816d4f5-d533-45bb-8ccd-25a71b61b052",
-                      "hasValidationError" : false,
-                      "id" : "customDatePickerMin"
-                    }
-                  ],
-                  [
-                    {
-                      "type" : "component",
-                      "dimension" : {
-                        "xs" : 12,
-                        "sm" : 12,
-                        "md" : 12,
-                        "lg" : 12
-                      },
-                      "propertyValues" : {
-                        "cssClasses" : {
-                          "type" : "constant",
-                          "value" : ""
-                        },
-                        "hidden" : {
-                          "type" : "constant",
-                          "value" : false
-                        },
                         "text" : {
                           "type" : "interpolation",
                           "value" : "Descargar Formato de Ficha de Capacitación"
@@ -820,8 +752,7 @@
         "  \"requestInput\" : {\r",
         "    \"subject\" : \"\",\r",
         "    \"solicitanteId\" : \"\",\r",
-        "    \"tipoFormativo\" : \"\",\r",
-        "    \"fechaCapacitacion\":\"\"\r",
+        "    \"tipoFormativo\" : \"\"\r",
         "  }\r",
         "}"
       ],
@@ -851,31 +782,6 @@
         "\tfichaDocument: $data.formInput.fichaDocument,",
         "\trequestInput: $data.formInput.requestInput",
         "}"
-      ],
-      "exposed" : false
-    },
-    "apiRolManager" : {
-      "type" : "url",
-      "value" : [
-        "../API/identity/role?p=0&c=100&f=displayName=Manager"
-      ],
-      "advancedOptions" : { },
-      "exposed" : false
-    },
-    "apiManagers" : {
-      "type" : "url",
-      "value" : [
-        "../API/identity/user?p=0&c=100&f=role_id={{apiRolManager[0].id}}&f=enabled=true"
-      ],
-      "advancedOptions" : { },
-      "exposed" : false
-    },
-    "listaManagers" : {
-      "type" : "expression",
-      "value" : [
-        "var apiManager = $data.apiManagers;",
-        "var listaManagers = apiManager.map((m) => m.firstname + \" \" + m.lastname);",
-        "return listaManagers.sort()"
       ],
       "exposed" : false
     },
@@ -920,26 +826,10 @@
       ],
       "exposed" : false
     },
-    "apiAdmiManagerGroup" : {
-      "type" : "url",
-      "value" : [
-        "../API/identity/group?p=0&c=100&f=name=ga"
-      ],
-      "advancedOptions" : { },
-      "exposed" : false
-    },
-    "apiAdmiManager" : {
-      "type" : "url",
-      "value" : [
-        "../API/identity/user?p=0&c=2&f=group_id={{apiAdmiManagerGroup[0].id}}"
-      ],
-      "advancedOptions" : { },
-      "exposed" : false
-    },
     "apiAdmiAnaUsers" : {
       "type" : "url",
       "value" : [
-        "../API/identity/user?p=0&c=200&f=manager_id={{apiAdmiManager[0].id}}"
+        "../API/identity/user?p=0&c=200&f=group_id={{apiAdmiAnaGroup[0].id}}&f=enabled=true"
       ],
       "advancedOptions" : { },
       "exposed" : false
@@ -947,10 +837,18 @@
     "listaAnaAdmi" : {
       "type" : "expression",
       "value" : [
-        "var apiManager = $data.apiAdmiAnaUsers;",
+        "var apiManager = $data.apiAdmiAnaUsers",
         "var listaManagers = apiManager.map((m) => m.firstname + \" \" + m.lastname);",
         "return listaManagers.sort()"
       ],
+      "exposed" : false
+    },
+    "apiAdmiAnaGroup" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/group?p=0&c=1&f=name=admi_ana"
+      ],
+      "advancedOptions" : { },
       "exposed" : false
     }
   },
