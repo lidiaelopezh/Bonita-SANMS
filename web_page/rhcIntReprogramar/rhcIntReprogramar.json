@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "rhcIntReprogramar",
   "name" : "rhcIntReprogramar",
-  "lastUpdate" : 1712352339450,
+  "lastUpdate" : 1712944232900,
   "rows" : [
     [
       {
@@ -161,6 +161,127 @@
               {
                 "type" : "component",
                 "dimension" : {
+                  "xs" : 12,
+                  "sm" : 12,
+                  "md" : 12,
+                  "lg" : 12
+                },
+                "propertyValues" : {
+                  "cssClasses" : {
+                    "type" : "constant",
+                    "value" : ""
+                  },
+                  "hidden" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "labelHidden" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "label" : {
+                    "type" : "interpolation",
+                    "value" : "Motivo de Reprogramación"
+                  },
+                  "labelPosition" : {
+                    "type" : "constant",
+                    "value" : "top"
+                  },
+                  "labelWidth" : {
+                    "type" : "constant",
+                    "value" : 4
+                  },
+                  "allowHTML" : {
+                    "type" : "constant",
+                    "value" : true
+                  },
+                  "text" : {
+                    "type" : "interpolation",
+                    "value" : "{{gConfirma.value}}"
+                  },
+                  "alignment" : {
+                    "type" : "constant",
+                    "value" : "left"
+                  }
+                },
+                "reference" : "ba3940bf-4abd-407a-97b2-dbe36453b3ee",
+                "hasValidationError" : false,
+                "id" : "pbText"
+              }
+            ],
+            [
+              {
+                "type" : "component",
+                "dimension" : {
+                  "xs" : 12,
+                  "sm" : 12,
+                  "md" : 12,
+                  "lg" : 12
+                },
+                "propertyValues" : {
+                  "cssClasses" : {
+                    "type" : "constant",
+                    "value" : ""
+                  },
+                  "hidden" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "disabled" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "required" : {
+                    "type" : "constant",
+                    "value" : true
+                  },
+                  "labelHidden" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "label" : {
+                    "type" : "interpolation",
+                    "value" : "Modificar la Ficha de Capacitación"
+                  },
+                  "labelPosition" : {
+                    "type" : "constant",
+                    "value" : "top"
+                  },
+                  "labelWidth" : {
+                    "type" : "constant",
+                    "value" : 4
+                  },
+                  "inline" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "availableValues" : {
+                    "type" : "constant",
+                    "value" : [
+                      "SI",
+                      "No"
+                    ]
+                  },
+                  "displayedKey" : {
+                    "type" : "constant"
+                  },
+                  "returnedKey" : {
+                    "type" : "constant"
+                  },
+                  "selectedValue" : {
+                    "type" : "variable",
+                    "value" : "formInput.fichaMod"
+                  }
+                },
+                "reference" : "6de3134c-4be2-42c7-b449-b6a6c5b4582c",
+                "hasValidationError" : false,
+                "id" : "pbRadioButtons"
+              }
+            ],
+            [
+              {
+                "type" : "component",
+                "dimension" : {
                   "md" : 12,
                   "sm" : 12,
                   "xs" : 12,
@@ -172,8 +293,8 @@
                     "value" : false
                   },
                   "hidden" : {
-                    "type" : "constant",
-                    "value" : false
+                    "type" : "expression",
+                    "value" : "formInput.fichaMod != \"No\""
                   },
                   "labelPosition" : {
                     "type" : "constant",
@@ -204,8 +325,8 @@
                     "value" : "context.ficha_de_Capacitacion_ref.newValue"
                   },
                   "required" : {
-                    "type" : "constant",
-                    "value" : true
+                    "type" : "expression",
+                    "value" : "formInput.fichaMod == \"No\""
                   },
                   "url" : {
                     "type" : "constant",
@@ -441,6 +562,7 @@
       "value" : [
         "if( $data.context ){",
         "\treturn {",
+        "\t    fichaMod:$data.formInput.fichaMod,",
         "\t\tfichaDoc: {",
         "\t\t\tid: $data.context.ficha_de_Capacitacion_ref && $data.context.ficha_de_Capacitacion_ref.id ? $data.context.ficha_de_Capacitacion_ref.id.toString() : null,",
         "\t\t\tfilename: $data.context.ficha_de_Capacitacion_ref.newValue && $data.context.ficha_de_Capacitacion_ref.newValue.filename ? $data.context.ficha_de_Capacitacion_ref.newValue.filename : null,",
@@ -464,6 +586,31 @@
       "value" : [
         "id"
       ],
+      "exposed" : false
+    },
+    "formInput" : {
+      "type" : "json",
+      "value" : [
+        "{",
+        "    \"fichaMod\": \"\"",
+        "}"
+      ],
+      "exposed" : false
+    },
+    "metadata" : {
+      "type" : "url",
+      "value" : [
+        "../{{context.metadata_ref.link}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "gConfirma" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/caseVariable/{{metadata.processInstanceId}}/gConfirma"
+      ],
+      "advancedOptions" : { },
       "exposed" : false
     }
   },
