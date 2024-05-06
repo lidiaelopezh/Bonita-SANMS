@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "rhcreqInit",
   "name" : "rhcreqInit",
-  "lastUpdate" : 1711494524898,
+  "lastUpdate" : 1715010128240,
   "rows" : [
     [
       {
@@ -789,7 +789,11 @@
       "value" : [
         "../API/identity/group?p=0&c=200&f=name=gg"
       ],
-      "advancedOptions" : { },
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
       "exposed" : false
     },
     "apiUsuarioGerenteGeneral" : {
@@ -797,13 +801,23 @@
       "value" : [
         "../API/identity/user?p=0&c=100&f=group_id={{apiGrupoGerenteGeneral[0].id}}"
       ],
-      "advancedOptions" : { },
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
       "exposed" : false
     },
     "boolEsGerenteGeneral" : {
       "type" : "expression",
       "value" : [
-        "return $data.usuarioActual.user_id == $data.apiUsuarioGerenteGeneral[0].id;"
+        "// Recorremos cada elemento en el arreglo",
+        "for (let i = 0; i < $data.apiUsuarioGerenteGeneral.length; i++) {",
+        "    if ($data.usuarioActual.user_id === $data.apiUsuarioGerenteGeneral[i].id) {",
+        "        return true; // Retorna true si encuentra un ID coincidente",
+        "    }",
+        "}",
+        "return false; // Retorna false si no encuentra ninguna coincidencia"
       ],
       "exposed" : false
     },
