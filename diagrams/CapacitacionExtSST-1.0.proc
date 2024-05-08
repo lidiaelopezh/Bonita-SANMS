@@ -374,6 +374,138 @@
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_z3pSEgMoEe-2Q4-qgTot0A" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_z3pSEQMoEe-2Q4-qgTot0A" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_z3pSEwMoEe-2Q4-qgTot0A" name="" content="" returnTypeFixed="true"/>
+          <connectors xmi:type="process:Connector" xmi:id="_M2aZgAPpEe-kbIXiRtW5pg" name="Asignar Tarea Actual" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_M2aZgQPpEe-kbIXiRtW5pg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M2aZggPpEe-kbIXiRtW5pg" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_M2aZgwPpEe-kbIXiRtW5pg" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M2aZhAPpEe-kbIXiRtW5pg" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_M2aZhQPpEe-kbIXiRtW5pg" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M2aZhgPpEe-kbIXiRtW5pg" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_M2aZhwPpEe-kbIXiRtW5pg" name="tareaActual()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).name" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_trJa4APpEe-kbIXiRtW5pg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_trJa4QPpEe-kbIXiRtW5pg" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_M2aZigPpEe-kbIXiRtW5pg">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_M2aZiwPpEe-kbIXiRtW5pg" name="metadata" content="metadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_M2aZjAPpEe-kbIXiRtW5pg" name="metadata" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_M2aZjQPpEe-kbIXiRtW5pg" name="resultTarea()" content="result" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="definition:Output" xmi:id="_M2aZjgPpEe-kbIXiRtW5pg" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_M2aZjwPpEe-kbIXiRtW5pg" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_CNP0sAPkEe-kbIXiRtW5pg" name="Asignar Variables de Notificacion" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_CNP0sQPkEe-kbIXiRtW5pg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_CNP0sgPkEe-kbIXiRtW5pg" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_CNP0swPkEe-kbIXiRtW5pg" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_CNP0tAPkEe-kbIXiRtW5pg" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_CNP0tQPkEe-kbIXiRtW5pg" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_CNP0tgPkEe-kbIXiRtW5pg" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_CNP0twPkEe-kbIXiRtW5pg" name="variablesNotificacion()" content="import com.sanms.bonitasanms.model.Notifications&#xD;&#xA;&#xD;&#xA;def newNotif = new Notifications()&#xD;&#xA;&#xD;&#xA;//EMAIL&#xD;&#xA;def email = apiAccessor.identityAPI.getUserContactData(request.requesterId,false).email&#xD;&#xA;newNotif.setEmail(email)&#xD;&#xA;&#xD;&#xA;//SUBJECT&#xD;&#xA;def sbj = &quot;&quot;&#xD;&#xA;def sbjNotif = &quot;BONITASANMS - SOLICITUD N°&quot;+&quot;${metadata.processInstanceId} &quot;+&quot;: &quot; + &quot;${metadata.currentTask.toUpperCase()} &quot;&#xD;&#xA;def sbjRec = &quot;BONITASANMS - SOLICITUD N°&quot;+&quot;${metadata.processInstanceId} &quot;+&quot;(RECORDATORIO): &quot; + &quot;${metadata.currentTask.toUpperCase()} &quot;&#xD;&#xA;newNotif.setSbj([sbjNotif,sbjRec])&#xD;&#xA;&#xD;&#xA;//MESSAGE&#xD;&#xA;def processName = apiAccessor.processAPI.getProcessDefinition(processDefinitionId).getName()&#xD;&#xA;def mensaje = (String)&#x9;&quot;&lt;strong>Tienes una actividad pendiente en el proceso:&lt;/strong> &quot;+processName+&quot;&lt;br>&lt;br>&quot;+&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&quot;&lt;strong>Asunto: &lt;/strong>${request.subject}&lt;br>&quot;&#xD;&#xA;newNotif.setMsj(mensaje)&#xD;&#xA;//TASK&#xD;&#xA;newNotif.setTask(activityInstanceId)&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;return newNotif" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_CHzpwA1VEe-Flv4O4of4ug" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_CHzpwQ1VEe-Flv4O4of4ug" name="metadata" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_CHzpwg1VEe-Flv4O4of4ug" name="processDefinitionId" content="processDefinitionId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_CHzpww1VEe-Flv4O4of4ug" name="request" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.RhTrainingExtRequest"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_CHzpxA1VEe-Flv4O4of4ug" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_CNP0uwPkEe-kbIXiRtW5pg">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_CNP0vAPkEe-kbIXiRtW5pg" name="notificaciones" content="notificaciones" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.Notifications">
+                <referencedElements xmi:type="process:JavaObjectData" xmi:id="_H10U1gPmEe-kbIXiRtW5pg" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_CNP0vQPkEe-kbIXiRtW5pg" name="resultNotif()" content="result" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.Notifications">
+                <referencedElements xmi:type="definition:Output" xmi:id="_H10U1wPmEe-kbIXiRtW5pg" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_CNP0vwPkEe-kbIXiRtW5pg" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_915PYAPiEe-kbIXiRtW5pg" name="Enviar Correo " definitionId="email" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.2.0">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_915PYQPiEe-kbIXiRtW5pg" definitionId="email" version="1.2.0" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PYgPiEe-kbIXiRtW5pg" key="smtpHost">
+                <expression xmi:type="expression:Expression" xmi:id="_915PYwPiEe-kbIXiRtW5pg" name="smtpHost()" content="return parametrosGlobales.emailHost" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_915PZAPiEe-kbIXiRtW5pg" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PZQPiEe-kbIXiRtW5pg" key="smtpPort">
+                <expression xmi:type="expression:Expression" xmi:id="_915PZgPiEe-kbIXiRtW5pg" name="465" content="465" returnType="java.lang.Integer" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PZwPiEe-kbIXiRtW5pg" key="sslSupport">
+                <expression xmi:type="expression:Expression" xmi:id="_915PaAPiEe-kbIXiRtW5pg" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PaQPiEe-kbIXiRtW5pg" key="starttlsSupport">
+                <expression xmi:type="expression:Expression" xmi:id="_915PagPiEe-kbIXiRtW5pg" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PawPiEe-kbIXiRtW5pg" key="trustCertificate">
+                <expression xmi:type="expression:Expression" xmi:id="_915PbAPiEe-kbIXiRtW5pg" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PbQPiEe-kbIXiRtW5pg" key="userName">
+                <expression xmi:type="expression:Expression" xmi:id="_915PbgPiEe-kbIXiRtW5pg" name="userName()" content="return parametrosGlobales.emailUser" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_915PbwPiEe-kbIXiRtW5pg" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PcAPiEe-kbIXiRtW5pg" key="password">
+                <expression xmi:type="expression:Expression" xmi:id="_915PcQPiEe-kbIXiRtW5pg" name="password()" content="return parametrosGlobales.emailPass" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_915PcgPiEe-kbIXiRtW5pg" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PcwPiEe-kbIXiRtW5pg" key="from">
+                <expression xmi:type="expression:Expression" xmi:id="_915PdAPiEe-kbIXiRtW5pg" name="bonitasanms-noreply@sanms.com" content="bonitasanms-noreply@sanms.com" interpreter="GROOVY" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PdQPiEe-kbIXiRtW5pg" key="returnPath">
+                <expression xmi:type="expression:Expression" xmi:id="_915PdgPiEe-kbIXiRtW5pg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PdwPiEe-kbIXiRtW5pg" key="to">
+                <expression xmi:type="expression:Expression" xmi:id="_915PeAPiEe-kbIXiRtW5pg" name="to()" content="notificaciones.email" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_915PeQPiEe-kbIXiRtW5pg" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PegPiEe-kbIXiRtW5pg" key="bcc">
+                <expression xmi:type="expression:Expression" xmi:id="_915PewPiEe-kbIXiRtW5pg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PfAPiEe-kbIXiRtW5pg" key="cc">
+                <expression xmi:type="expression:Expression" xmi:id="_915PfQPiEe-kbIXiRtW5pg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PfgPiEe-kbIXiRtW5pg" key="subject">
+                <expression xmi:type="expression:Expression" xmi:id="_915PfwPiEe-kbIXiRtW5pg" name="subject()" content="notificaciones.sbj[0]" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_915PgAPiEe-kbIXiRtW5pg" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PgQPiEe-kbIXiRtW5pg" key="html">
+                <expression xmi:type="expression:Expression" xmi:id="_915PggPiEe-kbIXiRtW5pg" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PgwPiEe-kbIXiRtW5pg" key="message">
+                <expression xmi:type="expression:Expression" xmi:id="_915PhAPiEe-kbIXiRtW5pg" name="&lt;pattern-expression>" content="&lt;p>${notificaciones.msj}&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_915PhQPiEe-kbIXiRtW5pg" name="notificaciones.msj" content="notificaciones.msj" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                    <referencedElements xmi:type="expression:Expression" xmi:id="_915PhgPiEe-kbIXiRtW5pg" name="notificaciones" content="notificaciones" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.Notifications">
+                      <referencedElements xmi:type="process:JavaObjectData" xmi:id="_915PhwPiEe-kbIXiRtW5pg" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+                    </referencedElements>
+                  </referencedElements>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PiAPiEe-kbIXiRtW5pg" key="headers">
+                <expression xmi:type="expression:TableExpression" xmi:id="_915PiQPiEe-kbIXiRtW5pg"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PigPiEe-kbIXiRtW5pg" key="charset">
+                <expression xmi:type="expression:Expression" xmi:id="_915PiwPiEe-kbIXiRtW5pg" name="UTF-8" content="UTF-8" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PjAPiEe-kbIXiRtW5pg" key="replyTo">
+                <expression xmi:type="expression:Expression" xmi:id="_915PjQPiEe-kbIXiRtW5pg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PjgPiEe-kbIXiRtW5pg" key="attachments">
+                <expression xmi:type="expression:ListExpression" xmi:id="_915PjwPiEe-kbIXiRtW5pg"/>
+              </parameters>
+            </configuration>
+          </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_XqpWMAM7Ee-2Q4-qgTot0A">
             <leftOperand xmi:type="expression:Expression" xmi:id="_XqpWMQM7Ee-2Q4-qgTot0A" name="confirmacion" content="confirmacion" type="TYPE_VARIABLE">
               <referencedElements xmi:type="process:Data" xmi:id="_YCenYAM7Ee-2Q4-qgTot0A" name="confirmacion" dataType="_ikOE4QJzEe-IOcv4dKDquA"/>
@@ -429,6 +561,138 @@
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_ChqKQQM7Ee-2Q4-qgTot0A" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_ChqKQAM7Ee-2Q4-qgTot0A" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_ChqKQgM7Ee-2Q4-qgTot0A" name="" content="" returnTypeFixed="true"/>
+          <connectors xmi:type="process:Connector" xmi:id="_MynxMA1WEe-Flv4O4of4ug" name="Asignar Tarea Actual" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_MynxMQ1WEe-Flv4O4of4ug" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_MynxMg1WEe-Flv4O4of4ug" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_MynxMw1WEe-Flv4O4of4ug" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_MynxNA1WEe-Flv4O4of4ug" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_MynxNQ1WEe-Flv4O4of4ug" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_MynxNg1WEe-Flv4O4of4ug" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_MynxNw1WEe-Flv4O4of4ug" name="tareaActual()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).name" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_MynxOA1WEe-Flv4O4of4ug" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_MynxOQ1WEe-Flv4O4of4ug" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_MynxOg1WEe-Flv4O4of4ug">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_MynxOw1WEe-Flv4O4of4ug" name="metadata" content="metadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_MynxPA1WEe-Flv4O4of4ug" name="metadata" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_MynxPQ1WEe-Flv4O4of4ug" name="resultTarea()" content="result" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="definition:Output" xmi:id="_MynxPg1WEe-Flv4O4of4ug" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_MynxPw1WEe-Flv4O4of4ug" type="JAVA_METHOD" expression="setCurrentTask">
+                <inputTypes>java.lang.String</inputTypes>
+              </operator>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_M0kR8A1WEe-Flv4O4of4ug" name="Asignar Variables de Notificacion" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_M0kR8Q1WEe-Flv4O4of4ug" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M0kR8g1WEe-Flv4O4of4ug" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_M0kR8w1WEe-Flv4O4of4ug" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M0kR9A1WEe-Flv4O4of4ug" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_M0kR9Q1WEe-Flv4O4of4ug" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M0kR9g1WEe-Flv4O4of4ug" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_M0kR9w1WEe-Flv4O4of4ug" name="variablesNotificacion()" content="import com.sanms.bonitasanms.model.Notifications&#xD;&#xA;&#xD;&#xA;def newNotif = new Notifications()&#xD;&#xA;&#xD;&#xA;//EMAIL&#xD;&#xA;def email = apiAccessor.identityAPI.getUserContactData(request.requesterId,false).email&#xD;&#xA;newNotif.setEmail(email)&#xD;&#xA;&#xD;&#xA;//SUBJECT&#xD;&#xA;def sbj = &quot;&quot;&#xD;&#xA;def sbjNotif = &quot;BONITASANMS - SOLICITUD N°&quot;+&quot;${metadata.processInstanceId} &quot;+&quot;: &quot; + &quot;${metadata.currentTask.toUpperCase()} &quot;&#xD;&#xA;def sbjRec = &quot;BONITASANMS - SOLICITUD N°&quot;+&quot;${metadata.processInstanceId} &quot;+&quot;(RECORDATORIO): &quot; + &quot;${metadata.currentTask.toUpperCase()} &quot;&#xD;&#xA;newNotif.setSbj([sbjNotif,sbjRec])&#xD;&#xA;&#xD;&#xA;//MESSAGE&#xD;&#xA;def processName = apiAccessor.processAPI.getProcessDefinition(processDefinitionId).getName()&#xD;&#xA;def mensaje = (String)&#x9;&quot;&lt;strong>Tienes una actividad pendiente en el proceso:&lt;/strong> &quot;+processName+&quot;&lt;br>&lt;br>&quot;+&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&quot;&lt;strong>Asunto: &lt;/strong>${request.subject}&lt;br>&quot;&#xD;&#xA;newNotif.setMsj(mensaje)&#xD;&#xA;//TASK&#xD;&#xA;newNotif.setTask(activityInstanceId)&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;return newNotif" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_M0kR-A1WEe-Flv4O4of4ug" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_M0kR-Q1WEe-Flv4O4of4ug" name="metadata" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_M0kR-g1WEe-Flv4O4of4ug" name="processDefinitionId" content="processDefinitionId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_M0kR-w1WEe-Flv4O4of4ug" name="request" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.RhTrainingExtRequest"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_M0kR_A1WEe-Flv4O4of4ug" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_M0kR_Q1WEe-Flv4O4of4ug">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_M0kR_g1WEe-Flv4O4of4ug" name="notificaciones" content="notificaciones" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.Notifications">
+                <referencedElements xmi:type="process:JavaObjectData" xmi:id="_M0kR_w1WEe-Flv4O4of4ug" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_M0kSAA1WEe-Flv4O4of4ug" name="resultNotif()" content="result" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.Notifications">
+                <referencedElements xmi:type="definition:Output" xmi:id="_M0kSAQ1WEe-Flv4O4of4ug" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_M0kSAg1WEe-Flv4O4of4ug" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_M29eoA1WEe-Flv4O4of4ug" name="Enviar Correo" definitionId="email" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.2.0">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_M29eoQ1WEe-Flv4O4of4ug" definitionId="email" version="1.2.0" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29eog1WEe-Flv4O4of4ug" key="smtpHost">
+                <expression xmi:type="expression:Expression" xmi:id="_M29eow1WEe-Flv4O4of4ug" name="smtpHost()" content="return parametrosGlobales.emailHost" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_M29epA1WEe-Flv4O4of4ug" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29epQ1WEe-Flv4O4of4ug" key="smtpPort">
+                <expression xmi:type="expression:Expression" xmi:id="_M29epg1WEe-Flv4O4of4ug" name="465" content="465" returnType="java.lang.Integer" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29epw1WEe-Flv4O4of4ug" key="sslSupport">
+                <expression xmi:type="expression:Expression" xmi:id="_M29eqA1WEe-Flv4O4of4ug" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29eqQ1WEe-Flv4O4of4ug" key="starttlsSupport">
+                <expression xmi:type="expression:Expression" xmi:id="_M29eqg1WEe-Flv4O4of4ug" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29eqw1WEe-Flv4O4of4ug" key="trustCertificate">
+                <expression xmi:type="expression:Expression" xmi:id="_M29erA1WEe-Flv4O4of4ug" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29erQ1WEe-Flv4O4of4ug" key="userName">
+                <expression xmi:type="expression:Expression" xmi:id="_M29erg1WEe-Flv4O4of4ug" name="userName()" content="return parametrosGlobales.emailUser" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_M29erw1WEe-Flv4O4of4ug" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29esA1WEe-Flv4O4of4ug" key="password">
+                <expression xmi:type="expression:Expression" xmi:id="_M29esQ1WEe-Flv4O4of4ug" name="password()" content="return parametrosGlobales.emailPass" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_M29esg1WEe-Flv4O4of4ug" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29esw1WEe-Flv4O4of4ug" key="from">
+                <expression xmi:type="expression:Expression" xmi:id="_M29etA1WEe-Flv4O4of4ug" name="bonitasanms-noreply@sanms.com" content="bonitasanms-noreply@sanms.com" interpreter="GROOVY" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29etQ1WEe-Flv4O4of4ug" key="returnPath">
+                <expression xmi:type="expression:Expression" xmi:id="_M29etg1WEe-Flv4O4of4ug" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29etw1WEe-Flv4O4of4ug" key="to">
+                <expression xmi:type="expression:Expression" xmi:id="_M29euA1WEe-Flv4O4of4ug" name="to()" content="notificaciones.email" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_M29euQ1WEe-Flv4O4of4ug" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29eug1WEe-Flv4O4of4ug" key="bcc">
+                <expression xmi:type="expression:Expression" xmi:id="_M29euw1WEe-Flv4O4of4ug" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29evA1WEe-Flv4O4of4ug" key="cc">
+                <expression xmi:type="expression:Expression" xmi:id="_M29evQ1WEe-Flv4O4of4ug" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29evg1WEe-Flv4O4of4ug" key="subject">
+                <expression xmi:type="expression:Expression" xmi:id="_M29evw1WEe-Flv4O4of4ug" name="subject()" content="notificaciones.sbj[0]" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_M29ewA1WEe-Flv4O4of4ug" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29ewQ1WEe-Flv4O4of4ug" key="html">
+                <expression xmi:type="expression:Expression" xmi:id="_M29ewg1WEe-Flv4O4of4ug" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29eww1WEe-Flv4O4of4ug" key="message">
+                <expression xmi:type="expression:Expression" xmi:id="_M29exA1WEe-Flv4O4of4ug" name="&lt;pattern-expression>" content="&lt;p>${notificaciones.msj}&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_M29exQ1WEe-Flv4O4of4ug" name="notificaciones.msj" content="notificaciones.msj" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                    <referencedElements xmi:type="expression:Expression" xmi:id="_M29exg1WEe-Flv4O4of4ug" name="notificaciones" content="notificaciones" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.Notifications">
+                      <referencedElements xmi:type="process:JavaObjectData" xmi:id="_M29exw1WEe-Flv4O4of4ug" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+                    </referencedElements>
+                  </referencedElements>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29eyA1WEe-Flv4O4of4ug" key="headers">
+                <expression xmi:type="expression:TableExpression" xmi:id="_M29eyQ1WEe-Flv4O4of4ug"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29eyg1WEe-Flv4O4of4ug" key="charset">
+                <expression xmi:type="expression:Expression" xmi:id="_M29eyw1WEe-Flv4O4of4ug" name="UTF-8" content="UTF-8" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29ezA1WEe-Flv4O4of4ug" key="replyTo">
+                <expression xmi:type="expression:Expression" xmi:id="_M29ezQ1WEe-Flv4O4of4ug" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M29ezg1WEe-Flv4O4of4ug" key="attachments">
+                <expression xmi:type="expression:ListExpression" xmi:id="_M29ezw1WEe-Flv4O4of4ug"/>
+              </parameters>
+            </configuration>
+          </connectors>
           <loopCondition xmi:type="expression:Expression" xmi:id="_ChvCwAM7Ee-2Q4-qgTot0A" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_ChvCwQM7Ee-2Q4-qgTot0A" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_ChvCwgM7Ee-2Q4-qgTot0A" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -1786,6 +2050,110 @@
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_WFEmQg1REe-Flv4O4of4ug" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_WFEmQQ1REe-Flv4O4of4ug" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_WFEmQw1REe-Flv4O4of4ug" name="" content="" returnTypeFixed="true"/>
+          <connectors xmi:type="process:Connector" xmi:id="_grlqQA1XEe-Flv4O4of4ug" name="Asignar Variables de Notificacion11" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_grlqQQ1XEe-Flv4O4of4ug" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_grlqQg1XEe-Flv4O4of4ug" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_grlqQw1XEe-Flv4O4of4ug" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_grlqRA1XEe-Flv4O4of4ug" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_grlqRQ1XEe-Flv4O4of4ug" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_grlqRg1XEe-Flv4O4of4ug" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_grlqRw1XEe-Flv4O4of4ug" name="variablesNotificacion()" content="import com.sanms.bonitasanms.model.Notifications&#xD;&#xA;&#xD;&#xA;def newNotif = new Notifications()&#xD;&#xA;&#xD;&#xA;//EMAIL&#xD;&#xA;def email = apiAccessor.identityAPI.getUserContactData(taskAssigneeId,false).email&#xD;&#xA;newNotif.setEmail(email)&#xD;&#xA;&#xD;&#xA;//SUBJECT&#xD;&#xA;def sbj = &quot;&quot;&#xD;&#xA;def sbjNotif = &quot;BONITASANMS - SOLICITUD N°&quot;+&quot;${metadata.processInstanceId} &quot;+&quot;: &quot; + &quot;LA REPROGRAMACIÓN HA SIDO AÑADIDA AL PLAN DE CAPACITACIÓN &quot;&#xD;&#xA;newNotif.setSbj([sbjNotif,&quot; &quot;])&#xD;&#xA;&#xD;&#xA;//MESSAGE&#xD;&#xA;def processName = apiAccessor.processAPI.getProcessDefinition(processDefinitionId).getName()&#xD;&#xA;def mensaje = (String)&#x9;&quot;&lt;strong>La reprogramación de la Capacitación Externa ha sido añadida al Plan de Capacitación&lt;br>&lt;br>&quot;+&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&quot;No se requiere que realice alguna acción adicional&quot;&#xD;&#xA;newNotif.setMsj(mensaje)&#xD;&#xA;//TASK&#xD;&#xA;newNotif.setTask(activityInstanceId)&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;return newNotif" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_6F-Z8A1XEe-Flv4O4of4ug" name="processDefinitionId" content="processDefinitionId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_6F-Z8Q1XEe-Flv4O4of4ug" name="metadata" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_6F-Z8g1XEe-Flv4O4of4ug" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_6F-Z8w1XEe-Flv4O4of4ug" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_grlqTg1XEe-Flv4O4of4ug">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_grlqTw1XEe-Flv4O4of4ug" name="notificaciones" content="notificaciones" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.Notifications">
+                <referencedElements xmi:type="process:JavaObjectData" xmi:id="_grlqUA1XEe-Flv4O4of4ug" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_grlqUQ1XEe-Flv4O4of4ug" name="resultNotif()" content="result" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.Notifications">
+                <referencedElements xmi:type="definition:Output" xmi:id="_grlqUg1XEe-Flv4O4of4ug" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_grlqUw1XEe-Flv4O4of4ug" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_g2pqwA1XEe-Flv4O4of4ug" name="Enviar Correo 11" definitionId="email" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.2.0">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_g2pqwQ1XEe-Flv4O4of4ug" definitionId="email" version="1.2.0" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pqwg1XEe-Flv4O4of4ug" key="smtpHost">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pqww1XEe-Flv4O4of4ug" name="smtpHost()" content="return parametrosGlobales.emailHost" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_g2pqxA1XEe-Flv4O4of4ug" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pqxQ1XEe-Flv4O4of4ug" key="smtpPort">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pqxg1XEe-Flv4O4of4ug" name="465" content="465" returnType="java.lang.Integer" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pqxw1XEe-Flv4O4of4ug" key="sslSupport">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pqyA1XEe-Flv4O4of4ug" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pqyQ1XEe-Flv4O4of4ug" key="starttlsSupport">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pqyg1XEe-Flv4O4of4ug" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pqyw1XEe-Flv4O4of4ug" key="trustCertificate">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pqzA1XEe-Flv4O4of4ug" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pqzQ1XEe-Flv4O4of4ug" key="userName">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pqzg1XEe-Flv4O4of4ug" name="userName()" content="return parametrosGlobales.emailUser" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_g2pqzw1XEe-Flv4O4of4ug" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq0A1XEe-Flv4O4of4ug" key="password">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pq0Q1XEe-Flv4O4of4ug" name="password()" content="return parametrosGlobales.emailPass" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_g2pq0g1XEe-Flv4O4of4ug" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq0w1XEe-Flv4O4of4ug" key="from">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pq1A1XEe-Flv4O4of4ug" name="bonitasanms-noreply@sanms.com" content="bonitasanms-noreply@sanms.com" interpreter="GROOVY" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq1Q1XEe-Flv4O4of4ug" key="returnPath">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pq1g1XEe-Flv4O4of4ug" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq1w1XEe-Flv4O4of4ug" key="to">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pq2A1XEe-Flv4O4of4ug" name="to()" content="notificaciones.email" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_g2pq2Q1XEe-Flv4O4of4ug" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq2g1XEe-Flv4O4of4ug" key="bcc">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pq2w1XEe-Flv4O4of4ug" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq3A1XEe-Flv4O4of4ug" key="cc">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pq3Q1XEe-Flv4O4of4ug" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq3g1XEe-Flv4O4of4ug" key="subject">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pq3w1XEe-Flv4O4of4ug" name="subject()" content="notificaciones.sbj[0]" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_g2pq4A1XEe-Flv4O4of4ug" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq4Q1XEe-Flv4O4of4ug" key="html">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pq4g1XEe-Flv4O4of4ug" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq4w1XEe-Flv4O4of4ug" key="message">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pq5A1XEe-Flv4O4of4ug" name="&lt;pattern-expression>" content="&lt;p>${notificaciones.msj}&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_g2pq5Q1XEe-Flv4O4of4ug" name="notificaciones.msj" content="notificaciones.msj" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                    <referencedElements xmi:type="expression:Expression" xmi:id="_g2pq5g1XEe-Flv4O4of4ug" name="notificaciones" content="notificaciones" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.Notifications">
+                      <referencedElements xmi:type="process:JavaObjectData" xmi:id="_g2pq5w1XEe-Flv4O4of4ug" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+                    </referencedElements>
+                  </referencedElements>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq6A1XEe-Flv4O4of4ug" key="headers">
+                <expression xmi:type="expression:TableExpression" xmi:id="_g2pq6Q1XEe-Flv4O4of4ug"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq6g1XEe-Flv4O4of4ug" key="charset">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pq6w1XEe-Flv4O4of4ug" name="UTF-8" content="UTF-8" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq7A1XEe-Flv4O4of4ug" key="replyTo">
+                <expression xmi:type="expression:Expression" xmi:id="_g2pq7Q1XEe-Flv4O4of4ug" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g2pq7g1XEe-Flv4O4of4ug" key="attachments">
+                <expression xmi:type="expression:ListExpression" xmi:id="_g2pq7w1XEe-Flv4O4of4ug"/>
+              </parameters>
+            </configuration>
+          </connectors>
           <loopCondition xmi:type="expression:Expression" xmi:id="_WFEmRA1REe-Flv4O4of4ug" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_WFEmRQ1REe-Flv4O4of4ug" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_WFEmRg1REe-Flv4O4of4ug" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -2011,136 +2379,136 @@
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_4Gsw4gKCEe-IOcv4dKDquA" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_4Gsw4QKCEe-IOcv4dKDquA" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_4Gsw4wKCEe-IOcv4dKDquA" name="" content="" returnTypeFixed="true"/>
-          <connectors xmi:type="process:Connector" xmi:id="_M2aZgAPpEe-kbIXiRtW5pg" name="Asignar Tarea Actual" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
-            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_M2aZgQPpEe-kbIXiRtW5pg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M2aZggPpEe-kbIXiRtW5pg" key="script">
-                <expression xmi:type="expression:Expression" xmi:id="_M2aZgwPpEe-kbIXiRtW5pg" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+          <connectors xmi:type="process:Connector" xmi:id="_oPwtsA1UEe-Flv4O4of4ug" name="Asignar Tarea Actual1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_oPwtsQ1UEe-Flv4O4of4ug" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_oPwtsg1UEe-Flv4O4of4ug" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_oPwtsw1UEe-Flv4O4of4ug" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M2aZhAPpEe-kbIXiRtW5pg" key="variables">
-                <expression xmi:type="expression:Expression" xmi:id="_M2aZhQPpEe-kbIXiRtW5pg" returnType="java.util.List" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_oPwttA1UEe-Flv4O4of4ug" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_oPwttQ1UEe-Flv4O4of4ug" returnType="java.util.List" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_M2aZhgPpEe-kbIXiRtW5pg" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_M2aZhwPpEe-kbIXiRtW5pg" name="tareaActual()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).name" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_trJa4APpEe-kbIXiRtW5pg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_trJa4QPpEe-kbIXiRtW5pg" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_oPwttg1UEe-Flv4O4of4ug" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_oPwttw1UEe-Flv4O4of4ug" name="tareaActual()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).name" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_oPwtuA1UEe-Flv4O4of4ug" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_oPwtuQ1UEe-Flv4O4of4ug" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
                 </expression>
               </parameters>
             </configuration>
-            <outputs xmi:type="expression:Operation" xmi:id="_M2aZigPpEe-kbIXiRtW5pg">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_M2aZiwPpEe-kbIXiRtW5pg" name="metadata" content="metadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
-                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_M2aZjAPpEe-kbIXiRtW5pg" name="metadata" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+            <outputs xmi:type="expression:Operation" xmi:id="_oPwtug1UEe-Flv4O4of4ug">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_oPwtuw1UEe-Flv4O4of4ug" name="metadata" content="metadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_oPwtvA1UEe-Flv4O4of4ug" name="metadata" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
               </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_M2aZjQPpEe-kbIXiRtW5pg" name="resultTarea()" content="result" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
-                <referencedElements xmi:type="definition:Output" xmi:id="_M2aZjgPpEe-kbIXiRtW5pg" name="result" type="java.lang.Object"/>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_oPwtvQ1UEe-Flv4O4of4ug" name="resultTarea()" content="result" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="definition:Output" xmi:id="_oPwtvg1UEe-Flv4O4of4ug" name="result" type="java.lang.Object"/>
               </rightOperand>
-              <operator xmi:type="expression:Operator" xmi:id="_M2aZjwPpEe-kbIXiRtW5pg" type="JAVA_METHOD" expression="setCurrentTask">
+              <operator xmi:type="expression:Operator" xmi:id="_oPwtvw1UEe-Flv4O4of4ug" type="JAVA_METHOD" expression="setCurrentTask">
                 <inputTypes>java.lang.String</inputTypes>
               </operator>
             </outputs>
           </connectors>
-          <connectors xmi:type="process:Connector" xmi:id="_CNP0sAPkEe-kbIXiRtW5pg" name="Asignar Variables de Notificacion" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
-            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_CNP0sQPkEe-kbIXiRtW5pg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_CNP0sgPkEe-kbIXiRtW5pg" key="script">
-                <expression xmi:type="expression:Expression" xmi:id="_CNP0swPkEe-kbIXiRtW5pg" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+          <connectors xmi:type="process:Connector" xmi:id="_oa_tUA1UEe-Flv4O4of4ug" name="Asignar Variables de Notificacion1" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_oa_tUQ1UEe-Flv4O4of4ug" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_oa_tUg1UEe-Flv4O4of4ug" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_oa_tUw1UEe-Flv4O4of4ug" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_CNP0tAPkEe-kbIXiRtW5pg" key="variables">
-                <expression xmi:type="expression:Expression" xmi:id="_CNP0tQPkEe-kbIXiRtW5pg" returnType="java.util.List" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_oa_tVA1UEe-Flv4O4of4ug" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_oa_tVQ1UEe-Flv4O4of4ug" returnType="java.util.List" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_CNP0tgPkEe-kbIXiRtW5pg" key="fakeScriptExpression">
-                <expression xmi:type="expression:Expression" xmi:id="_CNP0twPkEe-kbIXiRtW5pg" name="variablesNotificacion()" content="import com.sanms.bonitasanms.model.Notifications&#xD;&#xA;&#xD;&#xA;def newNotif = new Notifications()&#xD;&#xA;&#xD;&#xA;//EMAIL&#xD;&#xA;def email = apiAccessor.identityAPI.getUserContactData(taskAssigneeId,false).email&#xD;&#xA;newNotif.setEmail(email)&#xD;&#xA;&#xD;&#xA;//SUBJECT&#xD;&#xA;def sbj = &quot;&quot;&#xD;&#xA;def sbjNotif = &quot;BONITASANMS - SOLICITUD N°&quot;+&quot;${metadata.processInstanceId} &quot;+&quot;: &quot; + &quot;${metadata.currentTask.toUpperCase()} &quot;&#xD;&#xA;def sbjRec = &quot;BONITASANMS - SOLICITUD N°&quot;+&quot;${metadata.processInstanceId} &quot;+&quot;(RECORDATORIO): &quot; + &quot;${metadata.currentTask.toUpperCase()} &quot;&#xD;&#xA;newNotif.setSbj([sbjNotif,sbjRec])&#xD;&#xA;&#xD;&#xA;//MESSAGE&#xD;&#xA;def processName = apiAccessor.processAPI.getProcessDefinition(processDefinitionId).getName()&#xD;&#xA;def mensaje = (String)&#x9;&quot;&lt;strong>Tienes una actividad pendiente en el proceso:&lt;/strong> &quot;+processName+&quot;&lt;br>&lt;br>&quot;+&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&quot;&lt;strong>Asunto: &lt;/strong>${request.subject}&lt;br>&quot;&#xD;&#xA;newNotif.setMsj(mensaje)&#xD;&#xA;//TASK&#xD;&#xA;newNotif.setTask(activityInstanceId)&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;return newNotif" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_KB3Y0APqEe-kbIXiRtW5pg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_KB3Y0QPqEe-kbIXiRtW5pg" name="taskAssigneeId" content="taskAssigneeId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_KB3Y0gPqEe-kbIXiRtW5pg" name="metadata" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_KB3Y0wPqEe-kbIXiRtW5pg" name="processDefinitionId" content="processDefinitionId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_KB3Y1APqEe-kbIXiRtW5pg" name="request" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.RhTrainingExtRequest"/>
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_KB3Y1QPqEe-kbIXiRtW5pg" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_oa_tVg1UEe-Flv4O4of4ug" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_oa_tVw1UEe-Flv4O4of4ug" name="variablesNotificacion()" content="import com.sanms.bonitasanms.model.Notifications&#xD;&#xA;&#xD;&#xA;def newNotif = new Notifications()&#xD;&#xA;&#xD;&#xA;//EMAIL&#xD;&#xA;def email = apiAccessor.identityAPI.getUserContactData(taskAssigneeId,false).email&#xD;&#xA;newNotif.setEmail(email)&#xD;&#xA;&#xD;&#xA;//SUBJECT&#xD;&#xA;def sbj = &quot;&quot;&#xD;&#xA;def sbjNotif = &quot;BONITASANMS - SOLICITUD N°&quot;+&quot;${metadata.processInstanceId} &quot;+&quot;: &quot; + &quot;${metadata.currentTask.toUpperCase()} &quot;&#xD;&#xA;def sbjRec = &quot;BONITASANMS - SOLICITUD N°&quot;+&quot;${metadata.processInstanceId} &quot;+&quot;(RECORDATORIO): &quot; + &quot;${metadata.currentTask.toUpperCase()} &quot;&#xD;&#xA;newNotif.setSbj([sbjNotif,sbjRec])&#xD;&#xA;&#xD;&#xA;//MESSAGE&#xD;&#xA;def processName = apiAccessor.processAPI.getProcessDefinition(processDefinitionId).getName()&#xD;&#xA;def mensaje = (String)&#x9;&quot;&lt;strong>Tienes una actividad pendiente en el proceso:&lt;/strong> &quot;+processName+&quot;&lt;br>&lt;br>&quot;+&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&quot;&lt;strong>Asunto: &lt;/strong>${request.subject}&lt;br>&quot;&#xD;&#xA;newNotif.setMsj(mensaje)&#xD;&#xA;//TASK&#xD;&#xA;newNotif.setTask(activityInstanceId)&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;return newNotif" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_oa_tWA1UEe-Flv4O4of4ug" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_oa_tWQ1UEe-Flv4O4of4ug" name="taskAssigneeId" content="taskAssigneeId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_oa_tWg1UEe-Flv4O4of4ug" name="metadata" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_oa_tWw1UEe-Flv4O4of4ug" name="processDefinitionId" content="processDefinitionId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_oa_tXA1UEe-Flv4O4of4ug" name="request" dataType="_ikOE5AJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.RhTrainingExtRequest"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_oa_tXQ1UEe-Flv4O4of4ug" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
                 </expression>
               </parameters>
             </configuration>
-            <outputs xmi:type="expression:Operation" xmi:id="_CNP0uwPkEe-kbIXiRtW5pg">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_CNP0vAPkEe-kbIXiRtW5pg" name="notificaciones" content="notificaciones" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.Notifications">
-                <referencedElements xmi:type="process:JavaObjectData" xmi:id="_H10U1gPmEe-kbIXiRtW5pg" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+            <outputs xmi:type="expression:Operation" xmi:id="_oa_tXg1UEe-Flv4O4of4ug">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_oa_tXw1UEe-Flv4O4of4ug" name="notificaciones" content="notificaciones" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.Notifications">
+                <referencedElements xmi:type="process:JavaObjectData" xmi:id="_oa_tYA1UEe-Flv4O4of4ug" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
               </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_CNP0vQPkEe-kbIXiRtW5pg" name="resultNotif()" content="result" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.Notifications">
-                <referencedElements xmi:type="definition:Output" xmi:id="_H10U1wPmEe-kbIXiRtW5pg" name="result" type="java.lang.Object"/>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_oa_tYQ1UEe-Flv4O4of4ug" name="resultNotif()" content="result" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.Notifications">
+                <referencedElements xmi:type="definition:Output" xmi:id="_oa_tYg1UEe-Flv4O4of4ug" name="result" type="java.lang.Object"/>
               </rightOperand>
-              <operator xmi:type="expression:Operator" xmi:id="_CNP0vwPkEe-kbIXiRtW5pg" type="ASSIGNMENT"/>
+              <operator xmi:type="expression:Operator" xmi:id="_oa_tYw1UEe-Flv4O4of4ug" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
-          <connectors xmi:type="process:Connector" xmi:id="_915PYAPiEe-kbIXiRtW5pg" name="Enviar Correo " definitionId="email" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.2.0">
-            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_915PYQPiEe-kbIXiRtW5pg" definitionId="email" version="1.2.0" modelVersion="7.12.0-004">
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PYgPiEe-kbIXiRtW5pg" key="smtpHost">
-                <expression xmi:type="expression:Expression" xmi:id="_915PYwPiEe-kbIXiRtW5pg" name="smtpHost()" content="return parametrosGlobales.emailHost" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
-                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_915PZAPiEe-kbIXiRtW5pg" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+          <connectors xmi:type="process:Connector" xmi:id="_olno8A1UEe-Flv4O4of4ug" name="Enviar Correo 1" definitionId="email" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.2.0">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_olno8Q1UEe-Flv4O4of4ug" definitionId="email" version="1.2.0" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olno8g1UEe-Flv4O4of4ug" key="smtpHost">
+                <expression xmi:type="expression:Expression" xmi:id="_olno8w1UEe-Flv4O4of4ug" name="smtpHost()" content="return parametrosGlobales.emailHost" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_olno9A1UEe-Flv4O4of4ug" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
                 </expression>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PZQPiEe-kbIXiRtW5pg" key="smtpPort">
-                <expression xmi:type="expression:Expression" xmi:id="_915PZgPiEe-kbIXiRtW5pg" name="465" content="465" returnType="java.lang.Integer" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olno9Q1UEe-Flv4O4of4ug" key="smtpPort">
+                <expression xmi:type="expression:Expression" xmi:id="_olno9g1UEe-Flv4O4of4ug" name="465" content="465" returnType="java.lang.Integer" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PZwPiEe-kbIXiRtW5pg" key="sslSupport">
-                <expression xmi:type="expression:Expression" xmi:id="_915PaAPiEe-kbIXiRtW5pg" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olno9w1UEe-Flv4O4of4ug" key="sslSupport">
+                <expression xmi:type="expression:Expression" xmi:id="_olno-A1UEe-Flv4O4of4ug" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PaQPiEe-kbIXiRtW5pg" key="starttlsSupport">
-                <expression xmi:type="expression:Expression" xmi:id="_915PagPiEe-kbIXiRtW5pg" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olno-Q1UEe-Flv4O4of4ug" key="starttlsSupport">
+                <expression xmi:type="expression:Expression" xmi:id="_olno-g1UEe-Flv4O4of4ug" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PawPiEe-kbIXiRtW5pg" key="trustCertificate">
-                <expression xmi:type="expression:Expression" xmi:id="_915PbAPiEe-kbIXiRtW5pg" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olno-w1UEe-Flv4O4of4ug" key="trustCertificate">
+                <expression xmi:type="expression:Expression" xmi:id="_olno_A1UEe-Flv4O4of4ug" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PbQPiEe-kbIXiRtW5pg" key="userName">
-                <expression xmi:type="expression:Expression" xmi:id="_915PbgPiEe-kbIXiRtW5pg" name="userName()" content="return parametrosGlobales.emailUser" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
-                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_915PbwPiEe-kbIXiRtW5pg" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olno_Q1UEe-Flv4O4of4ug" key="userName">
+                <expression xmi:type="expression:Expression" xmi:id="_olno_g1UEe-Flv4O4of4ug" name="userName()" content="return parametrosGlobales.emailUser" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_olno_w1UEe-Flv4O4of4ug" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
                 </expression>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PcAPiEe-kbIXiRtW5pg" key="password">
-                <expression xmi:type="expression:Expression" xmi:id="_915PcQPiEe-kbIXiRtW5pg" name="password()" content="return parametrosGlobales.emailPass" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
-                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_915PcgPiEe-kbIXiRtW5pg" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpAA1UEe-Flv4O4of4ug" key="password">
+                <expression xmi:type="expression:Expression" xmi:id="_olnpAQ1UEe-Flv4O4of4ug" name="password()" content="return parametrosGlobales.emailPass" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_olnpAg1UEe-Flv4O4of4ug" name="parametrosGlobales" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
                 </expression>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PcwPiEe-kbIXiRtW5pg" key="from">
-                <expression xmi:type="expression:Expression" xmi:id="_915PdAPiEe-kbIXiRtW5pg" name="bonitasanms-noreply@sanms.com" content="bonitasanms-noreply@sanms.com" interpreter="GROOVY" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpAw1UEe-Flv4O4of4ug" key="from">
+                <expression xmi:type="expression:Expression" xmi:id="_olnpBA1UEe-Flv4O4of4ug" name="bonitasanms-noreply@sanms.com" content="bonitasanms-noreply@sanms.com" interpreter="GROOVY" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PdQPiEe-kbIXiRtW5pg" key="returnPath">
-                <expression xmi:type="expression:Expression" xmi:id="_915PdgPiEe-kbIXiRtW5pg" content="" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpBQ1UEe-Flv4O4of4ug" key="returnPath">
+                <expression xmi:type="expression:Expression" xmi:id="_olnpBg1UEe-Flv4O4of4ug" content="" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PdwPiEe-kbIXiRtW5pg" key="to">
-                <expression xmi:type="expression:Expression" xmi:id="_915PeAPiEe-kbIXiRtW5pg" name="to()" content="notificaciones.email" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
-                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_915PeQPiEe-kbIXiRtW5pg" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpBw1UEe-Flv4O4of4ug" key="to">
+                <expression xmi:type="expression:Expression" xmi:id="_olnpCA1UEe-Flv4O4of4ug" name="to()" content="notificaciones.email" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_olnpCQ1UEe-Flv4O4of4ug" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
                 </expression>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PegPiEe-kbIXiRtW5pg" key="bcc">
-                <expression xmi:type="expression:Expression" xmi:id="_915PewPiEe-kbIXiRtW5pg" content="" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpCg1UEe-Flv4O4of4ug" key="bcc">
+                <expression xmi:type="expression:Expression" xmi:id="_olnpCw1UEe-Flv4O4of4ug" content="" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PfAPiEe-kbIXiRtW5pg" key="cc">
-                <expression xmi:type="expression:Expression" xmi:id="_915PfQPiEe-kbIXiRtW5pg" content="" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpDA1UEe-Flv4O4of4ug" key="cc">
+                <expression xmi:type="expression:Expression" xmi:id="_olnpDQ1UEe-Flv4O4of4ug" content="" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PfgPiEe-kbIXiRtW5pg" key="subject">
-                <expression xmi:type="expression:Expression" xmi:id="_915PfwPiEe-kbIXiRtW5pg" name="subject()" content="notificaciones.sbj[0]" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
-                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_915PgAPiEe-kbIXiRtW5pg" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpDg1UEe-Flv4O4of4ug" key="subject">
+                <expression xmi:type="expression:Expression" xmi:id="_olnpDw1UEe-Flv4O4of4ug" name="subject()" content="notificaciones.sbj[0]" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_olnpEA1UEe-Flv4O4of4ug" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
                 </expression>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PgQPiEe-kbIXiRtW5pg" key="html">
-                <expression xmi:type="expression:Expression" xmi:id="_915PggPiEe-kbIXiRtW5pg" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpEQ1UEe-Flv4O4of4ug" key="html">
+                <expression xmi:type="expression:Expression" xmi:id="_olnpEg1UEe-Flv4O4of4ug" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PgwPiEe-kbIXiRtW5pg" key="message">
-                <expression xmi:type="expression:Expression" xmi:id="_915PhAPiEe-kbIXiRtW5pg" name="&lt;pattern-expression>" content="&lt;p>${notificaciones.msj}&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true">
-                  <referencedElements xmi:type="expression:Expression" xmi:id="_915PhQPiEe-kbIXiRtW5pg" name="notificaciones.msj" content="notificaciones.msj" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
-                    <referencedElements xmi:type="expression:Expression" xmi:id="_915PhgPiEe-kbIXiRtW5pg" name="notificaciones" content="notificaciones" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.Notifications">
-                      <referencedElements xmi:type="process:JavaObjectData" xmi:id="_915PhwPiEe-kbIXiRtW5pg" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpEw1UEe-Flv4O4of4ug" key="message">
+                <expression xmi:type="expression:Expression" xmi:id="_olnpFA1UEe-Flv4O4of4ug" name="&lt;pattern-expression>" content="&lt;p>${notificaciones.msj}&lt;/p>&#xA;" type="TYPE_PATTERN" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_olnpFQ1UEe-Flv4O4of4ug" name="notificaciones.msj" content="notificaciones.msj" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                    <referencedElements xmi:type="expression:Expression" xmi:id="_olnpFg1UEe-Flv4O4of4ug" name="notificaciones" content="notificaciones" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.Notifications">
+                      <referencedElements xmi:type="process:JavaObjectData" xmi:id="_olnpFw1UEe-Flv4O4of4ug" name="notificaciones" dataType="_ikOE4gJzEe-IOcv4dKDquA" className="com.sanms.bonitasanms.model.Notifications"/>
                     </referencedElements>
                   </referencedElements>
                 </expression>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PiAPiEe-kbIXiRtW5pg" key="headers">
-                <expression xmi:type="expression:TableExpression" xmi:id="_915PiQPiEe-kbIXiRtW5pg"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpGA1UEe-Flv4O4of4ug" key="headers">
+                <expression xmi:type="expression:TableExpression" xmi:id="_olnpGQ1UEe-Flv4O4of4ug"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PigPiEe-kbIXiRtW5pg" key="charset">
-                <expression xmi:type="expression:Expression" xmi:id="_915PiwPiEe-kbIXiRtW5pg" name="UTF-8" content="UTF-8" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpGg1UEe-Flv4O4of4ug" key="charset">
+                <expression xmi:type="expression:Expression" xmi:id="_olnpGw1UEe-Flv4O4of4ug" name="UTF-8" content="UTF-8" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PjAPiEe-kbIXiRtW5pg" key="replyTo">
-                <expression xmi:type="expression:Expression" xmi:id="_915PjQPiEe-kbIXiRtW5pg" content="" returnTypeFixed="true"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpHA1UEe-Flv4O4of4ug" key="replyTo">
+                <expression xmi:type="expression:Expression" xmi:id="_olnpHQ1UEe-Flv4O4of4ug" content="" returnTypeFixed="true"/>
               </parameters>
-              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_915PjgPiEe-kbIXiRtW5pg" key="attachments">
-                <expression xmi:type="expression:ListExpression" xmi:id="_915PjwPiEe-kbIXiRtW5pg"/>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_olnpHg1UEe-Flv4O4of4ug" key="attachments">
+                <expression xmi:type="expression:ListExpression" xmi:id="_olnpHw1UEe-Flv4O4of4ug"/>
               </parameters>
             </configuration>
           </connectors>
@@ -3245,10 +3613,10 @@
     </edges>
     <edges xmi:type="notation:Connector" xmi:id="_SHOw8AM7Ee-2Q4-qgTot0A" type="4001" element="_SHE_8AM7Ee-2Q4-qgTot0A" source="_btvYNAM7Ee-2Q4-qgTot0A" target="_Cil-YAM7Ee-2Q4-qgTot0A" roundedBendpointsRadius="10" routing="Rectilinear">
       <children xmi:type="notation:DecorationNode" xmi:id="_SHOw8wM7Ee-2Q4-qgTot0A" type="6001">
-        <layoutConstraint xmi:type="notation:Location" xmi:id="_SHOw9AM7Ee-2Q4-qgTot0A" x="-119" y="-12"/>
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_SHOw9AM7Ee-2Q4-qgTot0A" x="-100" y="-13"/>
       </children>
       <styles xmi:type="notation:FontStyle" xmi:id="_SHOw8QM7Ee-2Q4-qgTot0A" fontName="Segoe UI"/>
-      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_SHOw8gM7Ee-2Q4-qgTot0A" points="[-2, -6, -249, 79]$[254, -6, 7, 79]$[254, -69, 7, 16]"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_SHOw8gM7Ee-2Q4-qgTot0A" points="[-2, -6, -249, 79]$[220, -6, -27, 79]$[220, -69, -27, 16]"/>
       <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_SHQmIAM7Ee-2Q4-qgTot0A" id="(1.0,0.6744186046511628)"/>
       <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_SHQmIQM7Ee-2Q4-qgTot0A" id="(0.45,0.8)"/>
     </edges>
