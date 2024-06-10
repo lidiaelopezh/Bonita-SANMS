@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "rhcIntReconfirmar",
   "name" : "rhcIntReconfirmar",
-  "lastUpdate" : 1715368153791,
+  "lastUpdate" : 1717685438147,
   "rows" : [
     [
       {
@@ -215,7 +215,7 @@
                   },
                   "required" : {
                     "type" : "constant",
-                    "value" : false
+                    "value" : true
                   },
                   "labelHidden" : {
                     "type" : "constant",
@@ -426,6 +426,58 @@
                   },
                   "hidden" : {
                     "type" : "expression",
+                    "value" : "formInput.conf != \"Modificar\" || !dataEqual"
+                  },
+                  "labelHidden" : {
+                    "type" : "constant",
+                    "value" : true
+                  },
+                  "label" : {
+                    "type" : "interpolation",
+                    "value" : "Default label"
+                  },
+                  "labelPosition" : {
+                    "type" : "constant",
+                    "value" : "top"
+                  },
+                  "labelWidth" : {
+                    "type" : "constant",
+                    "value" : 4
+                  },
+                  "allowHTML" : {
+                    "type" : "constant",
+                    "value" : true
+                  },
+                  "text" : {
+                    "type" : "interpolation",
+                    "value" : "<font color=\"red\"><b> <small>* La nueva fecha ingresada debe ser diferente de la fecha ingresada anteriormente."
+                  },
+                  "alignment" : {
+                    "type" : "constant",
+                    "value" : "left"
+                  }
+                },
+                "reference" : "a561b554-81c4-4f91-b2b3-bfe0f05a4d08",
+                "hasValidationError" : false,
+                "id" : "pbText"
+              }
+            ],
+            [
+              {
+                "type" : "component",
+                "dimension" : {
+                  "xs" : 12,
+                  "sm" : 12,
+                  "md" : 12,
+                  "lg" : 12
+                },
+                "propertyValues" : {
+                  "cssClasses" : {
+                    "type" : "constant",
+                    "value" : ""
+                  },
+                  "hidden" : {
+                    "type" : "expression",
                     "value" : "formInput.conf != \"Modificar\""
                   },
                   "disabled" : {
@@ -550,7 +602,7 @@
                   },
                   "disabled" : {
                     "type" : "expression",
-                    "value" : "$form.$invalid"
+                    "value" : "$form.$invalid || (dataEqual && formInput.conf == \"Modificar\" )"
                   },
                   "alignment" : {
                     "type" : "constant",
@@ -559,6 +611,29 @@
                   "dimension" : {
                     "type" : "constant",
                     "value" : 12
+                  },
+                  "assign" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "url" : {
+                    "type" : "interpolation"
+                  },
+                  "responseStatusCode" : {
+                    "type" : "variable",
+                    "value" : ""
+                  },
+                  "dataFromSuccess" : {
+                    "type" : "variable",
+                    "value" : ""
+                  },
+                  "closeOnSuccess" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "modalId" : {
+                    "type" : "constant",
+                    "value" : ""
                   }
                 },
                 "reference" : "f38563ba-4d76-4abc-ac77-cadf439061a7",
@@ -733,6 +808,15 @@
     },
     "auxMotivo" : {
       "type" : "constant",
+      "exposed" : false
+    },
+    "dataEqual" : {
+      "type" : "expression",
+      "value" : [
+        "var oldDate = Date.parse($data.request.fechaCoordinada);",
+        "var newDate = Date.parse($data.auxFecha);",
+        "return (oldDate==newDate)"
+      ],
       "exposed" : false
     }
   },
