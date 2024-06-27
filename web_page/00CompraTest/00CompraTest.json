@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "00CompraTest",
   "name" : "00CompraTest",
-  "lastUpdate" : 1719424135277,
+  "lastUpdate" : 1719437396696,
   "rows" : [
     [
       {
@@ -113,7 +113,16 @@
         "dimension" : {
           "xs" : 12
         },
-        "propertyValues" : { },
+        "propertyValues" : {
+          "cssClasses" : {
+            "type" : "constant",
+            "value" : ""
+          },
+          "hidden" : {
+            "type" : "constant",
+            "value" : false
+          }
+        },
         "reference" : "3e660276-e9d6-45c5-b4c8-fbf43d3ac02d",
         "hasValidationError" : false,
         "id" : "pbFormContainer",
@@ -197,6 +206,72 @@
                     "type" : "constant",
                     "value" : false
                   },
+                  "disabled" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "required" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "labelHidden" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "label" : {
+                    "type" : "interpolation",
+                    "value" : "Select"
+                  },
+                  "labelPosition" : {
+                    "type" : "constant",
+                    "value" : "top"
+                  },
+                  "labelWidth" : {
+                    "type" : "constant",
+                    "value" : 4
+                  },
+                  "placeholder" : {
+                    "type" : "interpolation",
+                    "value" : "Select an option"
+                  },
+                  "availableValues" : {
+                    "type" : "expression",
+                    "value" : "lista"
+                  },
+                  "displayedKey" : {
+                    "type" : "constant"
+                  },
+                  "returnedKey" : {
+                    "type" : "constant"
+                  },
+                  "value" : {
+                    "type" : "variable",
+                    "value" : "aux"
+                  }
+                },
+                "reference" : "af358e27-f38f-4b04-b5bd-6b41d2afb254",
+                "hasValidationError" : false,
+                "id" : "pbSelect"
+              }
+            ],
+            [
+              {
+                "type" : "component",
+                "dimension" : {
+                  "xs" : 12,
+                  "sm" : 12,
+                  "md" : 12,
+                  "lg" : 12
+                },
+                "propertyValues" : {
+                  "cssClasses" : {
+                    "type" : "constant",
+                    "value" : ""
+                  },
+                  "hidden" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
                   "labelHidden" : {
                     "type" : "constant",
                     "value" : true
@@ -219,14 +294,14 @@
                   },
                   "text" : {
                     "type" : "interpolation",
-                    "value" : "{{formato}}"
+                    "value" : "{{idEmployee}}"
                   },
                   "alignment" : {
                     "type" : "constant",
                     "value" : "left"
                   }
                 },
-                "reference" : "d068b8cb-b871-440d-a93a-b1faee43bbc3",
+                "reference" : "c08b687d-ee0d-4c4a-8147-a59290c17ac2",
                 "hasValidationError" : false,
                 "id" : "pbText"
               }
@@ -439,7 +514,7 @@
     "listaResponsableCompras" : {
       "type" : "url",
       "value" : [
-        "../API/bpm/caseVariable/{{metadata.processInstanceId}}/solicitanteEsGerente"
+        "../API/bpm/caseVariable/{{metadata.processInstanceId}}/listaResponsables"
       ],
       "advancedOptions" : { },
       "exposed" : false
@@ -450,6 +525,47 @@
         "../API/bpm/processParameter/{{task.processId}}/formatoRequisicion"
       ],
       "advancedOptions" : { },
+      "exposed" : false
+    },
+    "lista" : {
+      "type" : "expression",
+      "value" : [
+        "return $data.listaResponsableCompras.value.split(\";\");"
+      ],
+      "exposed" : false
+    },
+    "aux" : {
+      "type" : "constant",
+      "exposed" : false
+    },
+    "apiUsers" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user?p=0&c=200&f=enabled=true"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "idEmployee" : {
+      "type" : "expression",
+      "value" : [
+        "// Dividir el string en dos partes usando el espacio como separador",
+        "var partes = $data.aux.split(\" \");",
+        "",
+        "// Obtener el nombre y el apellido en variables separadas",
+        "var firstName = partes[0]; // \"Jorge\"",
+        "var lastName = partes[1]; // \"Marin\"",
+        "",
+        "var idEmployee = $data.apiUsers",
+        "    .filter(function(objeto) {",
+        "        return objeto.firstname === firstName && objeto.lastname === lastName;",
+        "    })",
+        "    .map(function(objetoFiltrado) {",
+        "        return objetoFiltrado.id;",
+        "});",
+        "",
+        "return idEmployee[0]"
+      ],
       "exposed" : false
     }
   },
