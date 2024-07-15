@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "mrktRevistaMain",
   "name" : "mrktRevistaMain",
-  "lastUpdate" : 1720712514603,
+  "lastUpdate" : 1721076889545,
   "rows" : [
     [
       {
@@ -10,7 +10,16 @@
         "dimension" : {
           "xs" : 12
         },
-        "propertyValues" : { },
+        "propertyValues" : {
+          "cssClasses" : {
+            "type" : "constant",
+            "value" : ""
+          },
+          "hidden" : {
+            "type" : "constant",
+            "value" : false
+          }
+        },
         "reference" : "ef5780d5-b6e7-4ba6-ac16-780ce453ef50",
         "hasValidationError" : false,
         "id" : "pbFormContainer",
@@ -244,7 +253,7 @@
                         },
                         "label" : {
                           "type" : "interpolation",
-                          "value" : "Área a solicitar"
+                          "value" : "Gerente a solicitar"
                         },
                         "labelPosition" : {
                           "type" : "constant",
@@ -259,16 +268,8 @@
                           "value" : "Selecciona un área..."
                         },
                         "availableValues" : {
-                          "type" : "constant",
-                          "value" : [
-                            "Seguridad y Calidad",
-                            "Administración",
-                            "Sistemas y Operaciones",
-                            "Proyectos",
-                            "Marketing",
-                            "Ventas",
-                            "Aseguramiento de Calidad"
-                          ]
+                          "type" : "expression",
+                          "value" : "listaGerentes"
                         },
                         "displayedKey" : {
                           "type" : "expression",
@@ -285,6 +286,58 @@
                       "reference" : "65feaee4-420e-4e54-bea1-4d0aeb73841a",
                       "hasValidationError" : false,
                       "id" : "pbSelect"
+                    }
+                  ],
+                  [
+                    {
+                      "type" : "component",
+                      "dimension" : {
+                        "xs" : 12,
+                        "sm" : 12,
+                        "md" : 12,
+                        "lg" : 12
+                      },
+                      "propertyValues" : {
+                        "cssClasses" : {
+                          "type" : "constant",
+                          "value" : ""
+                        },
+                        "hidden" : {
+                          "type" : "constant",
+                          "value" : true
+                        },
+                        "labelHidden" : {
+                          "type" : "constant",
+                          "value" : false
+                        },
+                        "label" : {
+                          "type" : "interpolation",
+                          "value" : "Test"
+                        },
+                        "labelPosition" : {
+                          "type" : "constant",
+                          "value" : "top"
+                        },
+                        "labelWidth" : {
+                          "type" : "constant",
+                          "value" : 4
+                        },
+                        "allowHTML" : {
+                          "type" : "constant",
+                          "value" : true
+                        },
+                        "text" : {
+                          "type" : "interpolation",
+                          "value" : "{{listaGerentes}}"
+                        },
+                        "alignment" : {
+                          "type" : "constant",
+                          "value" : "left"
+                        }
+                      },
+                      "reference" : "540998dc-6401-4810-85e0-1cc615f7af38",
+                      "hasValidationError" : false,
+                      "id" : "pbText"
                     }
                   ]
                 ]
@@ -434,6 +487,14 @@
                   "dimension" : {
                     "type" : "constant",
                     "value" : 12
+                  },
+                  "labelPosition" : {
+                    "type" : "constant",
+                    "value" : "top"
+                  },
+                  "labelWidth" : {
+                    "type" : "constant",
+                    "value" : 4
                   }
                 },
                 "reference" : "15045f62-edbf-4a5a-bd72-f40ded48eabe",
@@ -503,6 +564,30 @@
         "\tdiagramaInput: $data.formInput.diagramaInput,",
         "\trequestInput1: $data.formInput.requestInput1,",
         "}"
+      ],
+      "exposed" : false
+    },
+    "gerentes" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user?f=role_id=3"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
+      "exposed" : false
+    },
+    "listaGerentes" : {
+      "type" : "expression",
+      "value" : [
+        "var gerentesL = $data.gerentes",
+        "var lista = []",
+        "for (var i = 0; i < gerentesL.length; i++){",
+        "    lista.push(gerentesL[i].firstname + \" \" + gerentesL[i].lastname)",
+        "}",
+        "return lista"
       ],
       "exposed" : false
     }
