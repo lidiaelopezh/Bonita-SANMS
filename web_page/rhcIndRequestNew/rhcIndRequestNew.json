@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "rhcIndRequestNew",
   "name" : "rhcIndRequestNew",
-  "lastUpdate" : 1713191892115,
+  "lastUpdate" : 1721402206546,
   "rows" : [
     [
       {
@@ -219,7 +219,7 @@
                         },
                         "label" : {
                           "type" : "interpolation",
-                          "value" : "Analista de Administración Solicitante"
+                          "value" : "Solicitante"
                         },
                         "labelPosition" : {
                           "type" : "constant",
@@ -231,17 +231,19 @@
                         },
                         "placeholder" : {
                           "type" : "interpolation",
-                          "value" : "Ningún Analista seleccionado"
+                          "value" : "Ningún Solicitante seleccionado"
                         },
                         "availableValues" : {
                           "type" : "expression",
                           "value" : "listaAnaAdmi"
                         },
                         "displayedKey" : {
-                          "type" : "constant"
+                          "type" : "constant",
+                          "value" : "firstname +\" \"+lastname"
                         },
                         "returnedKey" : {
-                          "type" : "constant"
+                          "type" : "constant",
+                          "value" : "id"
                         },
                         "value" : {
                           "type" : "variable",
@@ -776,7 +778,7 @@
     "formOutput" : {
       "type" : "expression",
       "value" : [
-        "$data.formInput.requestInput.solicitanteId = $data.selectedToId",
+        "$data.formInput.requestInput.solicitanteId = $data.auxSelected",
         "",
         "return {",
         "\tfichaDocument: $data.formInput.fichaDocument,",
@@ -829,7 +831,7 @@
     "apiAdmiAnaUsers" : {
       "type" : "url",
       "value" : [
-        "../API/identity/user?p=0&c=200&f=group_id={{apiAdmiAnaGroup[0].id}}&f=enabled=true"
+        "../API/identity/user?p=0&c=200&f=group_id={{apiAdmiAnaGroup[0].id}}&f=enabled=true&o=firstname ASC"
       ],
       "advancedOptions" : { },
       "exposed" : false
@@ -837,9 +839,9 @@
     "listaAnaAdmi" : {
       "type" : "expression",
       "value" : [
-        "var apiManager = $data.apiAdmiAnaUsers",
-        "var listaManagers = apiManager.map((m) => m.firstname + \" \" + m.lastname);",
-        "return listaManagers.sort()"
+        "var apiManager = $data.apiAdmiAnaUsers.concat($data.apiGerentesUsers)",
+        "//var listaManagers = apiManager.map((m) => m.firstname + \" \" + m.lastname);",
+        "return apiManager"
       ],
       "exposed" : false
     },
@@ -847,6 +849,14 @@
       "type" : "url",
       "value" : [
         "../API/identity/group?p=0&c=1&f=name=admi_ana"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "apiGerentesUsers" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user?p=0&c=200&f=role_id=3&f=enabled=true&o=firstname ASC"
       ],
       "advancedOptions" : { },
       "exposed" : false
