@@ -197,7 +197,7 @@
           </contract>
           <expectedDuration xmi:type="expression:Expression" xmi:id="_lxG_ajsGEe-S-Kt2Qen4Sg" name="" content="" returnType="java.lang.Long" returnTypeFixed="true"/>
         </elements>
-        <elements xmi:type="process:Task" xmi:id="_qfK_EDsIEe-S-Kt2Qen4Sg" name="Realizar Ajustes al comunicado" outgoing="_UNksYD4VEe-HGtXnWoJIMQ" incoming="_l8PmcDsIEe-S-Kt2Qen4Sg" overrideActorsOfTheLane="false">
+        <elements xmi:type="process:Task" xmi:id="_qfK_EDsIEe-S-Kt2Qen4Sg" name="Corregir Comunicado del evento" outgoing="_UNksYD4VEe-HGtXnWoJIMQ" incoming="_l8PmcDsIEe-S-Kt2Qen4Sg" overrideActorsOfTheLane="false">
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_qfLmITsIEe-S-Kt2Qen4Sg" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_qfLmIDsIEe-S-Kt2Qen4Sg" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_qfLmIjsIEe-S-Kt2Qen4Sg" name="" content="" returnTypeFixed="true"/>
@@ -872,7 +872,7 @@
           </contract>
           <expectedDuration xmi:type="expression:Expression" xmi:id="_FOm4_D00Ee-aJ7ihxDRBEQ" name="" content="" returnType="java.lang.Long" returnTypeFixed="true"/>
         </elements>
-        <elements xmi:type="process:Task" xmi:id="_HRLYMD01Ee-aJ7ihxDRBEQ" name="Realizar ajustes a la publicacion" outgoing="_QtFLsD4WEe-HGtXnWoJIMQ" incoming="_BuWo2D01Ee-aJ7ihxDRBEQ" overrideActorsOfTheLane="false">
+        <elements xmi:type="process:Task" xmi:id="_HRLYMD01Ee-aJ7ihxDRBEQ" name="Corregir Publicacion del evento" outgoing="_QtFLsD4WEe-HGtXnWoJIMQ" incoming="_BuWo2D01Ee-aJ7ihxDRBEQ" overrideActorsOfTheLane="false">
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_HRLYMj01Ee-aJ7ihxDRBEQ" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_HRLYMT01Ee-aJ7ihxDRBEQ" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_HRLYMz01Ee-aJ7ihxDRBEQ" name="" content="" returnTypeFixed="true"/>
@@ -1928,7 +1928,7 @@
             <leftOperand xmi:type="expression:Expression" xmi:id="_tWjy0T1AEe-aJ7ihxDRBEQ" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
               <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_t77JsD1AEe-aJ7ihxDRBEQ" name="processMetadata" dataType="_mw0HFDirEe-__b9lPWep3g" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
             </leftOperand>
-            <rightOperand xmi:type="expression:Expression" xmi:id="_tWjy0j1AEe-aJ7ihxDRBEQ" name="SetOrigin()" content="return &quot;mrk&quot;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT"/>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_tWjy0j1AEe-aJ7ihxDRBEQ" name="SetOrigin()" content="return &quot;Marketing&quot;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT"/>
             <operator xmi:type="expression:Operator" xmi:id="_tWjy0z1AEe-aJ7ihxDRBEQ" type="JAVA_METHOD" expression="setOriginArea">
               <inputTypes>java.lang.String</inputTypes>
             </operator>
@@ -1948,8 +1948,9 @@
             <leftOperand xmi:type="expression:Expression" xmi:id="_eb1_MUUQEe-fx8epLe2sgA" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
               <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_gBjYwEUQEe-fx8epLe2sgA" name="processMetadata" dataType="_mw0HFDirEe-__b9lPWep3g" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
             </leftOperand>
-            <rightOperand xmi:type="expression:Expression" xmi:id="_eb1_MkUQEe-fx8epLe2sgA" name="splitggEmails" content="return ggEmails.split(&quot;,&quot;)" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.util.List">
-              <referencedElements xmi:type="process:Data" xmi:id="_n9AMYEUQEe-fx8epLe2sgA" name="ggEmails" dataType="_mw0HETirEe-__b9lPWep3g"/>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_eb1_MkUQEe-fx8epLe2sgA" name="getManagers()" content="import org.bonitasoft.engine.identity.UserNotFoundException&#xD;&#xA;import org.bonitasoft.engine.search.SearchOptionsBuilder&#xD;&#xA;import org.bonitasoft.engine.search.SearchResult&#xD;&#xA;import org.bonitasoft.engine.identity.User&#xD;&#xA;import org.bonitasoft.engine.identity.UserSearchDescriptor&#xD;&#xA;&#xD;&#xA;try{&#xD;&#xA;&#xD;&#xA;&#x9;//Obtener manager del proceso&#xD;&#xA;&#x9;def groupId = apiAccessor.getIdentityAPI().getGroupByPath(&quot;/sanms/mrkt/mrkt_g&quot;).getId();&#xD;&#xA;&#x9;final SearchOptionsBuilder searchOptionsBuilder = new SearchOptionsBuilder(0, 1).filter(UserSearchDescriptor.GROUP_ID, groupId).filter(UserSearchDescriptor.ENABLED,true);&#xD;&#xA;&#x9;SearchResult&lt;User> searchResult = apiAccessor.identityAPI.searchUsers(searchOptionsBuilder.done());&#xD;&#xA;&#x9;final procOwner = searchResult.result.first().getUserName();&#xD;&#xA;&#x9;&#xD;&#xA;&#x9;//Obtener manager del iniciador del proceso&#xD;&#xA;&#x9;def processInitiator = apiAccessor.getIdentityAPI().getUser(apiAccessor.getProcessAPI().getProcessInstance(processInstanceId).getStartedBy())&#xD;&#xA;&#x9;if(processInitiator.managerUserId != 0){&#xD;&#xA;&#x9;&#x9;def managerUser = apiAccessor.getIdentityAPI().getUser(processInitiator.getManagerUserId())&#xD;&#xA;&#x9;&#x9;return &#x9;[managerUser.getUserName(), procOwner];&#xD;&#xA;&#x9;&#x9;}&#xD;&#xA;&#x9;&#x9;return [processInitiator.getUserName(),procOwner]&#xD;&#xA;&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#xD;&#xA;}catch(UserNotFoundException e){&#xD;&#xA;&#x9;e.message&#xD;&#xA;&#x9;// Handle UserNotFoundException here&#xD;&#xA;&#x9;// Was the process started by the system (e.g.: a start event) ?&#xD;&#xA;&#x9;// Has the user who started the process instance been deleted ?&#xD;&#xA;}" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.util.List">
+              <referencedElements xmi:type="expression:Expression" xmi:id="_1ZbJ0EYDEe-llaCivgVQag" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+              <referencedElements xmi:type="expression:Expression" xmi:id="_1ZbJ0UYDEe-llaCivgVQag" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
             </rightOperand>
             <operator xmi:type="expression:Operator" xmi:id="_eb1_M0UQEe-fx8epLe2sgA" type="JAVA_METHOD" expression="setManagers">
               <inputTypes>java.util.List</inputTypes>
@@ -2133,7 +2134,7 @@
           </contract>
           <expectedDuration xmi:type="expression:Expression" xmi:id="_-mSlzDpBEe-yM88u1fmdKQ" name="" content="" returnType="java.lang.Long" returnTypeFixed="true"/>
         </elements>
-        <elements xmi:type="process:Task" xmi:id="_k5Q1YDraEe-zGrnknEMlTQ" name="Ajustar Presupuesto del evento" outgoing="_k5vWgDraEe-zGrnknEMlTQ" incoming="_N0ZQMDpZEe-TTuEGnAceuQ" overrideActorsOfTheLane="false">
+        <elements xmi:type="process:Task" xmi:id="_k5Q1YDraEe-zGrnknEMlTQ" name="Corregir Presupuesto del evento" outgoing="_k5vWgDraEe-zGrnknEMlTQ" incoming="_N0ZQMDpZEe-TTuEGnAceuQ" overrideActorsOfTheLane="false">
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_k5Z_UTraEe-zGrnknEMlTQ" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_k5Z_UDraEe-zGrnknEMlTQ" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_k5Z_UjraEe-zGrnknEMlTQ" name="" content="" returnTypeFixed="true"/>
