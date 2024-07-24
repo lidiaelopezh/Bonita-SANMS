@@ -2454,11 +2454,11 @@
             <leftOperand xmi:type="expression:Expression" xmi:id="_YQz98TsYEe-UFt7-wT3yZg" name="chosenAnaId" content="chosenAnaId" type="TYPE_VARIABLE" returnType="java.lang.Long">
               <referencedElements xmi:type="process:Data" xmi:id="_ZTqiEDsYEe-UFt7-wT3yZg" name="chosenAnaId" dataType="_mw0HDzirEe-__b9lPWep3g"/>
             </leftOperand>
-            <rightOperand xmi:type="expression:Expression" xmi:id="_YQz98jsYEe-UFt7-wT3yZg" name="getUserbyFilters()" content="import org.bonitasoft.engine.search.SearchOptionsBuilder&#xD;&#xA;import org.bonitasoft.engine.search.SearchResult&#xD;&#xA;import org.bonitasoft.engine.search.impl.SearchFilter&#xD;&#xA;&#xD;&#xA;import com.sanms.bonitasanms.BonitaLogger&#xD;&#xA;&#xD;&#xA;import org.bonitasoft.engine.api.IdentityAPI&#xD;&#xA;import org.bonitasoft.engine.identity.User&#xD;&#xA;import org.bonitasoft.engine.identity.UserNotFoundException&#xD;&#xA;import org.bonitasoft.engine.identity.UserSearchDescriptor&#xD;&#xA;import org.bonitasoft.engine.search.SearchFilterOperation&#xD;&#xA;&#xD;&#xA;def arr = chosenAnalyst.split(&quot; &quot;)&#xD;&#xA;&#xD;&#xA;SearchFilter fnamefilter = new SearchFilter(UserSearchDescriptor.FIRST_NAME,SearchFilterOperation.EQUALS,arr[0]);&#xD;&#xA;SearchFilter lnamefilter = new SearchFilter(UserSearchDescriptor.LAST_NAME,SearchFilterOperation.EQUALS,arr[1]);&#xD;&#xA;SearchFilter enabledfilter = new SearchFilter(UserSearchDescriptor.ENABLED,SearchFilterOperation.EQUALS,true);&#xD;&#xA;&#xD;&#xA;SearchOptionsBuilder builder = new SearchOptionsBuilder(0, 1).setFilters([fnamefilter,lnamefilter,enabledfilter]);&#xD;&#xA;List&lt;User> result;&#xD;&#xA;List&lt;User> validusers;&#xD;&#xA;result = apiAccessor.getIdentityAPI().searchUsers(builder.done()).result;&#xD;&#xA;&#xD;&#xA;//Si se descomenta el proceso no pasara de este task pero en el tomcat saldra el resultado de la busqueda&#xD;&#xA;//BonitaLogger.LogInfo(BonitaLogger.GROOVY, result);&#xD;&#xA;return result.first().getId()&#xD;&#xA;&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Long">
-              <referencedElements xmi:type="expression:Expression" xmi:id="_fyKrADsiEe-UFt7-wT3yZg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-              <referencedElements xmi:type="process:ContractInput" xmi:id="_fyKrATsiEe-UFt7-wT3yZg" name="chosenAnalyst">
-                <mapping xmi:type="process:ContractInputMapping" xmi:id="_fyKrAjsiEe-UFt7-wT3yZg"/>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_YQz98jsYEe-UFt7-wT3yZg" name="getUserbyFilters()" content="import org.bonitasoft.engine.identity.Group&#xD;&#xA;import org.bonitasoft.engine.identity.User&#xD;&#xA;import org.bonitasoft.engine.identity.UserCriterion&#xD;&#xA;&#xD;&#xA;import com.sanms.bonitasanms.BonitaLogger&#xD;&#xA;import com.sanms.bonitasanms.Utils&#xD;&#xA;&#xD;&#xA;def name = chosenAnalyst.split(&quot;-&quot;)[0].trim();&#xD;&#xA;def GlobalGroup =  Utils.getChildrenGroupsByName(apiAccessor, &quot;mrkt&quot;)&#xD;&#xA;List&lt;User> usuarios = new ArrayList();&#xD;&#xA;for (g in GlobalGroup){&#xD;&#xA;&#x9;Group grupo = apiAccessor.getIdentityAPI().getGroupByPath(g)&#xD;&#xA;&#x9;usuarios.addAll(apiAccessor.getIdentityAPI().getUsersInGroup(grupo.getId(), 0, 100, UserCriterion.FIRST_NAME_ASC))&#xD;&#xA;}&#xD;&#xA;Iterator var5 = usuarios.iterator();&#xD;&#xA;while(var5.hasNext()) {&#xD;&#xA;   User u = (User)var5.next();&#xD;&#xA;   if (u.isEnabled() &amp;&amp; (u.getFirstName() + &quot; &quot; + u.getLastName()==name)) {&#xD;&#xA;&#x9;&#x9;   return u.getId();&#xD;&#xA;   }&#xD;&#xA;}&#xD;&#xA;return usuarios.first().id;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Long">
+              <referencedElements xmi:type="process:ContractInput" xmi:id="_0b1FwEoMEe-qsa6QJFhF-Q" name="chosenAnalyst">
+                <mapping xmi:type="process:ContractInputMapping" xmi:id="_0b1FwUoMEe-qsa6QJFhF-Q"/>
               </referencedElements>
+              <referencedElements xmi:type="expression:Expression" xmi:id="_0b1FwkoMEe-qsa6QJFhF-Q" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
             </rightOperand>
             <operator xmi:type="expression:Operator" xmi:id="_YQz98zsYEe-UFt7-wT3yZg" type="ASSIGNMENT"/>
           </operations>
@@ -3042,10 +3042,10 @@
             <leftOperand xmi:type="expression:Expression" xmi:id="_tVSU0D76Ee-FJfhQ8DS4LA" name="chosenAnaId" content="chosenAnaId" type="TYPE_VARIABLE" returnType="java.lang.Long">
               <referencedElements xmi:type="process:Data" xmi:id="_tVSU0T76Ee-FJfhQ8DS4LA" name="chosenAnaId" dataType="_mw0HDzirEe-__b9lPWep3g"/>
             </leftOperand>
-            <rightOperand xmi:type="expression:Expression" xmi:id="_tVSU0j76Ee-FJfhQ8DS4LA" name="getUserbyFilters()" content="import org.bonitasoft.engine.search.SearchOptionsBuilder&#xD;&#xA;import org.bonitasoft.engine.search.SearchResult&#xD;&#xA;import org.bonitasoft.engine.search.impl.SearchFilter&#xD;&#xA;&#xD;&#xA;import com.sanms.bonitasanms.BonitaLogger&#xD;&#xA;&#xD;&#xA;import org.bonitasoft.engine.api.IdentityAPI&#xD;&#xA;import org.bonitasoft.engine.identity.User&#xD;&#xA;import org.bonitasoft.engine.identity.UserNotFoundException&#xD;&#xA;import org.bonitasoft.engine.identity.UserSearchDescriptor&#xD;&#xA;import org.bonitasoft.engine.search.SearchFilterOperation&#xD;&#xA;&#xD;&#xA;def arr = chosenAnalyst.split(&quot; &quot;)&#xD;&#xA;&#xD;&#xA;SearchFilter fnamefilter = new SearchFilter(UserSearchDescriptor.FIRST_NAME,SearchFilterOperation.EQUALS,arr[0]);&#xD;&#xA;SearchFilter lnamefilter = new SearchFilter(UserSearchDescriptor.LAST_NAME,SearchFilterOperation.EQUALS,arr[1]);&#xD;&#xA;SearchFilter enabledfilter = new SearchFilter(UserSearchDescriptor.ENABLED,SearchFilterOperation.EQUALS,true);&#xD;&#xA;&#xD;&#xA;SearchOptionsBuilder builder = new SearchOptionsBuilder(0, 1).setFilters([fnamefilter,lnamefilter,enabledfilter]);&#xD;&#xA;List&lt;User> result;&#xD;&#xA;List&lt;User> validusers;&#xD;&#xA;result = apiAccessor.getIdentityAPI().searchUsers(builder.done()).result;&#xD;&#xA;&#xD;&#xA;//Si se descomenta el proceso no pasara de este task pero en el tomcat saldra el resultado de la busqueda&#xD;&#xA;//BonitaLogger.LogInfo(BonitaLogger.GROOVY, result);&#xD;&#xA;return result.first().getId()&#xD;&#xA;&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Long">
-              <referencedElements xmi:type="expression:Expression" xmi:id="_tVSU0z76Ee-FJfhQ8DS4LA" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-              <referencedElements xmi:type="process:ContractInput" xmi:id="_tVSU1D76Ee-FJfhQ8DS4LA" name="chosenAnalyst">
-                <mapping xmi:type="process:ContractInputMapping" xmi:id="_tVSU1T76Ee-FJfhQ8DS4LA"/>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_tVSU0j76Ee-FJfhQ8DS4LA" name="getUserbyFilters()" content="import org.bonitasoft.engine.identity.Group&#xD;&#xA;import org.bonitasoft.engine.identity.User&#xD;&#xA;import org.bonitasoft.engine.identity.UserCriterion&#xD;&#xA;&#xD;&#xA;import com.sanms.bonitasanms.BonitaLogger&#xD;&#xA;import com.sanms.bonitasanms.Utils&#xD;&#xA;&#xD;&#xA;def name = chosenAnalyst.split(&quot;-&quot;)[0].trim();&#xD;&#xA;def GlobalGroup =  Utils.getChildrenGroupsByName(apiAccessor, &quot;mrkt&quot;)&#xD;&#xA;List&lt;User> usuarios = new ArrayList();&#xD;&#xA;for (g in GlobalGroup){&#xD;&#xA;&#x9;Group grupo = apiAccessor.getIdentityAPI().getGroupByPath(g)&#xD;&#xA;&#x9;usuarios.addAll(apiAccessor.getIdentityAPI().getUsersInGroup(grupo.getId(), 0, 100, UserCriterion.FIRST_NAME_ASC))&#xD;&#xA;}&#xD;&#xA;Iterator var5 = usuarios.iterator();&#xD;&#xA;while(var5.hasNext()) {&#xD;&#xA;   User u = (User)var5.next();&#xD;&#xA;   if (u.isEnabled() &amp;&amp; (u.getFirstName() + &quot; &quot; + u.getLastName()==name)) {&#xD;&#xA;&#x9;&#x9;   return u.getId();&#xD;&#xA;   }&#xD;&#xA;}&#xD;&#xA;return usuarios.first().id;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Long">
+              <referencedElements xmi:type="expression:Expression" xmi:id="_TFXa4EoNEe-qsa6QJFhF-Q" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+              <referencedElements xmi:type="process:ContractInput" xmi:id="_TFXa4UoNEe-qsa6QJFhF-Q" name="chosenAnalyst">
+                <mapping xmi:type="process:ContractInputMapping" xmi:id="_TFXa4koNEe-qsa6QJFhF-Q"/>
               </referencedElements>
             </rightOperand>
             <operator xmi:type="expression:Operator" xmi:id="_tVSU1j76Ee-FJfhQ8DS4LA" type="ASSIGNMENT"/>
@@ -4184,7 +4184,7 @@
               <children xmi:type="notation:DecorationNode" xmi:id="_mw0HIDirEe-__b9lPWep3g" type="5024">
                 <layoutConstraint xmi:type="notation:Location" xmi:id="_mw0HITirEe-__b9lPWep3g" y="5"/>
               </children>
-              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_mw0HIjirEe-__b9lPWep3g" x="63" y="45"/>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_mw0HIjirEe-__b9lPWep3g" x="63" y="36"/>
             </children>
             <children xmi:type="notation:Shape" xmi:id="_dRKCmTl8Ee-yM88u1fmdKQ" type="3028" element="_dRKCkDl8Ee-yM88u1fmdKQ" fontName="Segoe UI" fillColor="14334392" lineColor="10710316">
               <children xmi:type="notation:DecorationNode" xmi:id="_dRKCmzl8Ee-yM88u1fmdKQ" type="5018"/>
@@ -4617,7 +4617,7 @@
         <layoutConstraint xmi:type="notation:Location" xmi:id="_PF89QzreEe-zGrnknEMlTQ" y="-10"/>
       </children>
       <styles xmi:type="notation:FontStyle" xmi:id="_PF89QDreEe-zGrnknEMlTQ" fontName="Segoe UI"/>
-      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_PF89QTreEe-zGrnknEMlTQ" points="[-18, -41, 100, 208]$[-18, -206, 100, 43]"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_PF89QTreEe-zGrnknEMlTQ" points="[-26, -41, 92, 208]$[-26, -206, 92, 43]"/>
       <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_or1EEDsGEe-S-Kt2Qen4Sg" id="(0.9603174603174603,0.6507936507936508)"/>
       <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_jStYYDsIEe-S-Kt2Qen4Sg" id="(0.023809523809523808,0.31746031746031744)"/>
     </edges>
@@ -4652,6 +4652,7 @@
       <styles xmi:type="notation:FontStyle" xmi:id="_dEEY8TsVEe-UFt7-wT3yZg" fontName="Segoe UI"/>
       <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_dEEY8jsVEe-UFt7-wT3yZg" points="[-1, -16, -87, -1]$[26, -16, -60, -1]"/>
       <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_dEG1MDsVEe-UFt7-wT3yZg" id="(1.0,1.0)"/>
+      <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_y3NEkEn8Ee-qsa6QJFhF-Q" id="(0.03305785123966942,0.4666666666666667)"/>
     </edges>
     <edges xmi:type="notation:Connector" xmi:id="_4xEVYDseEe-UFt7-wT3yZg" type="4001" element="_4xDuUDseEe-UFt7-wT3yZg" source="_dRKCmTl8Ee-yM88u1fmdKQ" target="_ffv7ozotEe-yM88u1fmdKQ" roundedBendpointsRadius="10" routing="Rectilinear">
       <children xmi:type="notation:DecorationNode" xmi:id="_4xEVYzseEe-UFt7-wT3yZg" type="6001">
