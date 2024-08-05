@@ -12,11 +12,6 @@
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_pbss6FEiEe-XSZag4x4TxQ" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_pbss6VEiEe-XSZag4x4TxQ" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_pbss6lEiEe-XSZag4x4TxQ" name="" content="" returnTypeFixed="true"/>
-          <operations xmi:type="expression:Operation" xmi:id="_wYYP8FM3Ee-5f8oRQeeSQg">
-            <leftOperand xmi:type="expression:Expression" xmi:id="_wYYP8VM3Ee-5f8oRQeeSQg"/>
-            <rightOperand xmi:type="expression:Expression" xmi:id="_wYYP8lM3Ee-5f8oRQeeSQg" content=""/>
-            <operator xmi:type="expression:Operator" xmi:id="_wYYP81M3Ee-5f8oRQeeSQg" type="ASSIGNMENT"/>
-          </operations>
           <loopCondition xmi:type="expression:Expression" xmi:id="_pbss61EiEe-XSZag4x4TxQ" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_pbss7FEiEe-XSZag4x4TxQ" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_pbss7VEiEe-XSZag4x4TxQ" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -54,16 +49,23 @@
         </elements>
       </elements>
       <data xmi:type="process:BusinessObjectData" xmi:id="_43DFYFM3Ee-5f8oRQeeSQg" name="request" dataType="_pbstFFEiEe-XSZag4x4TxQ" className="com.sanms.bonitasanms.model.VentPostventaRequest">
-        <defaultValue xmi:type="expression:Expression" xmi:id="_43DFYVM3Ee-5f8oRQeeSQg" name="" content="" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object"/>
+        <defaultValue xmi:type="expression:Expression" xmi:id="_43DFYVM3Ee-5f8oRQeeSQg" name="init_request()" content="def VentPostventaRequestVar = new com.sanms.bonitasanms.model.VentPostventaRequest()&#xD;&#xA;VentPostventaRequestVar.subject = requestInput?.subject&#xD;&#xA;return VentPostventaRequestVar" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.VentPostventaRequest">
+          <referencedElements xmi:type="process:ContractInput" xmi:id="_MojPEFM6Ee-5f8oRQeeSQg" name="requestInput" type="COMPLEX">
+            <mapping xmi:type="process:ContractInputMapping" xmi:id="_MojPEVM6Ee-5f8oRQeeSQg"/>
+          </referencedElements>
+        </defaultValue>
       </data>
       <data xmi:type="process:BusinessObjectData" xmi:id="_9GMmYFM3Ee-5f8oRQeeSQg" name="processMetada" dataType="_pbstFFEiEe-XSZag4x4TxQ" className="com.sanms.bonitasanms.model.ProcessMetadata">
         <defaultValue xmi:type="expression:Expression" xmi:id="_9GMmYVM3Ee-5f8oRQeeSQg" name="" content="" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object"/>
+      </data>
+      <data xmi:type="process:BusinessObjectData" xmi:id="_R1jKUFM4Ee-5f8oRQeeSQg" name="documents" dataType="_pbstFFEiEe-XSZag4x4TxQ" className="com.sanms.bonitasanms.model.AlfrescoDocument">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_R1jKUVM4Ee-5f8oRQeeSQg" name="" content="" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object"/>
       </data>
       <formMapping xmi:type="process:FormMapping" xmi:id="_pbss9FEiEe-XSZag4x4TxQ">
         <targetForm xmi:type="expression:Expression" xmi:id="_Davo0FEjEe-XSZag4x4TxQ" name="posrventaListar" content="839a0cc6-a07d-4968-9414-9d77fca928a9" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
       </formMapping>
       <overviewFormMapping xmi:type="process:FormMapping" xmi:id="_pbss9lEiEe-XSZag4x4TxQ">
-        <targetForm xmi:type="expression:Expression" xmi:id="_pbss91EiEe-XSZag4x4TxQ" name="" content="" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
+        <targetForm xmi:type="expression:Expression" xmi:id="_pbss91EiEe-XSZag4x4TxQ" name="00BaseProcesoCaseOverview" content="1f92def1-1213-4484-bd5e-b30f5fb358c3" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
       </overviewFormMapping>
       <connections xmi:type="process:SequenceFlow" xmi:id="_pbss-FEiEe-XSZag4x4TxQ" target="_bL7AoFM0Ee-B17ciLmMazA" source="_pbss41EiEe-XSZag4x4TxQ">
         <decisionTable xmi:type="decision:DecisionTable" xmi:id="_pbss-VEiEe-XSZag4x4TxQ"/>
@@ -80,13 +82,21 @@
       <actors xmi:type="process:Actor" xmi:id="_vQsKUFEiEe-XSZag4x4TxQ" name="Gerente de ventas" initiator="true"/>
       <actors xmi:type="process:Actor" xmi:id="_wI6y0FEiEe-XSZag4x4TxQ" name="Ejecutivo de ventas"/>
       <contract xmi:type="process:Contract" xmi:id="_pbss_FEiEe-XSZag4x4TxQ">
-        <inputs xmi:type="process:ContractInput" xmi:id="_8YB0AFEiEe-XSZag4x4TxQ" name="subject">
+        <inputs xmi:type="process:ContractInput" xmi:id="_8YB0AFEiEe-XSZag4x4TxQ" name="requestInput" type="COMPLEX">
           <mapping xmi:type="process:ContractInputMapping" xmi:id="_8YB0AVEiEe-XSZag4x4TxQ"/>
+          <inputs xmi:type="process:ContractInput" xmi:id="_YihYoFM4Ee-5f8oRQeeSQg" name="subject">
+            <mapping xmi:type="process:ContractInputMapping" xmi:id="_YihYoVM4Ee-5f8oRQeeSQg"/>
+          </inputs>
         </inputs>
-        <inputs xmi:type="process:ContractInput" xmi:id="__I6AMFEiEe-XSZag4x4TxQ" name="documento" type="FILE">
+        <inputs xmi:type="process:ContractInput" xmi:id="__I6AMFEiEe-XSZag4x4TxQ" name="documentInput" type="FILE">
           <mapping xmi:type="process:ContractInputMapping" xmi:id="__I6AMVEiEe-XSZag4x4TxQ"/>
         </inputs>
       </contract>
+      <documents xmi:type="process:Document" xmi:id="_5jJEcFM5Ee-5f8oRQeeSQg" name="listaServiciosRenovar" documentType="CONTRACT" contractInput="__I6AMFEiEe-XSZag4x4TxQ">
+        <mimeType xmi:type="expression:Expression" xmi:id="_5jJEcVM5Ee-5f8oRQeeSQg" name="" content="" returnTypeFixed="true"/>
+        <url xmi:type="expression:Expression" xmi:id="_5jJEclM5Ee-5f8oRQeeSQg" name="" content="" returnTypeFixed="true"/>
+        <initialMultipleContent xmi:type="expression:Expression" xmi:id="_5jJEc1M5Ee-5f8oRQeeSQg" name="" content="" type="TYPE_READ_ONLY_SCRIPT" returnType="java.util.List" returnTypeFixed="true"/>
+      </documents>
       <searchIndexes xmi:type="process:SearchIndex" xmi:id="_pbss_VEiEe-XSZag4x4TxQ">
         <name xmi:type="expression:Expression" xmi:id="_pbss_lEiEe-XSZag4x4TxQ" content="" returnTypeFixed="true"/>
         <value xmi:type="expression:Expression" xmi:id="_pbss_1EiEe-XSZag4x4TxQ" content="" returnTypeFixed="true"/>
