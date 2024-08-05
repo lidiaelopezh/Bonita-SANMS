@@ -66,6 +66,15 @@
               <inputTypes>java.lang.String</inputTypes>
             </operator>
           </operations>
+          <operations xmi:type="expression:Operation" xmi:id="_iZfL0FM6Ee-S_e3Vb9X1Qg">
+            <leftOperand xmi:type="expression:Expression" xmi:id="_iZfL0VM6Ee-S_e3Vb9X1Qg" name="idGerenteSO" content="idGerenteSO" type="TYPE_VARIABLE" returnType="java.lang.Long">
+              <referencedElements xmi:type="process:Data" xmi:id="_i7WiwFM6Ee-S_e3Vb9X1Qg" name="idGerenteSO" dataType="_V5fmb1DaEe-6KuaUCf3O9A"/>
+            </leftOperand>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_iZfL0lM6Ee-S_e3Vb9X1Qg" name="newScript()" content="import org.bonitasoft.engine.identity.UserCriterion&#xD;&#xA;import org.bonitasoft.engine.identity.UserSearchDescriptor&#xD;&#xA;import org.bonitasoft.engine.search.SearchOptionsBuilder&#xD;&#xA;&#xD;&#xA;def idGrupo = apiAccessor.identityAPI.getGroupByPath(&quot;/sanms/sis_opr/sis_opr_g&quot;).id&#xD;&#xA;return apiAccessor.identityAPI.getUsersInGroup(idGrupo, 0, 5, UserCriterion.FIRST_NAME_ASC)[0].id" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Long">
+              <referencedElements xmi:type="expression:Expression" xmi:id="_qzvbUFM6Ee-S_e3Vb9X1Qg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+            </rightOperand>
+            <operator xmi:type="expression:Operator" xmi:id="_iZfL01M6Ee-S_e3Vb9X1Qg" type="ASSIGNMENT"/>
+          </operations>
           <loopCondition xmi:type="expression:Expression" xmi:id="_AlIT8lDeEe-6KuaUCf3O9A" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_AlIT81DeEe-6KuaUCf3O9A" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_AlIT9FDeEe-6KuaUCf3O9A" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -438,6 +447,15 @@
           </contract>
           <expectedDuration xmi:type="expression:Expression" xmi:id="_IZuB7FDvEe-6KuaUCf3O9A" name="" content="" returnType="java.lang.Long" returnTypeFixed="true"/>
         </elements>
+        <filters xmi:type="process:ActorFilter" xmi:id="_u5JKcFM6Ee-S_e3Vb9X1Qg" name="gSO" definitionId="bonita-actorfilter-single-user" definitionVersion="1.0.0">
+          <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_u5JKcVM6Ee-S_e3Vb9X1Qg" definitionId="bonita-actorfilter-single-user" version="1.0.0">
+            <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_u5JKclM6Ee-S_e3Vb9X1Qg" key="userId">
+              <expression xmi:type="expression:Expression" xmi:id="_u5JKc1M6Ee-S_e3Vb9X1Qg" name="userId()" content="idGerenteSO" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Long" returnTypeFixed="true">
+                <referencedElements xmi:type="process:Data" xmi:id="_u5JKdFM6Ee-S_e3Vb9X1Qg" name="idGerenteSO" dataType="_V5fmb1DaEe-6KuaUCf3O9A"/>
+              </expression>
+            </parameters>
+          </configuration>
+        </filters>
       </elements>
       <elements xmi:type="process:Lane" xmi:id="_S15c8FDbEe-6KuaUCf3O9A" name="Gerente General" actor="_63j0gFDaEe-6KuaUCf3O9A">
         <elements xmi:type="process:Task" xmi:id="_3qyfEFDxEe-6KuaUCf3O9A" name="Revisar propuesta económica" outgoing="_5mHG0FDyEe-6KuaUCf3O9A" incoming="_z-74YFDxEe-6KuaUCf3O9A _BDHOcFD0Ee-6KuaUCf3O9A" overrideActorsOfTheLane="false">
@@ -549,6 +567,9 @@
       </data>
       <data xmi:type="process:Data" xmi:id="_wrVXoFEHEe-6KuaUCf3O9A" name="contratoR" dataType="_V5fmbFDaEe-6KuaUCf3O9A">
         <defaultValue xmi:type="expression:Expression" xmi:id="_wrVXoVEHEe-6KuaUCf3O9A" content="" returnType="java.lang.Boolean"/>
+      </data>
+      <data xmi:type="process:Data" xmi:id="_hBxyAFM6Ee-S_e3Vb9X1Qg" name="idGerenteSO" dataType="_V5fmb1DaEe-6KuaUCf3O9A">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_hBxyAVM6Ee-S_e3Vb9X1Qg" content="" returnType="java.lang.Long"/>
       </data>
       <formMapping xmi:type="process:FormMapping" xmi:id="_V5fmVFDaEe-6KuaUCf3O9A">
         <targetForm xmi:type="expression:Expression" xmi:id="_fPTNIFDcEe-6KuaUCf3O9A" name="ventasVentasMain" content="b68373bc-a8b7-442b-a7db-0a91980bc8d9" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
@@ -1018,14 +1039,14 @@
     </edges>
     <edges xmi:type="notation:Connector" xmi:id="_AyUO0lDzEe-6KuaUCf3O9A" type="4001" element="_AyTnwFDzEe-6KuaUCf3O9A" source="_8VRbxFDyEe-6KuaUCf3O9A" target="_1Hz04FEFEe-6KuaUCf3O9A" roundedBendpointsRadius="10" routing="Rectilinear">
       <children xmi:type="notation:DecorationNode" xmi:id="_AyUO1VDzEe-6KuaUCf3O9A" type="6001">
-        <layoutConstraint xmi:type="notation:Location" xmi:id="_AyUO1lDzEe-6KuaUCf3O9A" x="-365" y="-85"/>
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_AyUO1lDzEe-6KuaUCf3O9A" x="-394" y="-93"/>
       </children>
       <styles xmi:type="notation:FontStyle" xmi:id="_AyUO01DzEe-6KuaUCf3O9A" fontName="Segoe UI"/>
       <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_AyUO1FDzEe-6KuaUCf3O9A" points="[16, -5, -234, 851]$[115, -5, -135, 851]$[115, -32, -135, 824]$[119, -32, -131, 824]$[119, -851, -131, 5]$[188, -851, -62, 5]"/>
     </edges>
     <edges xmi:type="notation:Connector" xmi:id="_Ehz_YFDzEe-6KuaUCf3O9A" type="4001" element="_EhtRsFDzEe-6KuaUCf3O9A" source="_8VRbxFDyEe-6KuaUCf3O9A" target="_ZFNK_FDzEe-6KuaUCf3O9A" roundedBendpointsRadius="10" routing="Rectilinear">
       <children xmi:type="notation:DecorationNode" xmi:id="_Ehz_Y1DzEe-6KuaUCf3O9A" type="6001">
-        <layoutConstraint xmi:type="notation:Location" xmi:id="_Ehz_ZFDzEe-6KuaUCf3O9A" x="-212" y="105"/>
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_Ehz_ZFDzEe-6KuaUCf3O9A" x="-247" y="103"/>
       </children>
       <styles xmi:type="notation:FontStyle" xmi:id="_Ehz_YVDzEe-6KuaUCf3O9A" fontName="Segoe UI"/>
       <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Ehz_YlDzEe-6KuaUCf3O9A" points="[-19, 3, 113, 607]$[-135, 3, -3, 607]$[-135, -573, -3, 31]"/>
