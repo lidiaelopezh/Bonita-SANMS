@@ -1,0 +1,305 @@
+{
+  "modelVersion" : "2.2",
+  "id" : "GvOverview",
+  "name" : "GvOverview",
+  "lastUpdate" : 1722888781743,
+  "rows" : [
+    [
+      {
+        "type" : "container",
+        "dimension" : {
+          "xs" : 12
+        },
+        "propertyValues" : {
+          "cssClasses" : {
+            "type" : "constant",
+            "value" : ""
+          },
+          "hidden" : {
+            "type" : "constant",
+            "value" : false
+          },
+          "repeatedCollection" : {
+            "type" : "variable",
+            "value" : ""
+          }
+        },
+        "reference" : "e65836d7-8539-424c-a05a-65dbf116944d",
+        "hasValidationError" : false,
+        "id" : "pbContainer",
+        "rows" : [
+          [
+            {
+              "type" : "component",
+              "dimension" : {
+                "md" : 12,
+                "sm" : 12,
+                "xs" : 12,
+                "lg" : 12
+              },
+              "propertyValues" : {
+                "hidden" : {
+                  "type" : "constant",
+                  "value" : false
+                },
+                "level" : {
+                  "type" : "constant",
+                  "value" : "Level 1"
+                },
+                "cssClasses" : {
+                  "type" : "constant",
+                  "value" : ""
+                },
+                "text" : {
+                  "type" : "interpolation",
+                  "value" : "{{\"Case id\" | translate}} : {{caseOverview.sourceObjectId || caseOverview.id}} - {{\"Process\" | translate}} : {{caseOverview.processName}}"
+                },
+                "alignment" : {
+                  "type" : "constant",
+                  "value" : "left"
+                },
+                "dimension" : {
+                  "type" : "constant",
+                  "value" : 12
+                }
+              },
+              "reference" : "82a2e771-9003-4804-9c6f-64f81071d1f5",
+              "hasValidationError" : false,
+              "id" : "pbTitle",
+              "description" : ""
+            }
+          ]
+        ]
+      }
+    ]
+  ],
+  "assets" : [
+    {
+      "id" : "0b863d6d-4744-4d0d-ac60-3da4795514dc",
+      "name" : "localization.json",
+      "type" : "json",
+      "order" : 0,
+      "external" : false
+    },
+    {
+      "id" : "93c9523d-4c1a-4169-a258-f50fc065c91e",
+      "name" : "style.css",
+      "type" : "css",
+      "order" : 0,
+      "external" : false
+    }
+  ],
+  "inactiveAssets" : [ ],
+  "variables" : {
+    "apiCase" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/case/{{caseId}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "apiGroups" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/group?p=0&c=50"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "apiMembership" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/membership?p=0&c=10&f=user_id={{apiSessionUser.user_id}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "apiSessionUser" : {
+      "type" : "url",
+      "value" : [
+        "../API/system/session/unusedId"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "archivedCase" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/archivedCase?c=1&d=started_by&d=startedBySubstitute&d=processDefinitionId&f=sourceObjectId%3D{{caseId}}&p=0"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "archivedContext" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/archivedCase/{{case.id}}/context"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "archivedTask" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/archivedHumanTask?p=0&c=999&d=executedBy&d=executedBySubstitute&f=caseId%3D{{caseOverview.sourceObjectId}}&o=reached_state_date DESC"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "businessDataKeys" : {
+      "type" : "expression",
+      "value" : [
+        "/* Identifies if the passed key is a string version of an object id,",
+        " * as the Rest API duplicates the object ids with \"_string\" version",
+        " */",
+        "function isOjectIdAsString(header, headers) {",
+        "    return header.endsWith(\"_string\") && headers.includes(header.replace(\"_string\", \"\"));",
+        "}",
+        "",
+        "if (!$data.selectedBusinessData) {",
+        "    return undefined;",
+        "}",
+        "",
+        "var businessData = $data.selectedBusinessData.length ? $data.selectedBusinessData[0] :  $data.selectedBusinessData;",
+        "",
+        "return Object.keys(businessData).filter(function(header, index, headers){",
+        "    return  !isOjectIdAsString(header, headers);",
+        "}).filter(function(header){",
+        "    return  header !== \"persistenceId\"",
+        "            && header.indexOf(\"persistenceVersion\") === -1 ",
+        "            && header !== \"links\";",
+        "});"
+      ],
+      "exposed" : false
+    },
+    "case" : {
+      "type" : "expression",
+      "value" : [
+        "return (!$data.openCase && $data.archivedCase && $data.archivedCase.length > 0) ? $data.archivedCase[0] : $data.openCase;"
+      ],
+      "exposed" : false
+    },
+    "caseId" : {
+      "type" : "urlparameter",
+      "value" : [
+        "id"
+      ],
+      "exposed" : false
+    },
+    "caseOverview" : {
+      "type" : "expression",
+      "value" : [
+        "if (!$data.case) {",
+        "    return undefined;",
+        "}",
+        "",
+        "function values(object){",
+        "    if(!object){",
+        "        return [];",
+        "    }",
+        "    return  Object.keys(object).map(function(key){",
+        "        return $data.context[key];",
+        "    });    ",
+        "}",
+        "",
+        "function groupBy(xs, key) {",
+        "    if (!xs || !key) {",
+        "        return undefined;",
+        "    }",
+        "    var result = xs.reduce(function(rv, x) {",
+        "        (rv[x[key]] = rv[x[key]] || []).push(x);",
+        "        return rv;",
+        "    }, {});",
+        "    return result ? Object.keys(result).map(function(key) { return { \"name\" : key, \"description\" : result[key] && result[key].length > 0 ? result[key][0].description : null  , \"documents\" : Array.isArray(result[key]) ?  result[key] : [ result[key]] }}) : [];",
+        "}",
+        "",
+        "",
+        "function maxValue(xs, key) {",
+        "  return xs.reduce(function(prev, current) {",
+        "       return (parseInt(prev[key],10) > parseInt(current[key],10)) ? prev : current;",
+        "  });",
+        "}",
+        "",
+        "var businessDataRefs = values($data.context).filter(function(ref){",
+        "        return ref && ref.type;",
+        "    }).map(function(businessDataRef){",
+        "        return {",
+        "          \"name\" : businessDataRef.name + \" (\"+ businessDataRef.type +\")\",",
+        "          \"link\" : businessDataRef.link",
+        "        };",
+        "    });",
+        "",
+        "var documentRefs = $data.data.documents ? groupBy($data.data.documents, \"name\") : [];",
+        "if($data.path_seg_cali.includes($data.path_userSession)){",
+        "    documentRefs = documentRefs.filter(objeto => $data.nameDocumentSegCalidad.includes(objeto.name));",
+        "}",
+        "console.log(documentRefs)",
+        "for(var index = 0; index < documentRefs.length; index++){",
+        "          var doc = documentRefs[index];",
+        "          var allVersionsById = groupBy(doc.documents, $data.openedContext ? \"id\" : \"sourceObjectId\");",
+        "          for(var j = 0; j < allVersionsById.length; j++){",
+        "                allVersionsById[j] = maxValue(allVersionsById[j].documents,\"version\");",
+        "          }",
+        "          doc.documents  = Object.values(allVersionsById);",
+        "          if(doc.name + \"_ref\" in $data.context){",
+        "              var contextDocs = $data.context[doc.name + \"_ref\"];",
+        "              //Do not display removed docs form a multiple document",
+        "              if(contextDocs && Array.isArray(contextDocs)){",
+        "                  var docIdInContext = contextDocs.map(function(d) { return d.id.toString(); });",
+        "                  doc.documents = doc.documents.filter(function(d) { return docIdInContext.includes(d.sourceObjectId ? d.sourceObjectId : d.id); });",
+        "              }else if(!contextDocs){",
+        "                  doc.documents = [];",
+        "              }",
+        "          }",
+        " }",
+        "",
+        "return {",
+        "    \"found\" : !!$data.case,",
+        "    \"id\" : $data.case.id,",
+        "    \"sourceObjectId\" : $data.case.rootCaseId ?  $data.case.rootCaseId : $data.case.id ,",
+        "    \"processName\" : $data.case.processDefinitionId.displayName + \" (\"+ $data.case.processDefinitionId.version+\")\",",
+        "    \"businessDataRefs\" : businessDataRefs,",
+        "    \"selectedBusinessDataRef\" : businessDataRefs[0],",
+        "    \"documentRefs\" : documentRefs",
+        "};"
+      ],
+      "exposed" : false
+    },
+    "context" : {
+      "type" : "expression",
+      "value" : [
+        "return (!$data.openCase && $data.archivedContext) ? $data.archivedContext : $data.openedContext;"
+      ],
+      "exposed" : false
+    },
+    "data" : {
+      "type" : "expression",
+      "value" : [
+        "return {",
+        "    numberOfItemsPerPage: 10,",
+        "    documents: []",
+        "};"
+      ],
+      "exposed" : false
+    },
+    "defaultDocumentFiltersString" : {
+      "type" : "expression",
+      "value" : [
+        "return \"&f=caseId=\" + $data.caseId;"
+      ],
+      "exposed" : false
+    },
+    "defaultDocumentUrlPrefix" : {
+      "type" : "expression",
+      "value" : [
+        "return !$data.openCase && $data.archivedContext ? \"../API/bpm/archivedCaseDocument\" : \"../API/bpm/caseDocument\";"
+      ],
+      "exposed" : false
+    }
+  },
+  "hasValidationError" : false,
+  "uuid" : "704d801b-ee14-4e34-9d6f-ba7a72562cd7",
+  "type" : "form",
+  "description" : "Page generated with Bonita UI designer"
+}
