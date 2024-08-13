@@ -2,7 +2,7 @@
 <xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:connectorconfiguration="http://wwww.bonitasoft.org/model/connector/configuration" xmlns:decision="http://www.bonitasoft.org/ns/studio/process/decision" xmlns:definition="http://www.bonitasoft.org/ns/connector/definition/6.1" xmlns:expression="http://www.bonitasoft.org/ns/studio/expression" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:parameter="http://www.bonitasoft.org/ns/studio/parameter" xmlns:process="http://www.bonitasoft.org/ns/studio/process" xsi:schemaLocation="http://www.bonitasoft.org/ns/studio/process/decision http://www.bonitasoft.org/ns/studio/process#//decision">
   <process:MainProcess xmi:id="_MlIH0FDuEe-_KO10Meb_uQ" name="VentProspeccion" author="sortiz" bonitaVersion="7.14.0" bonitaModelVersion="7.12.0-004">
     <elements xmi:type="process:Pool" xmi:id="_MlIu4FDuEe-_KO10Meb_uQ" name="Prospeccion de ventas" displayName="GV-001 - Prospección">
-      <elements xmi:type="process:Lane" xmi:id="_MlIu4VDuEe-_KO10Meb_uQ" name="Personal de Ventas" actor="_EKKbUFi9Ee-kwvCMA7BPFg">
+      <elements xmi:type="process:Lane" xmi:id="_MlIu4VDuEe-_KO10Meb_uQ" name="Personal de Ventas" actor="_MlIu-lDuEe-_KO10Meb_uQ">
         <elements xmi:type="process:StartEvent" xmi:id="_MlIu4lDuEe-_KO10Meb_uQ" name="Inicio1" outgoing="_MlIu91DuEe-_KO10Meb_uQ">
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_MlIu41DuEe-_KO10Meb_uQ" name="" content="" returnTypeFixed="true"/>
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_MlIu5FDuEe-_KO10Meb_uQ" name="" content="" returnTypeFixed="true"/>
@@ -211,8 +211,8 @@
               <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_QEuXAFD1Ee-_KO10Meb_uQ" name="request" dataType="_MlIvE1DuEe-_KO10Meb_uQ" className="com.sanms.bonitasanms.model.VentProspeccion"/>
             </leftOperand>
             <rightOperand xmi:type="expression:Expression" xmi:id="_PVFp0VD1Ee-_KO10Meb_uQ" name="newScript()" content="import org.bonitasoft.engine.identity.UserNotFoundException&#xD;&#xA;try{&#xD;&#xA;&#x9;def processInitiator = apiAccessor.getIdentityAPI().getUser(apiAccessor.getProcessAPI()&#xD;&#xA;&#x9;&#x9;&#x9;.getProcessInstance(processInstanceId)&#xD;&#xA;&#x9;&#x9;&#x9;.getStartedBy())&#xD;&#xA;&#x9;&#xD;&#xA;&#x9;return processInitiator.id&#xD;&#xA;}catch(UserNotFoundException e){&#xD;&#xA;&#x9;// Handle UserNotFoundException here&#xD;&#xA;&#x9;// Was the process started by the system (e.g.: a start event) ?&#xD;&#xA;&#x9;// Has the user who started the process instance been deleted ?&#xD;&#xA;}" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Long">
-              <referencedElements xmi:type="expression:Expression" xmi:id="_xIETUFjQEe-kwvCMA7BPFg" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-              <referencedElements xmi:type="expression:Expression" xmi:id="_xIETUVjQEe-kwvCMA7BPFg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+              <referencedElements xmi:type="expression:Expression" xmi:id="_LhMpgFmdEe-oXtxvBAsNxQ" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+              <referencedElements xmi:type="expression:Expression" xmi:id="_LhMpgVmdEe-oXtxvBAsNxQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
             </rightOperand>
             <operator xmi:type="expression:Operator" xmi:id="_PVFp0lD1Ee-_KO10Meb_uQ" type="JAVA_METHOD" expression="setRequesterId">
               <inputTypes>java.lang.Long</inputTypes>
@@ -266,6 +266,31 @@
                 <referencedElements xmi:type="definition:Output" xmi:id="_x8OYTlmNEe-kwvCMA7BPFg" name="result" type="java.lang.Object"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_x8OYT1mNEe-kwvCMA7BPFg" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_D1TPoFmvEe-oXtxvBAsNxQ" name="asignar nueva tarea" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_D1TPoVmvEe-oXtxvBAsNxQ" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_D1TPolmvEe-oXtxvBAsNxQ" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_D1TPo1mvEe-oXtxvBAsNxQ" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_D1TPpFmvEe-oXtxvBAsNxQ" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_D1TPpVmvEe-oXtxvBAsNxQ" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_D1TPplmvEe-oXtxvBAsNxQ" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_D1TPp1mvEe-oXtxvBAsNxQ" name="newScript()" content="return apiAccessor.processAPI.getActivityInstance(activityInstanceId).getName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_D1TPqFmvEe-oXtxvBAsNxQ" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_D1TPqVmvEe-oXtxvBAsNxQ" name="activityInstanceId" content="activityInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_D1TPqlmvEe-oXtxvBAsNxQ">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_D1TPq1mvEe-oXtxvBAsNxQ" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_D1TPrFmvEe-oXtxvBAsNxQ" name="processMetadata" dataType="_MlIvE1DuEe-_KO10Meb_uQ" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_D1TPrVmvEe-oXtxvBAsNxQ" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+                <referencedElements xmi:type="definition:Output" xmi:id="_D1TPrlmvEe-oXtxvBAsNxQ" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_D1TPr1mvEe-oXtxvBAsNxQ" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_vOaZkFNrEe-_KO10Meb_uQ">
