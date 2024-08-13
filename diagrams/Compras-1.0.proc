@@ -389,6 +389,16 @@
               <inputTypes>java.lang.Long</inputTypes>
             </operator>
           </operations>
+          <operations xmi:type="expression:Operation" xmi:id="_Ymyu0DPiEe-oYOPOvsQj4g">
+            <leftOperand xmi:type="expression:Expression" xmi:id="_Ymyu0TPiEe-oYOPOvsQj4g" name="solicitanteEsGerente" content="solicitanteEsGerente" type="TYPE_VARIABLE" returnType="java.lang.Boolean">
+              <referencedElements xmi:type="process:Data" xmi:id="_ZD_oMDPiEe-oYOPOvsQj4g" name="solicitanteEsGerente" dataType="_W71JXDPfEe-oYOPOvsQj4g"/>
+            </leftOperand>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_Ymyu0jPiEe-oYOPOvsQj4g" name="esGerente()" content="import org.bonitasoft.engine.identity.UserCriterion&#xD;&#xA;&#xD;&#xA;def manager_rol = apiAccessor.identityAPI.getRoleByName(&quot;manager&quot;)&#xD;&#xA;def manager_list = apiAccessor.identityAPI.getUsersInRole(manager_rol.id, 0, 20, UserCriterion.USER_NAME_ASC)&#xD;&#xA;&#xD;&#xA;for(manager in manager_list){&#xD;&#xA;&#x9;if(manager.id == request.requesterId) return true&#xD;&#xA;}&#xD;&#xA;return false" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Boolean">
+              <referencedElements xmi:type="expression:Expression" xmi:id="_hkSToDP1Ee-Wl5xQjhZmsg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_hkSToTP1Ee-Wl5xQjhZmsg" name="request" dataType="_W71JZDPfEe-oYOPOvsQj4g" className="com.sanms.bonitasanms.model.ComprasRequest"/>
+            </rightOperand>
+            <operator xmi:type="expression:Operator" xmi:id="_Ymyu0zPiEe-oYOPOvsQj4g" type="ASSIGNMENT"/>
+          </operations>
           <operations xmi:type="expression:Operation" xmi:id="_R7Rj8DPgEe-oYOPOvsQj4g">
             <leftOperand xmi:type="expression:Expression" xmi:id="_R7Rj8TPgEe-oYOPOvsQj4g" name="metadata" content="metadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
               <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_T6iF8DPgEe-oYOPOvsQj4g" name="metadata" dataType="_W71JZDPfEe-oYOPOvsQj4g" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
@@ -415,10 +425,10 @@
             <leftOperand xmi:type="expression:Expression" xmi:id="_mMeiUTSbEe-x3NlHhhzLpA" name="metadata" content="metadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
               <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_mvNb8DSbEe-x3NlHhhzLpA" name="metadata" dataType="_W71JZDPfEe-oYOPOvsQj4g" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
             </leftOperand>
-            <rightOperand xmi:type="expression:Expression" xmi:id="_mMeiUjSbEe-x3NlHhhzLpA" name="area()" content="import org.bonitasoft.engine.identity.UserMembershipCriterion&#xD;&#xA;&#xD;&#xA;def idBuscar = 0L&#xD;&#xA;if(solicitanteEsGerente){&#xD;&#xA;&#x9;idBuscar = request.requesterId&#xD;&#xA;}else{&#xD;&#xA;&#x9;idBuscar = apiAccessor.identityAPI.getUser(request.requesterId).managerUserId&#xD;&#xA;}&#xD;&#xA;def membershipsManager = apiAccessor.identityAPI.getUserMemberships(idBuscar, 0, 5, UserMembershipCriterion.ROLE_NAME_ASC)&#xD;&#xA;for(m in membershipsManager){&#xD;&#xA;&#x9;if(m.roleName==&quot;manager&quot;){&#xD;&#xA;&#x9;&#x9;def path = m.groupParentPath&#xD;&#xA;&#x9;&#x9;return apiAccessor.identityAPI.getGroupByPath(path).displayName&#xD;&#xA;&#x9;}&#xD;&#xA;}&#xD;&#xA;return &quot;No se pudo localizar el Area&quot;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
-              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_hWj0MERdEe-4L4p0Vuzy3g" name="request" dataType="_W71JZDPfEe-oYOPOvsQj4g" className="com.sanms.bonitasanms.model.ComprasRequest"/>
-              <referencedElements xmi:type="expression:Expression" xmi:id="_hWj0MURdEe-4L4p0Vuzy3g" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-              <referencedElements xmi:type="process:Data" xmi:id="_hWj0MkRdEe-4L4p0Vuzy3g" name="solicitanteEsGerente" dataType="_W71JXDPfEe-oYOPOvsQj4g"/>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_mMeiUjSbEe-x3NlHhhzLpA" name="area()" content="import org.bonitasoft.engine.identity.UserMembershipCriterion&#xD;&#xA;&#xD;&#xA;import com.sanms.bonitasanms.BonitaLogger&#xD;&#xA;&#xD;&#xA;def idBuscar = 0L&#xD;&#xA;if(solicitanteEsGerente){&#xD;&#xA;&#x9;idBuscar = request.requesterId&#xD;&#xA;}else{&#xD;&#xA;&#x9;idBuscar = apiAccessor.identityAPI.getUser(request.requesterId).managerUserId&#xD;&#xA;}&#xD;&#xA;BonitaLogger.LogInfo(BonitaLogger.GROOVY,request.requesterId.toString() + &quot;-> &quot; + idBuscar.toString())&#xD;&#xA;def membershipsManager = apiAccessor.identityAPI.getUserMemberships(idBuscar, 0, 5, UserMembershipCriterion.ROLE_NAME_ASC)&#xD;&#xA;for(m in membershipsManager){&#xD;&#xA;&#x9;if(m.roleName==&quot;manager&quot;){&#xD;&#xA;&#x9;&#x9;def path = m.groupParentPath&#xD;&#xA;&#x9;&#x9;return apiAccessor.identityAPI.getGroupByPath(path).displayName&#xD;&#xA;&#x9;}&#xD;&#xA;}&#xD;&#xA;return &quot;No se pudo localizar el Area&quot;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_Cb_x0FmYEe-tM4O4yGi62Q" name="request" dataType="_W71JZDPfEe-oYOPOvsQj4g" className="com.sanms.bonitasanms.model.ComprasRequest"/>
+              <referencedElements xmi:type="expression:Expression" xmi:id="_Cb_x0VmYEe-tM4O4yGi62Q" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+              <referencedElements xmi:type="process:Data" xmi:id="_Cb_x0lmYEe-tM4O4yGi62Q" name="solicitanteEsGerente" dataType="_W71JXDPfEe-oYOPOvsQj4g"/>
             </rightOperand>
             <operator xmi:type="expression:Operator" xmi:id="_mMeiUzSbEe-x3NlHhhzLpA" type="JAVA_METHOD" expression="setOriginArea">
               <inputTypes>java.lang.String</inputTypes>
@@ -435,16 +445,6 @@
             <operator xmi:type="expression:Operator" xmi:id="_G27eQ0ReEe-4L4p0Vuzy3g" type="JAVA_METHOD" expression="setManagers">
               <inputTypes>java.util.List</inputTypes>
             </operator>
-          </operations>
-          <operations xmi:type="expression:Operation" xmi:id="_Ymyu0DPiEe-oYOPOvsQj4g">
-            <leftOperand xmi:type="expression:Expression" xmi:id="_Ymyu0TPiEe-oYOPOvsQj4g" name="solicitanteEsGerente" content="solicitanteEsGerente" type="TYPE_VARIABLE" returnType="java.lang.Boolean">
-              <referencedElements xmi:type="process:Data" xmi:id="_ZD_oMDPiEe-oYOPOvsQj4g" name="solicitanteEsGerente" dataType="_W71JXDPfEe-oYOPOvsQj4g"/>
-            </leftOperand>
-            <rightOperand xmi:type="expression:Expression" xmi:id="_Ymyu0jPiEe-oYOPOvsQj4g" name="esGerente()" content="import org.bonitasoft.engine.identity.UserCriterion&#xD;&#xA;&#xD;&#xA;def manager_rol = apiAccessor.identityAPI.getRoleByName(&quot;manager&quot;)&#xD;&#xA;def manager_list = apiAccessor.identityAPI.getUsersInRole(manager_rol.id, 0, 20, UserCriterion.USER_NAME_ASC)&#xD;&#xA;&#xD;&#xA;for(manager in manager_list){&#xD;&#xA;&#x9;if(manager.id == request.requesterId) return true&#xD;&#xA;}&#xD;&#xA;return false" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Boolean">
-              <referencedElements xmi:type="expression:Expression" xmi:id="_hkSToDP1Ee-Wl5xQjhZmsg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
-              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_hkSToTP1Ee-Wl5xQjhZmsg" name="request" dataType="_W71JZDPfEe-oYOPOvsQj4g" className="com.sanms.bonitasanms.model.ComprasRequest"/>
-            </rightOperand>
-            <operator xmi:type="expression:Operator" xmi:id="_Ymyu0zPiEe-oYOPOvsQj4g" type="ASSIGNMENT"/>
           </operations>
           <operations xmi:type="expression:Operation" xmi:id="_jDy4IDSxEe-x3NlHhhzLpA">
             <leftOperand xmi:type="expression:Expression" xmi:id="_jDy4ITSxEe-x3NlHhhzLpA" name="doc_version" content="doc_version" type="TYPE_VARIABLE">
@@ -6542,6 +6542,15 @@
           <dynamicDescription xmi:type="expression:Expression" xmi:id="_DBTikEVFEe-r3LEKSfPaRA" name="" content="" returnTypeFixed="true"/>
           <stepSummary xmi:type="expression:Expression" xmi:id="_DBTikkVFEe-r3LEKSfPaRA" name="" content="" returnTypeFixed="true"/>
         </elements>
+        <filters xmi:type="process:ActorFilter" xmi:id="_mWvCMFmVEe-tM4O4yGi62Q" name="Solicitante" definitionId="bonita-actorfilter-single-user" definitionVersion="1.0.0">
+          <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_mWvCMVmVEe-tM4O4yGi62Q" definitionId="bonita-actorfilter-single-user" version="1.0.0">
+            <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_mWvCMlmVEe-tM4O4yGi62Q" key="userId">
+              <expression xmi:type="expression:Expression" xmi:id="_mWvCM1mVEe-tM4O4yGi62Q" name="userId()" content="request.responsableComprasId.toLong()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Long" returnTypeFixed="true">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_qr5roFmVEe-tM4O4yGi62Q" name="request" dataType="_W71JZDPfEe-oYOPOvsQj4g" className="com.sanms.bonitasanms.model.ComprasRequest"/>
+              </expression>
+            </parameters>
+          </configuration>
+        </filters>
       </elements>
       <elements xmi:type="process:Lane" xmi:id="_G50tEDP-Ee-Wl5xQjhZmsg" name="Gerente Administracion" actor="_d6uN8DPfEe-oYOPOvsQj4g">
         <elements xmi:type="process:XORGateway" xmi:id="_GP5mUDP-Ee-Wl5xQjhZmsg" name="¿Quien autoriza?" outgoing="_eWzU4DP-Ee-Wl5xQjhZmsg _gMJs8DP-Ee-Wl5xQjhZmsg" incoming="__SvVADP_Ee-Wl5xQjhZmsg">
