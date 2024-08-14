@@ -546,6 +546,18 @@
               <inputTypes>java.lang.String</inputTypes>
             </operator>
           </operations>
+          <operations xmi:type="expression:Operation" xmi:id="_trdxAFp6Ee-_uf43L9e3mg">
+            <leftOperand xmi:type="expression:Expression" xmi:id="_trdxAVp6Ee-_uf43L9e3mg" name="processMetadata" content="processMetadata" type="TYPE_VARIABLE" returnType="com.sanms.bonitasanms.model.ProcessMetadata">
+              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_u263gFp6Ee-_uf43L9e3mg" name="processMetadata" dataType="_29d9ElXSEe-SsbeGpULzxw" className="com.sanms.bonitasanms.model.ProcessMetadata"/>
+            </leftOperand>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_trdxAlp6Ee-_uf43L9e3mg" name="newScript()" content="import org.bonitasoft.engine.identity.UserNotFoundException&#xD;&#xA;import org.bonitasoft.engine.search.SearchOptionsBuilder&#xD;&#xA;import org.bonitasoft.engine.search.SearchResult&#xD;&#xA;import org.bonitasoft.engine.identity.User&#xD;&#xA;import org.bonitasoft.engine.identity.UserSearchDescriptor&#xD;&#xA;&#xD;&#xA;try{&#xD;&#xA;&#xD;&#xA; //Obtener manager del proceso&#xD;&#xA; def groupId = apiAccessor.getIdentityAPI().getGroupByPath(&quot;/sanms/mrkt/mrkt_g&quot;).getId();&#xD;&#xA; final SearchOptionsBuilder searchOptionsBuilder = new SearchOptionsBuilder(0, 1).filter(UserSearchDescriptor.GROUP_ID, groupId).filter(UserSearchDescriptor.ENABLED,true);&#xD;&#xA; SearchResult&lt;User> searchResult = apiAccessor.identityAPI.searchUsers(searchOptionsBuilder.done());&#xD;&#xA; final procOwner = searchResult.result.first().getUserName();&#xD;&#xA;&#xD;&#xA; //Obtener manager del iniciador del proceso&#xD;&#xA; def processInitiator = apiAccessor.getIdentityAPI().getUser(apiAccessor.getProcessAPI().getProcessInstance(processInstanceId).getStartedBy())&#xD;&#xA; if(processInitiator.managerUserId != 0){&#xD;&#xA;  def managerUser = apiAccessor.getIdentityAPI().getUser(processInitiator.getManagerUserId())&#xD;&#xA;  return  [managerUser.getUserName(), procOwner];&#xD;&#xA;  }&#xD;&#xA;  return [processInitiator.getUserName(),procOwner]&#xD;&#xA;&#xD;&#xA;}catch(UserNotFoundException e){&#xD;&#xA; e.message&#xD;&#xA; // Handle UserNotFoundException here&#xD;&#xA; // Was the process started by the system (e.g.: a start event) ?&#xD;&#xA; // Has the user who started the process instance been deleted ?&#xD;&#xA;}" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.util.List">
+              <referencedElements xmi:type="expression:Expression" xmi:id="_2R_h8Fp6Ee-_uf43L9e3mg" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+              <referencedElements xmi:type="expression:Expression" xmi:id="_2R_h8Vp6Ee-_uf43L9e3mg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+            </rightOperand>
+            <operator xmi:type="expression:Operator" xmi:id="_trdxA1p6Ee-_uf43L9e3mg" type="JAVA_METHOD" expression="setManagers">
+              <inputTypes>java.util.List</inputTypes>
+            </operator>
+          </operations>
           <loopCondition xmi:type="expression:Expression" xmi:id="_29d7pVXSEe-SsbeGpULzxw" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_29d7plXSEe-SsbeGpULzxw" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_29d7p1XSEe-SsbeGpULzxw" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
