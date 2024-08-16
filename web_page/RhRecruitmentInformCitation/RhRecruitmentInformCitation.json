@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "RhRecruitmentInformCitation",
   "name" : "RhRecruitmentInformCitation",
-  "lastUpdate" : 1723571219008,
+  "lastUpdate" : 1723743605308,
   "rows" : [
     [
       {
@@ -31,7 +31,7 @@
                 },
                 "level" : {
                   "type" : "constant",
-                  "value" : "Level 1"
+                  "value" : "Level 2"
                 },
                 "cssClasses" : {
                   "type" : "constant",
@@ -39,7 +39,7 @@
                 },
                 "text" : {
                   "type" : "interpolation",
-                  "value" : "{{ task.displayName }}"
+                  "value" : "<b>{{ task.displayName }}"
                 },
                 "alignment" : {
                   "type" : "constant",
@@ -152,7 +152,36 @@
                 "binding" : {
                   "HideSolicitudPersonal" : "",
                   "HideListaCandidatos" : "",
-                  "HideInformePsicolaboral" : "true"
+                  "HideInformePsicolaboral" : "true",
+                  "IsSolicitudSigned" : "true"
+                }
+              }
+            ],
+            [
+              {
+                "type" : "fragment",
+                "dimension" : {
+                  "xs" : 12,
+                  "sm" : 12,
+                  "md" : 12,
+                  "lg" : 12
+                },
+                "propertyValues" : {
+                  "cssClasses" : {
+                    "type" : "constant",
+                    "value" : ""
+                  },
+                  "hidden" : {
+                    "type" : "constant",
+                    "value" : false
+                  }
+                },
+                "reference" : "b1059c0c-089b-487b-acb9-cff5bf37f5c3",
+                "hasValidationError" : false,
+                "id" : "DocumentVisualizerNoMotivoDes",
+                "binding" : {
+                  "documentName" : "\"docListaCandidatosSeleccionados\"",
+                  "fragmentLabel" : "\"Lista de Candidatos a coordinar la entrevista\""
                 }
               }
             ],
@@ -196,7 +225,7 @@
                   },
                   "text" : {
                     "type" : "interpolation",
-                    "value" : "{{DisplayDate}}"
+                    "value" : "{{Date.value}}"
                   },
                   "alignment" : {
                     "type" : "constant",
@@ -236,7 +265,7 @@
                   },
                   "label" : {
                     "type" : "interpolation",
-                    "value" : "Los candidatos han sido citados a las entrevistas respectivas en la fecha indicada por el gerente."
+                    "value" : "Los candidatos han sido citados a las entrevistas respectivas en la fecha indicada por el gerente.<font color=\"red\">*"
                   },
                   "value" : {
                     "type" : "variable",
@@ -471,7 +500,7 @@
     "Date" : {
       "type" : "url",
       "value" : [
-        "../API/bpm/caseVariable/{{metadata.processInstanceId}}/intervewDate"
+        "../API/bpm/caseVariable/{{metadata.processInstanceId}}/intervewDates"
       ],
       "advancedOptions" : { },
       "exposed" : false
@@ -482,29 +511,6 @@
         "../{{context.processMetadata_ref.link}}"
       ],
       "advancedOptions" : { },
-      "exposed" : false
-    },
-    "DisplayDate" : {
-      "type" : "expression",
-      "value" : [
-        "// Your date string\r",
-        "var dateString = $data.Date.value;\r",
-        "\r",
-        "// Extract the year, month, and day using substring\r",
-        "var year = dateString.substring(0, 4);      // First 4 characters\r",
-        "var month = dateString.substring(5, 7);     // Characters from index 5 to 7\r",
-        "var day = dateString.substring(8, 10);      // Characters from index 8 to 10\r",
-        "\r",
-        "// Convert the month number to a Spanish month name\r",
-        "var monthNames = [\"enero\", \"febrero\", \"marzo\", \"abril\", \"mayo\", \"junio\", \"julio\", \"agosto\", \"septiembre\", \"octubre\", \"noviembre\", \"diciembre\"];\r",
-        "var monthName = monthNames[parseInt(month) - 1];\r",
-        "\r",
-        "// Create the final formatted date\r",
-        "var formattedDate = day + \" de \" + monthName + \" de \" + year;\r",
-        "\r",
-        "// Display the formatted date\r",
-        "return formattedDate; // Output: \"13 de agosto de 2024\"\r"
-      ],
       "exposed" : false
     }
   },
