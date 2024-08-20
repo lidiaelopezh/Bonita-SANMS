@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "RHRecruitmentConsolidatedCVs",
   "name" : "RHRecruitmentConsolidatedCVs",
-  "lastUpdate" : 1723677077009,
+  "lastUpdate" : 1724171924432,
   "rows" : [
     [
       {
@@ -31,7 +31,7 @@
                 },
                 "level" : {
                   "type" : "constant",
-                  "value" : "Level 1"
+                  "value" : "Level 2"
                 },
                 "cssClasses" : {
                   "type" : "constant",
@@ -39,7 +39,7 @@
                 },
                 "text" : {
                   "type" : "interpolation",
-                  "value" : "{{ task.displayName }}"
+                  "value" : "<b>{{ task.displayName }}"
                 },
                 "alignment" : {
                   "type" : "constant",
@@ -168,7 +168,8 @@
                   "thirdDocumentName" : "",
                   "thirdDocumentLabel" : "",
                   "thirdDocumentHidden" : "true",
-                  "IsSolicitudSigned" : "true"
+                  "IsSolicitudSigned" : "true",
+                  "HideAdmiAnalyst" : ""
                 }
               }
             ],
@@ -251,7 +252,8 @@
                 },
                 "propertyValues" : {
                   "repeatedCollection" : {
-                    "type" : "variable"
+                    "type" : "variable",
+                    "value" : ""
                   },
                   "hidden" : {
                     "type" : "constant",
@@ -333,6 +335,75 @@
                       "hasValidationError" : false,
                       "id" : "pbUpload",
                       "description" : ""
+                    }
+                  ],
+                  [
+                    {
+                      "type" : "component",
+                      "dimension" : {
+                        "xs" : 12,
+                        "sm" : 12,
+                        "md" : 12,
+                        "lg" : 12
+                      },
+                      "propertyValues" : {
+                        "cssClasses" : {
+                          "type" : "constant",
+                          "value" : ""
+                        },
+                        "hidden" : {
+                          "type" : "constant",
+                          "value" : false
+                        },
+                        "disabled" : {
+                          "type" : "constant",
+                          "value" : false
+                        },
+                        "required" : {
+                          "type" : "constant",
+                          "value" : true
+                        },
+                        "labelHidden" : {
+                          "type" : "constant",
+                          "value" : false
+                        },
+                        "label" : {
+                          "type" : "interpolation",
+                          "value" : "¿Se desea enviar mas CVs al area de Administracion en este momento (la tarea se repetira)?"
+                        },
+                        "labelPosition" : {
+                          "type" : "constant",
+                          "value" : "top"
+                        },
+                        "labelWidth" : {
+                          "type" : "constant",
+                          "value" : 4
+                        },
+                        "inline" : {
+                          "type" : "constant",
+                          "value" : false
+                        },
+                        "availableValues" : {
+                          "type" : "constant",
+                          "value" : [
+                            "Si",
+                            "No"
+                          ]
+                        },
+                        "displayedKey" : {
+                          "type" : "constant"
+                        },
+                        "returnedKey" : {
+                          "type" : "constant"
+                        },
+                        "selectedValue" : {
+                          "type" : "variable",
+                          "value" : "sendCV"
+                        }
+                      },
+                      "reference" : "cce8867f-9aab-4f25-a6ca-80ba0f9d1dc6",
+                      "hasValidationError" : false,
+                      "id" : "pbRadioButtons"
                     }
                   ]
                 ]
@@ -501,7 +572,8 @@
       "type" : "json",
       "value" : [
         "{\r",
-        "  \"docMrktConsolidated\" : null\r",
+        "  \"docMrktConsolidated\" : null,\r",
+        "  \"moreCVsMkt\":false\r",
         "}"
       ],
       "exposed" : false
@@ -525,7 +597,8 @@
       "type" : "expression",
       "value" : [
         "return {",
-        "\tdocMrktConsolidated: $data.formInput.docMrktConsolidated",
+        "\tdocMrktConsolidated: $data.formInput.docMrktConsolidated,",
+        "\tmoreCVsMkt:$data.sendCV==\"Si\"?true:false",
         "}"
       ],
       "exposed" : false
@@ -542,6 +615,10 @@
       "value" : [
         "id"
       ],
+      "exposed" : false
+    },
+    "sendCV" : {
+      "type" : "constant",
       "exposed" : false
     }
   },

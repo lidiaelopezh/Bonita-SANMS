@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "RhRecruitmentCandidateChecklist",
   "name" : "RhRecruitmentCandidateChecklist",
-  "lastUpdate" : 1723735613486,
+  "lastUpdate" : 1724101785209,
   "rows" : [
     [
       {
@@ -191,6 +191,35 @@
                 "binding" : {
                   "documentName" : "\"docSignedListaCandidatos\"",
                   "fragmentLabel" : "\"Lista de Candidatos Firmada\""
+                }
+              }
+            ],
+            [
+              {
+                "type" : "fragment",
+                "dimension" : {
+                  "xs" : 12,
+                  "sm" : 12,
+                  "md" : 12,
+                  "lg" : 12
+                },
+                "propertyValues" : {
+                  "cssClasses" : {
+                    "type" : "constant",
+                    "value" : ""
+                  },
+                  "hidden" : {
+                    "type" : "constant",
+                    "value" : false
+                  }
+                },
+                "reference" : "583981b0-a689-4a09-8e13-eae179f20740",
+                "hasValidationError" : false,
+                "id" : "DocumentVisualizerFormats",
+                "binding" : {
+                  "documentName" : "\"formatoFichaPersonalURL\"",
+                  "fragmentLabel" : "\"Formato de Ficha Personal\"",
+                  "processID" : "task.processId"
                 }
               }
             ],
@@ -420,58 +449,47 @@
                     "type" : "constant",
                     "value" : true
                   },
-                  "label" : {
-                    "type" : "interpolation",
-                    "value" : "Se solicito al trabajador revisar y firmar en señal de conformidad los documentos entregados.<font color=\"red\">*"
-                  },
-                  "value" : {
-                    "type" : "variable",
-                    "value" : ""
-                  }
-                },
-                "reference" : "4be92486-0882-4e18-b2a7-983a93065390",
-                "hasValidationError" : false,
-                "id" : "pbCheckbox"
-              }
-            ],
-            [
-              {
-                "type" : "component",
-                "dimension" : {
-                  "xs" : 12,
-                  "sm" : 12,
-                  "md" : 12,
-                  "lg" : 12
-                },
-                "propertyValues" : {
-                  "cssClasses" : {
-                    "type" : "constant",
-                    "value" : ""
-                  },
-                  "hidden" : {
+                  "labelHidden" : {
                     "type" : "constant",
                     "value" : false
                   },
-                  "disabled" : {
+                  "label" : {
+                    "type" : "interpolation",
+                    "value" : "¿El nuevo personal se presentó a firmar los documentos de contratacion en la hora, fecha y lugar pactados?"
+                  },
+                  "labelPosition" : {
+                    "type" : "constant",
+                    "value" : "top"
+                  },
+                  "labelWidth" : {
+                    "type" : "constant",
+                    "value" : 12
+                  },
+                  "inline" : {
                     "type" : "constant",
                     "value" : false
                   },
-                  "required" : {
+                  "availableValues" : {
                     "type" : "constant",
-                    "value" : true
+                    "value" : [
+                      "Almenos 01 candidato se presento",
+                      "No se presentaron"
+                    ]
                   },
-                  "label" : {
-                    "type" : "interpolation",
-                    "value" : "Los documentos han sido archivados en el file de cada trabajador.<font color=\"red\">*"
+                  "displayedKey" : {
+                    "type" : "constant"
                   },
-                  "value" : {
+                  "returnedKey" : {
+                    "type" : "constant"
+                  },
+                  "selectedValue" : {
                     "type" : "variable",
-                    "value" : ""
+                    "value" : "accepted"
                   }
                 },
-                "reference" : "52d21717-058b-4d25-9156-f2f9ab0c47ed",
+                "reference" : "7784fa47-4f5c-4e3b-a8bb-d2b353c274e8",
                 "hasValidationError" : false,
-                "id" : "pbCheckbox"
+                "id" : "pbRadioButtons"
               }
             ],
             [
@@ -652,7 +670,7 @@
       "type" : "expression",
       "value" : [
         "return {",
-        "",
+        "\t\"candidateAppeared\": $data.accepted==\"Almenos 01 candidato se presento\"?true:false",
         "}"
       ],
       "exposed" : false
@@ -669,6 +687,17 @@
       "value" : [
         "id"
       ],
+      "exposed" : false
+    },
+    "formInput" : {
+      "type" : "json",
+      "value" : [
+        "{ \"candidateAppeared\" : false }"
+      ],
+      "exposed" : false
+    },
+    "accepted" : {
+      "type" : "constant",
       "exposed" : false
     }
   },
