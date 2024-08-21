@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "GvValidaRucForm",
   "name" : "GvValidaRucForm",
-  "lastUpdate" : 1724175201170,
+  "lastUpdate" : 1724271938831,
   "rows" : [
     [
       {
@@ -664,6 +664,60 @@
     },
     "auxImport" : {
       "type" : "constant",
+      "exposed" : false
+    },
+    "apiUsers" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user?p=0&c=200&f=enabled=true"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "metadata" : {
+      "type" : "url",
+      "value" : [
+        "../{{context.processMetadata_ref.link}}"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
+      "exposed" : false
+    },
+    "varId" : {
+      "type" : "expression",
+      "value" : [
+        "// Dividir el string en dos partes usando el espacio como separador",
+        "var partes = $data.selected.split(\" \");",
+        "",
+        "// Obtener el nombre y el apellido en variables separadas",
+        "var firstName = partes[0]; // \"Jorge\"",
+        "var lastName = partes[1]; // \"Marin\"",
+        "",
+        "var idEmployee = $data.apiUsers",
+        "    .filter(function(objeto) {",
+        "        return objeto.firstname === firstName && objeto.lastname === lastName;",
+        "    })",
+        "    .map(function(objetoFiltrado) {",
+        "        return objetoFiltrado.id;",
+        "});",
+        "",
+        "return idEmployee[0]"
+      ],
+      "exposed" : false
+    },
+    "vent_id" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/caseVariable/{{metadata.processInstanceId}}/vent_g_id"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
       "exposed" : false
     }
   },
