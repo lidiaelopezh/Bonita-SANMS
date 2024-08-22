@@ -127,8 +127,8 @@
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dHyfR1j5Ee-kwvCMA7BPFg" key="url">
-                <expression xmi:type="expression:Expression" xmi:id="_dHyfSFj5Ee-kwvCMA7BPFg" name="url()" content="parametrosGlobales.alfrescoURL + 'alfresco/api/-default-/public/cmis/versions/1.1/atom'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
-                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_5hAdYF_lEe-x8JN7hVaCuA" documentation="Parametros globales extraidos de la información personalizada del usuario Admin" name="parametrosGlobales" dataType="_MlIvEVDuEe-_KO10Meb_uQ" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                <expression xmi:type="expression:Expression" xmi:id="_dHyfSFj5Ee-kwvCMA7BPFg" name="url()" content="alfrescoURL+'alfresco/api/-default-/public/cmis/versions/1.1/atom'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="parameter:Parameter" xmi:id="_sE6EkGCpEe-_Co4iCUXtjA" name="alfrescoURL" typeClassname="java.lang.String"/>
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dHyfSlj5Ee-kwvCMA7BPFg" key="repository">
@@ -160,15 +160,17 @@
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dHyfXlj5Ee-kwvCMA7BPFg" key="destinationName">
-                <expression xmi:type="expression:Expression" xmi:id="_dHyfX1j5Ee-kwvCMA7BPFg" name="destinationName()" content="'Prospección de ventas - '+ lista_Prospectos.contentFileName&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
-                  <referencedElements xmi:type="process:Document" xmi:id="_sdZ60F_-Ee-_Co4iCUXtjA" name="lista_Prospectos"/>
+                <expression xmi:type="expression:Expression" xmi:id="_dHyfX1j5Ee-kwvCMA7BPFg" name="destinationName()" content="&#xD;&#xA;'Prospección de ventas - '+ lista_Prospectos.contentFileName&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:Document" xmi:id="_GY-1UGCqEe-_Co4iCUXtjA" name="lista_Prospectos"/>
                 </expression>
               </parameters>
             </configuration>
             <outputs xmi:type="expression:Operation" xmi:id="_dHyfYlj5Ee-kwvCMA7BPFg">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_dHyfY1j5Ee-kwvCMA7BPFg" name="" content=""/>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_dHyfZFj5Ee-kwvCMA7BPFg" name="newScript()" content="document_id" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
-                <referencedElements xmi:type="definition:Output" xmi:id="_yq-pgF8QEe-D4ugxslR1CA" name="document_id" type="java.lang.String"/>
+              <leftOperand xmi:type="expression:Expression" xmi:id="_dHyfY1j5Ee-kwvCMA7BPFg" name="docDocumentoUpload" content="docDocumentoUpload" type="TYPE_VARIABLE">
+                <referencedElements xmi:type="process:Data" xmi:id="_NTjqgGCZEe-_Co4iCUXtjA" name="docDocumentoUpload" dataType="_MlIvEFDuEe-_KO10Meb_uQ"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_dHyfZFj5Ee-kwvCMA7BPFg" name="newScript()" content="document_id.split(&quot;;&quot;)[0]" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="definition:Output" xmi:id="_4sylYGCZEe-_Co4iCUXtjA" name="document_id" type="java.lang.String"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_dHyfZlj5Ee-kwvCMA7BPFg" type="ASSIGNMENT"/>
             </outputs>
@@ -282,9 +284,9 @@
               <leftOperand xmi:type="expression:Expression" xmi:id="_VUIrA1m_Ee-oXtxvBAsNxQ" name="docDocumentoShared" content="docDocumentoShared" type="TYPE_VARIABLE">
                 <referencedElements xmi:type="process:Data" xmi:id="_h0E9QFm_Ee-oXtxvBAsNxQ" name="docDocumentoShared" dataType="_MlIvEFDuEe-_KO10Meb_uQ"/>
               </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_VUIrBVm_Ee-oXtxvBAsNxQ" name="sharedLink()" content="parametrosGlobales.alfrescoURL + &quot;share/s/&quot;+bodyAsObject.entry.id&#xD;&#xA;&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
-                <referencedElements xmi:type="definition:Output" xmi:id="_3V6tkF_fEe-x8JN7hVaCuA" name="bodyAsObject" type="java.lang.Object"/>
-                <referencedElements xmi:type="process:JavaObjectData" xmi:id="_3V6tkV_fEe-x8JN7hVaCuA" documentation="Parametros globales extraidos de la información personalizada del usuario Admin" name="parametrosGlobales" dataType="_MlIvEVDuEe-_KO10Meb_uQ" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_VUIrBVm_Ee-oXtxvBAsNxQ" name="sharedLink()" content="parametrosGlobales.alfrescoURL + &quot;share/s/&quot;+bodyAsObject.entry.id&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="definition:Output" xmi:id="_ZyW4EGCaEe-_Co4iCUXtjA" name="bodyAsObject" type="java.lang.Object"/>
+                <referencedElements xmi:type="process:JavaObjectData" xmi:id="_ZyW4EWCaEe-_Co4iCUXtjA" documentation="Parametros globales extraidos de la información personalizada del usuario Admin" name="parametrosGlobales" dataType="_MlIvEVDuEe-_KO10Meb_uQ" className="com.sanms.bonitasanms.model.GlobalParameters"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_VUIrB1m_Ee-oXtxvBAsNxQ" type="ASSIGNMENT"/>
             </outputs>
@@ -455,9 +457,7 @@
               </parameters>
             </configuration>
             <outputs xmi:type="expression:Operation" xmi:id="_x8OYSlmNEe-kwvCMA7BPFg">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_x8OYS1mNEe-kwvCMA7BPFg" name="lista_Prospectos_doc_date" content="lista_Prospectos_doc_date" type="TYPE_VARIABLE">
-                <referencedElements xmi:type="process:Data" xmi:id="_N8nx0FmXEe-aKrfDNuiqMA" name="lista_Prospectos_doc_date" dataType="_MlIvEFDuEe-_KO10Meb_uQ"/>
-              </leftOperand>
+              <leftOperand xmi:type="expression:Expression" xmi:id="_x8OYS1mNEe-kwvCMA7BPFg" name="" content=""/>
               <rightOperand xmi:type="expression:Expression" xmi:id="_x8OYTVmNEe-kwvCMA7BPFg" name="result" content="result" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
                 <referencedElements xmi:type="definition:Output" xmi:id="_x8OYTlmNEe-kwvCMA7BPFg" name="result" type="java.lang.Object"/>
               </rightOperand>
@@ -627,9 +627,6 @@
       </data>
       <data xmi:type="process:Data" xmi:id="_7abagFj9Ee-kwvCMA7BPFg" name="alfrescoDocument" dataType="_MlIvEFDuEe-_KO10Meb_uQ">
         <defaultValue xmi:type="expression:Expression" xmi:id="_7abagVj9Ee-kwvCMA7BPFg" content=""/>
-      </data>
-      <data xmi:type="process:Data" xmi:id="_MIL_wFmXEe-aKrfDNuiqMA" name="lista_Prospectos_doc_date" dataType="_MlIvEFDuEe-_KO10Meb_uQ">
-        <defaultValue xmi:type="expression:Expression" xmi:id="_MIL_wVmXEe-aKrfDNuiqMA" content=""/>
       </data>
       <data xmi:type="process:BusinessObjectData" xmi:id="_DJ1egFm0Ee-oXtxvBAsNxQ" name="request" dataType="_MlIvE1DuEe-_KO10Meb_uQ" className="com.sanms.bonitasanms.model.VentProspeccionRequest">
         <defaultValue xmi:type="expression:Expression" xmi:id="_DJ1egVm0Ee-oXtxvBAsNxQ" name="init_request()" content="def VentProspeccionRequestVar = new com.sanms.bonitasanms.model.VentProspeccionRequest()&#xD;&#xA;VentProspeccionRequestVar.subject = requestInput?.subject&#xD;&#xA;return VentProspeccionRequestVar" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.VentProspeccionRequest">
