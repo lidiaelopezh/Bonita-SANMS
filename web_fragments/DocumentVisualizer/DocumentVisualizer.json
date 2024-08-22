@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "DocumentVisualizer",
   "name" : "DocumentVisualizer",
-  "lastUpdate" : 1723223857939,
+  "lastUpdate" : 1724256778778,
   "rows" : [
     [
       {
@@ -52,7 +52,7 @@
                 },
                 "text" : {
                   "type" : "interpolation",
-                  "value" : "<b>{{fragmentLabel}}"
+                  "value" : "<b>{{CompositeLabel}}"
                 },
                 "level" : {
                   "type" : "constant",
@@ -382,6 +382,25 @@
       "type" : "url",
       "value" : [
         "../API/bpm/caseVariable/{{metadata.processInstanceId}}/{{documentShared}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "CompositeLabel" : {
+      "type" : "expression",
+      "value" : [
+        "if ($data.IsCorregido.value===\"true\") {",
+        "    return $data.fragmentLabel + \" Corregido\";",
+        "} else {",
+        "    return $data.fragmentLabel;",
+        "}"
+      ],
+      "exposed" : false
+    },
+    "IsCorregido" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/caseVariable/{{metadata.processInstanceId}}/docIsReviewed"
       ],
       "advancedOptions" : { },
       "exposed" : false
