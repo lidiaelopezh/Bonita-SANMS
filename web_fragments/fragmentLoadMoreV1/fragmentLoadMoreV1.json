@@ -3,7 +3,7 @@
   "previousArtifactVersion" : "2.1",
   "id" : "fragmentLoadMoreV1",
   "name" : "fragmentLoadMoreV1",
-  "lastUpdate" : 1724886524841,
+  "lastUpdate" : 1725578071295,
   "rows" : [
     [
       {
@@ -144,8 +144,8 @@
             "value" : ""
           },
           "hidden" : {
-            "type" : "expression",
-            "value" : "displayedItems.length === 0"
+            "type" : "constant",
+            "value" : true
           },
           "disabled" : {
             "type" : "expression",
@@ -241,6 +241,7 @@
         "}\r",
         "//Handle an new API call response\r",
         "if($data.itemsFromAPI){\r",
+        "    \r",
         "    //Ingore the input since we change page or tab\r",
         "    if(!$data.data.ignoreIncomming) {\r",
         "        //get the total number of items\r",
@@ -248,12 +249,15 @@
         "            var totalItems = $data.data.itemsFromAPIHeaders['content-range'].split('/')[1];\r",
         "            $data.data.totalItems = parseInt(totalItems);\r",
         "        }\r",
+        "        \r",
+        "        \r",
+        "        \r",
         "        // display the first results\r",
-        "        if($data.pageIndexes.length === 1) {\r",
+        "        //if($data.pageIndexes.length === 1) {\r",
         "            $data.displayedItems = $data.itemsFromAPI\r",
-        "        } else {\r",
-        "            $data.displayedItems = $data.displayedItems.concat($data.itemsFromAPI);\r",
-        "        }\r",
+        "        //} else {\r",
+        "        //    $data.displayedItems = $data.displayedItems.concat(areaCases);\r",
+        "        //}\r",
         "        \r",
         "        if($data.displayedItems.length === $data.data.totalItems) {\r",
         "            $data.data.queue = [];\r",
@@ -336,7 +340,7 @@
         "        }",
         "        var filters = $data.filtersString ? $data.filtersString : '';",
         "        ",
-        "        return \"?c=\" + $data.numberOfItemsPerPage + \"&p=\" + pageIndex + filters;",
+        "        return \"?\"+\"c=99999999\" /*+ $data.numberOfItemsPerPage + \"&p=\"+ pageIndex*/  + filters;",
         "    },",
         "    executeRequestFromQueue: function() {",
         "        if($data.data.queue.length > 0) {",
@@ -444,6 +448,25 @@
         "return false;"
       ],
       "exposed" : false
+    },
+    "processMetadata" : {
+      "type" : "url",
+      "value" : [
+        "../API/bdm/businessData/com.sanms.bonitasanms.model.ProcessMetadata?q=find&p=0&c=9999999"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
+      "exposed" : false
+    },
+    "subjectSearch" : {
+      "type" : "constant",
+      "value" : [
+        ""
+      ],
+      "exposed" : true
     }
   },
   "hasValidationError" : false,
