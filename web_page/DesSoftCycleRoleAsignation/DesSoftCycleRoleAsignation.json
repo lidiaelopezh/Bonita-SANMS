@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "DesSoftCycleRoleAsignation",
   "name" : "DesSoftCycleRoleAsignation",
-  "lastUpdate" : 1727299222254,
+  "lastUpdate" : 1727456827567,
   "rows" : [
     [
       {
@@ -370,7 +370,7 @@
                   },
                   "availableValues" : {
                     "type" : "expression",
-                    "value" : "usrUserList"
+                    "value" : "usrUserListFiltered"
                   },
                   "displayedKey" : {
                     "type" : "constant",
@@ -557,7 +557,7 @@
                   },
                   "availableValues" : {
                     "type" : "expression",
-                    "value" : "usrUserList"
+                    "value" : "usrUserListFiltered"
                   },
                   "displayedKey" : {
                     "type" : "constant",
@@ -624,7 +624,7 @@
                   },
                   "availableValues" : {
                     "type" : "expression",
-                    "value" : "usrManagerList"
+                    "value" : "usrUserListFiltered"
                   },
                   "displayedKey" : {
                     "type" : "constant",
@@ -810,7 +810,7 @@
                   },
                   "availableValues" : {
                     "type" : "expression",
-                    "value" : "usrManagerList"
+                    "value" : "usrUserListFiltered"
                   },
                   "displayedKey" : {
                     "type" : "constant",
@@ -877,7 +877,7 @@
                   },
                   "availableValues" : {
                     "type" : "expression",
-                    "value" : "usrManagerList"
+                    "value" : "usrUserListFiltered"
                   },
                   "displayedKey" : {
                     "type" : "constant",
@@ -1145,7 +1145,7 @@
     "usrUserList" : {
       "type" : "url",
       "value" : [
-        "../API/identity/user?c=100&f=role_id=1&f=enabled=true&o=firstname ASC"
+        "../API/identity/user?c=100&f=enabled=true&o=firstname ASC"
       ],
       "advancedOptions" : { },
       "exposed" : false
@@ -1164,6 +1164,27 @@
         "../{{context.processMetadata_ref.link}}"
       ],
       "advancedOptions" : { },
+      "exposed" : false
+    },
+    "varUserSoftware" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/caseVariable/{{metada.processInstanceId}}/usr_software"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "usrUserListFiltered" : {
+      "type" : "expression",
+      "value" : [
+        "var api = $data.usrUserList",
+        "var users = $data.varUserSoftware.value",
+        "return api.filter((u)=> ",
+        "            u.firstname != \"Admin\" && ",
+        "            u.firstname !=\"Sistema\" &&",
+        "            users.includes(u.firstname+\" \"+u.lastname)",
+        ")"
+      ],
       "exposed" : false
     }
   },
