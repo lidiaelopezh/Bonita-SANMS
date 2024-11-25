@@ -1717,6 +1717,106 @@
       <data xmi:type="process:Data" xmi:id="_excywGZBEe-lAOi4Hi44_w" name="doc_SeguimientoDocDate" dataType="_MlIvEFDuEe-_KO10Meb_uQ">
         <defaultValue xmi:type="expression:Expression" xmi:id="_excywWZBEe-lAOi4Hi44_w" content=""/>
       </data>
+      <data xmi:type="process:Data" xmi:id="_01Ql8KtSEe-BUuKxRguXxQ" name="listaDocs" multiple="true" dataType="_MlIvDlDuEe-_KO10Meb_uQ">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_01Ql8atSEe-BUuKxRguXxQ" content="" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.util.List"/>
+      </data>
+      <connectors xmi:type="process:Connector" xmi:id="_yiX9UKtSEe-BUuKxRguXxQ" name="Listar documentos" definitionId="scripting-groovy-script" event="ON_FINISH" ignoreErrors="true" definitionVersion="1.0.1">
+        <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_yiX9UatSEe-BUuKxRguXxQ" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_yiX9UqtSEe-BUuKxRguXxQ" key="script">
+            <expression xmi:type="expression:Expression" xmi:id="_yiX9U6tSEe-BUuKxRguXxQ" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_yiX9VKtSEe-BUuKxRguXxQ" key="variables">
+            <expression xmi:type="expression:Expression" xmi:id="_yiX9VatSEe-BUuKxRguXxQ" returnType="java.util.List" returnTypeFixed="true"/>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_yiX9VqtSEe-BUuKxRguXxQ" key="fakeScriptExpression">
+            <expression xmi:type="expression:Expression" xmi:id="_yiX9V6tSEe-BUuKxRguXxQ" name="listarDocs()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;def lista = []&#xD;&#xA;for(AlfrescoDocument d in documents){&#xD;&#xA;&#x9;lista.add(d.id)&#xD;&#xA;}&#xD;&#xA;//Agregar Aqui cualquier documento inicializado&#xD;&#xA;return lista" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_5Y2s8KtSEe-BUuKxRguXxQ" name="documents" multiple="true" dataType="_MlIvE1DuEe-_KO10Meb_uQ" className="com.sanms.bonitasanms.model.AlfrescoDocument"/>
+            </expression>
+          </parameters>
+        </configuration>
+        <outputs xmi:type="expression:Operation" xmi:id="_yiX9WatSEe-BUuKxRguXxQ">
+          <leftOperand xmi:type="expression:Expression" xmi:id="_yiX9WqtSEe-BUuKxRguXxQ" name="listaDocs" content="listaDocs" type="TYPE_VARIABLE" returnType="java.util.List">
+            <referencedElements xmi:type="process:Data" xmi:id="_5Y2s8atSEe-BUuKxRguXxQ" name="listaDocs" multiple="true" dataType="_MlIvDlDuEe-_KO10Meb_uQ"/>
+          </leftOperand>
+          <rightOperand xmi:type="expression:Expression" xmi:id="_yiX9W6tSEe-BUuKxRguXxQ" name="result()" content="result" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.util.List">
+            <referencedElements xmi:type="definition:Output" xmi:id="_5Y2s8qtSEe-BUuKxRguXxQ" name="result" type="java.lang.Object"/>
+          </rightOperand>
+          <operator xmi:type="expression:Operator" xmi:id="_yiX9XatSEe-BUuKxRguXxQ" type="ASSIGNMENT"/>
+        </outputs>
+      </connectors>
+      <connectors xmi:type="process:Connector" xmi:id="_G-v64KtTEe-BUuKxRguXxQ" name="Eliminar Docs" definitionId="database-postgresql92" event="ON_FINISH" ignoreErrors="true" definitionVersion="1.0.0">
+        <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_G-v64atTEe-BUuKxRguXxQ" definitionId="database-postgresql92" version="1.0.0" modelVersion="7.12.0-004">
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_G-v64qtTEe-BUuKxRguXxQ" key="driver">
+            <expression xmi:type="expression:Expression" xmi:id="_G-v646tTEe-BUuKxRguXxQ" name="org.postgresql.Driver" content="org.postgresql.Driver" returnTypeFixed="true"/>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_G-v65KtTEe-BUuKxRguXxQ" key="url">
+            <expression xmi:type="expression:Expression" xmi:id="_G-v65atTEe-BUuKxRguXxQ" name="jdbc:postgresql://HOSTNAME:PORT/DATABASE" content="jdbc:postgresql://HOSTNAME:PORT/DATABASE" returnTypeFixed="true"/>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_G-v65qtTEe-BUuKxRguXxQ" key="script">
+            <expression xmi:type="expression:Expression" xmi:id="_G-v656tTEe-BUuKxRguXxQ" name="&lt;pattern-expression>" content="DELETE FROM &quot;public&quot;.&quot;document&quot;&#xD;&#xA;WHERE &quot;id&quot; = ANY(array${listaDocs});" type="TYPE_PATTERN" returnTypeFixed="true">
+              <referencedElements xmi:type="expression:Expression" xmi:id="_G-v66KtTEe-BUuKxRguXxQ" name="listaDocs" content="listaDocs" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="expression:Expression" xmi:id="_G-v66atTEe-BUuKxRguXxQ" name="listaDocs" content="listaDocs" type="TYPE_VARIABLE" returnType="java.util.List">
+                  <referencedElements xmi:type="process:Data" xmi:id="_G-v66qtTEe-BUuKxRguXxQ" name="listaDocs" multiple="true" dataType="_MlIvDlDuEe-_KO10Meb_uQ"/>
+                </referencedElements>
+              </referencedElements>
+            </expression>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_G-v666tTEe-BUuKxRguXxQ" key="username">
+            <expression xmi:type="expression:Expression" xmi:id="_G-v67KtTEe-BUuKxRguXxQ" name="username()" content="parametrosGlobales.databaseUser" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+              <referencedElements xmi:type="process:JavaObjectData" xmi:id="_G-v67atTEe-BUuKxRguXxQ" documentation="Parametros globales extraidos de la información personalizada del usuario Admin" name="parametrosGlobales" dataType="_MlIvEVDuEe-_KO10Meb_uQ" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+            </expression>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_G-v67qtTEe-BUuKxRguXxQ" key="password">
+            <expression xmi:type="expression:Expression" xmi:id="_G-v676tTEe-BUuKxRguXxQ" name="newScript()" content="parametrosGlobales.databasePass" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+              <referencedElements xmi:type="process:JavaObjectData" xmi:id="_G-v68KtTEe-BUuKxRguXxQ" documentation="Parametros globales extraidos de la información personalizada del usuario Admin" name="parametrosGlobales" dataType="_MlIvEVDuEe-_KO10Meb_uQ" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+            </expression>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_G-v68atTEe-BUuKxRguXxQ" key="separator">
+            <expression xmi:type="expression:Expression" xmi:id="_G-v68qtTEe-BUuKxRguXxQ" content="" returnTypeFixed="true"/>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_G-v686tTEe-BUuKxRguXxQ" key="outputType">
+            <expression xmi:type="expression:Expression" xmi:id="_G-v69KtTEe-BUuKxRguXxQ" returnTypeFixed="true"/>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_G-v69atTEe-BUuKxRguXxQ" key="wizardMode">
+            <expression xmi:type="expression:Expression" xmi:id="_G-v69qtTEe-BUuKxRguXxQ" name="true" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+          </parameters>
+        </configuration>
+        <outputs xmi:type="expression:Operation" xmi:id="_G-v696tTEe-BUuKxRguXxQ">
+          <leftOperand xmi:type="expression:Expression" xmi:id="_G-v6-KtTEe-BUuKxRguXxQ"/>
+          <rightOperand xmi:type="expression:Expression" xmi:id="_G-v6-atTEe-BUuKxRguXxQ" name="resultset" content="resultset" type="CONNECTOR_OUTPUT_TYPE" returnType="java.sql.ResultSet">
+            <referencedElements xmi:type="definition:Output" xmi:id="_G-v6-qtTEe-BUuKxRguXxQ" name="resultset" type="java.sql.ResultSet"/>
+          </rightOperand>
+          <operator xmi:type="expression:Operator" xmi:id="_G-v6-6tTEe-BUuKxRguXxQ" type="ASSIGNMENT"/>
+        </outputs>
+        <outputs xmi:type="expression:Operation" xmi:id="_G-v6_KtTEe-BUuKxRguXxQ">
+          <leftOperand xmi:type="expression:Expression" xmi:id="_G-v6_atTEe-BUuKxRguXxQ"/>
+          <rightOperand xmi:type="expression:Expression" xmi:id="_G-v6_qtTEe-BUuKxRguXxQ" name="singleResult" content="singleResult" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+            <referencedElements xmi:type="definition:Output" xmi:id="_G-v6_6tTEe-BUuKxRguXxQ" name="singleResult" type="java.lang.Object"/>
+          </rightOperand>
+          <operator xmi:type="expression:Operator" xmi:id="_G-v7AKtTEe-BUuKxRguXxQ" type="ASSIGNMENT"/>
+        </outputs>
+        <outputs xmi:type="expression:Operation" xmi:id="_G-v7AatTEe-BUuKxRguXxQ">
+          <leftOperand xmi:type="expression:Expression" xmi:id="_G-v7AqtTEe-BUuKxRguXxQ"/>
+          <rightOperand xmi:type="expression:Expression" xmi:id="_G-v7A6tTEe-BUuKxRguXxQ" name="oneRowNColResult" content="oneRowNColResult" type="CONNECTOR_OUTPUT_TYPE" returnType="java.util.List">
+            <referencedElements xmi:type="definition:Output" xmi:id="_G-v7BKtTEe-BUuKxRguXxQ" name="oneRowNColResult" type="java.util.List"/>
+          </rightOperand>
+          <operator xmi:type="expression:Operator" xmi:id="_G-v7BatTEe-BUuKxRguXxQ" type="ASSIGNMENT"/>
+        </outputs>
+        <outputs xmi:type="expression:Operation" xmi:id="_G-v7BqtTEe-BUuKxRguXxQ">
+          <leftOperand xmi:type="expression:Expression" xmi:id="_G-v7B6tTEe-BUuKxRguXxQ"/>
+          <rightOperand xmi:type="expression:Expression" xmi:id="_G-v7CKtTEe-BUuKxRguXxQ" name="nRowOneColResult" content="nRowOneColResult" type="CONNECTOR_OUTPUT_TYPE" returnType="java.util.List">
+            <referencedElements xmi:type="definition:Output" xmi:id="_G-v7CatTEe-BUuKxRguXxQ" name="nRowOneColResult" type="java.util.List"/>
+          </rightOperand>
+          <operator xmi:type="expression:Operator" xmi:id="_G-v7CqtTEe-BUuKxRguXxQ" type="ASSIGNMENT"/>
+        </outputs>
+        <outputs xmi:type="expression:Operation" xmi:id="_G-v7C6tTEe-BUuKxRguXxQ">
+          <leftOperand xmi:type="expression:Expression" xmi:id="_G-v7DKtTEe-BUuKxRguXxQ"/>
+          <rightOperand xmi:type="expression:Expression" xmi:id="_G-v7DatTEe-BUuKxRguXxQ" name="tableResult" content="tableResult" type="CONNECTOR_OUTPUT_TYPE" returnType="java.util.List">
+            <referencedElements xmi:type="definition:Output" xmi:id="_G-v7DqtTEe-BUuKxRguXxQ" name="tableResult" type="java.util.List"/>
+          </rightOperand>
+          <operator xmi:type="expression:Operator" xmi:id="_G-v7D6tTEe-BUuKxRguXxQ" type="ASSIGNMENT"/>
+        </outputs>
+      </connectors>
       <formMapping xmi:type="process:FormMapping" xmi:id="_MlIu81DuEe-_KO10Meb_uQ">
         <targetForm xmi:type="expression:Expression" xmi:id="_-s33wGAFEe-_Co4iCUXtjA" name="VentProspecFormInit" content="23f11a0d-3c55-4e86-9d6d-6e1b1cc02db2" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
       </formMapping>
