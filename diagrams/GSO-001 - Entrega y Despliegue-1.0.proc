@@ -216,7 +216,9 @@
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_NASQSrNOEe-x9MI1TaNZZg" key="folder_path">
-                <expression xmi:type="expression:Expression" xmi:id="_NASQS7NOEe-x9MI1TaNZZg" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+                <expression xmi:type="expression:Expression" xmi:id="_NASQS7NOEe-x9MI1TaNZZg" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/'+request.subject+'/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_rizJQLv_Ee-aQqlcfkyu2Q" name="request" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.DesDespliegueRequest"/>
+                </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_NASQTLNOEe-x9MI1TaNZZg" key="destinationName">
                 <expression xmi:type="expression:Expression" xmi:id="_NASQTbNOEe-x9MI1TaNZZg" name="destinationName()" content="'PLAN DE DESPLIEGUE v'+docPlanInstalacion.getVersion()+' - '+docPlanInstalacion.getContentFileName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
@@ -376,11 +378,12 @@
               <leftOperand xmi:type="expression:Expression" xmi:id="_RCloELNOEe-x9MI1TaNZZg" name="documents" content="documents" type="TYPE_VARIABLE" returnType="java.util.List">
                 <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_RCloEbNOEe-x9MI1TaNZZg" name="documents" multiple="true" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.AlfrescoDocument"/>
               </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_RCloErNOEe-x9MI1TaNZZg" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_pinstalacion_fecha;&#xD;&#xA;newDoc.name = 'PLAN DE DESPLIEGUE v'+docPlanInstalacion.getVersion()+' - '+docPlanInstalacion.getContentFileName()&#xD;&#xA;newDoc.id = docPlanInstalacion.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_pinstalacion_shared&#xD;&#xA;//newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
-                <referencedElements xmi:type="process:Data" xmi:id="_TOYF4LQZEe-eidgfEjQpbA" name="doc_pinstalacion_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
-                <referencedElements xmi:type="expression:Expression" xmi:id="_TOYF4bQZEe-eidgfEjQpbA" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                <referencedElements xmi:type="process:Document" xmi:id="_TOYF4rQZEe-eidgfEjQpbA" name="docPlanInstalacion"/>
-                <referencedElements xmi:type="process:Data" xmi:id="_TOYF47QZEe-eidgfEjQpbA" name="doc_pinstalacion_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_RCloErNOEe-x9MI1TaNZZg" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_pinstalacion_fecha;&#xD;&#xA;newDoc.name = 'PLAN DE DESPLIEGUE v'+docPlanInstalacion.getVersion()+' - '+docPlanInstalacion.getContentFileName()&#xD;&#xA;newDoc.id = docPlanInstalacion.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_pinstalacion_shared&#xD;&#xA;newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
+                <referencedElements xmi:type="expression:Expression" xmi:id="_-TiVILvjEe-aQqlcfkyu2Q" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_-TiVIbvjEe-aQqlcfkyu2Q" name="doc_pinstalacion_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="process:Document" xmi:id="_-TiVIrvjEe-aQqlcfkyu2Q" name="docPlanInstalacion"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_-TiVI7vjEe-aQqlcfkyu2Q" name="doc_pinstalacion_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_-TiVJLvjEe-aQqlcfkyu2Q" name="gestionId" dataType="_FM7eT7KJEe-ZorrYgICcWw"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_RCloF7NOEe-x9MI1TaNZZg" type="JAVA_METHOD" expression="add">
                 <inputTypes>java.lang.Object</inputTypes>
@@ -1253,7 +1256,9 @@
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_GedGOrcYEe-S77edEcWHDw" key="folder_path">
-                <expression xmi:type="expression:Expression" xmi:id="_GedGO7cYEe-S77edEcWHDw" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+                <expression xmi:type="expression:Expression" xmi:id="_GedGO7cYEe-S77edEcWHDw" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/'+request.subject+'/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_zL0JELv_Ee-aQqlcfkyu2Q" name="request" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.DesDespliegueRequest"/>
+                </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_GedGPLcYEe-S77edEcWHDw" key="destinationName">
                 <expression xmi:type="expression:Expression" xmi:id="_GedGPbcYEe-S77edEcWHDw" name="destinationName()" content="'REPORTE DE INSTALACIÓN - '+docReportInstall.getContentFileName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
@@ -1413,11 +1418,12 @@
               <leftOperand xmi:type="expression:Expression" xmi:id="_JRRMELcYEe-S77edEcWHDw" name="documents" content="documents" type="TYPE_VARIABLE" returnType="java.util.List">
                 <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_JRRMEbcYEe-S77edEcWHDw" name="documents" multiple="true" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.AlfrescoDocument"/>
               </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_JRRMErcYEe-S77edEcWHDw" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_reportinstall_fecha;&#xD;&#xA;newDoc.name = 'REPORTE DE INSTALACIÓN - '+docReportInstall.getContentFileName()&#xD;&#xA;newDoc.id = docReportInstall.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_reportinstall_shared;&#xD;&#xA;//newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
-                <referencedElements xmi:type="process:Data" xmi:id="_8EU0I7cYEe-S77edEcWHDw" name="doc_reportinstall_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
-                <referencedElements xmi:type="process:Document" xmi:id="_8EU0JLcYEe-S77edEcWHDw" name="docReportInstall"/>
-                <referencedElements xmi:type="expression:Expression" xmi:id="_8EU0JbcYEe-S77edEcWHDw" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                <referencedElements xmi:type="process:Data" xmi:id="_8EU0JrcYEe-S77edEcWHDw" name="doc_reportinstall_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_JRRMErcYEe-S77edEcWHDw" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_reportinstall_fecha;&#xD;&#xA;newDoc.name = 'REPORTE DE INSTALACIÓN - '+docReportInstall.getContentFileName()&#xD;&#xA;newDoc.id = docReportInstall.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_reportinstall_shared;&#xD;&#xA;newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
+                <referencedElements xmi:type="process:Data" xmi:id="_H3188LvkEe-aQqlcfkyu2Q" name="doc_reportinstall_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="process:Document" xmi:id="_H3188bvkEe-aQqlcfkyu2Q" name="docReportInstall"/>
+                <referencedElements xmi:type="expression:Expression" xmi:id="_H3188rvkEe-aQqlcfkyu2Q" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_H31887vkEe-aQqlcfkyu2Q" name="gestionId" dataType="_FM7eT7KJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_H3189LvkEe-aQqlcfkyu2Q" name="doc_reportinstall_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_JRRMF7cYEe-S77edEcWHDw" type="JAVA_METHOD" expression="add">
                 <inputTypes>java.lang.Object</inputTypes>
@@ -2185,7 +2191,9 @@
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_BEnxarcxEe-S77edEcWHDw" key="folder_path">
-                <expression xmi:type="expression:Expression" xmi:id="_BEnxa7cxEe-S77edEcWHDw" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+                <expression xmi:type="expression:Expression" xmi:id="_BEnxa7cxEe-S77edEcWHDw" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/'+request.subject+'/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_1pY-wLv_Ee-aQqlcfkyu2Q" name="request" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.DesDespliegueRequest"/>
+                </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_BEnxbLcxEe-S77edEcWHDw" key="destinationName">
                 <expression xmi:type="expression:Expression" xmi:id="_BEnxbbcxEe-S77edEcWHDw" name="destinationName()" content="'REPORTE DE DESPLIEGUE - '+docReportDespliegue.getContentFileName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
@@ -2345,11 +2353,12 @@
               <leftOperand xmi:type="expression:Expression" xmi:id="_E92swLcxEe-S77edEcWHDw" name="documents" content="documents" type="TYPE_VARIABLE" returnType="java.util.List">
                 <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_E92swbcxEe-S77edEcWHDw" name="documents" multiple="true" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.AlfrescoDocument"/>
               </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_E92swrcxEe-S77edEcWHDw" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_reportdespliegue_fecha;&#xD;&#xA;newDoc.name = 'REPORTE DE DESPLIEGUE - '+docReportDespliegue.getContentFileName()&#xD;&#xA;newDoc.id = docReportDespliegue.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_reportdespliegue_shared;&#xD;&#xA;//newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
-                <referencedElements xmi:type="process:Document" xmi:id="_irsKY7c4Ee-S77edEcWHDw" name="docReportDespliegue"/>
-                <referencedElements xmi:type="expression:Expression" xmi:id="_irsKZLc4Ee-S77edEcWHDw" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                <referencedElements xmi:type="process:Data" xmi:id="_irsKZbc4Ee-S77edEcWHDw" name="doc_reportdespliegue_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
-                <referencedElements xmi:type="process:Data" xmi:id="_irsKZrc4Ee-S77edEcWHDw" name="doc_reportdespliegue_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_E92swrcxEe-S77edEcWHDw" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_reportdespliegue_fecha;&#xD;&#xA;newDoc.name = 'REPORTE DE DESPLIEGUE - '+docReportDespliegue.getContentFileName()&#xD;&#xA;newDoc.id = docReportDespliegue.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_reportdespliegue_shared;&#xD;&#xA;newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
+                <referencedElements xmi:type="process:Data" xmi:id="_KsAtsLvkEe-aQqlcfkyu2Q" name="doc_reportdespliegue_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="expression:Expression" xmi:id="_KsAtsbvkEe-aQqlcfkyu2Q" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_KsAtsrvkEe-aQqlcfkyu2Q" name="doc_reportdespliegue_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="process:Document" xmi:id="_KsAts7vkEe-aQqlcfkyu2Q" name="docReportDespliegue"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_KsAttLvkEe-aQqlcfkyu2Q" name="gestionId" dataType="_FM7eT7KJEe-ZorrYgICcWw"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_E92sx7cxEe-S77edEcWHDw" type="JAVA_METHOD" expression="add">
                 <inputTypes>java.lang.Object</inputTypes>
@@ -2407,7 +2416,9 @@
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_OFL5Krc7Ee-S77edEcWHDw" key="folder_path">
-                <expression xmi:type="expression:Expression" xmi:id="_OFL5K7c7Ee-S77edEcWHDw" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+                <expression xmi:type="expression:Expression" xmi:id="_OFL5K7c7Ee-S77edEcWHDw" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/'+request.subject+'/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_330lMLv_Ee-aQqlcfkyu2Q" name="request" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.DesDespliegueRequest"/>
+                </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_OFL5LLc7Ee-S77edEcWHDw" key="destinationName">
                 <expression xmi:type="expression:Expression" xmi:id="_OFL5Lbc7Ee-S77edEcWHDw" name="destinationName()" content="'REPORTE DE INCIDENCIA - '+docReportInciden.getContentFileName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
@@ -2567,11 +2578,12 @@
               <leftOperand xmi:type="expression:Expression" xmi:id="_T3RMgLc7Ee-S77edEcWHDw" name="documents" content="documents" type="TYPE_VARIABLE" returnType="java.util.List">
                 <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_T3RMgbc7Ee-S77edEcWHDw" name="documents" multiple="true" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.AlfrescoDocument"/>
               </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_T3RMgrc7Ee-S77edEcWHDw" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_reportincidencia_fecha;&#xD;&#xA;newDoc.name = 'REPORTE DE INCIDENCIA - '+docReportInciden.getContentFileName()&#xD;&#xA;newDoc.id = docReportInciden.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_reportincidencia_shared;&#xD;&#xA;//newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
-                <referencedElements xmi:type="expression:Expression" xmi:id="_Dw9aw7c8Ee-S77edEcWHDw" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                <referencedElements xmi:type="process:Document" xmi:id="_Dw9axLc8Ee-S77edEcWHDw" name="docReportInciden"/>
-                <referencedElements xmi:type="process:Data" xmi:id="_Dw9axbc8Ee-S77edEcWHDw" name="doc_reportincidencia_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
-                <referencedElements xmi:type="process:Data" xmi:id="_Dw9axrc8Ee-S77edEcWHDw" name="doc_reportincidencia_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_T3RMgrc7Ee-S77edEcWHDw" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_reportincidencia_fecha;&#xD;&#xA;newDoc.name = 'REPORTE DE INCIDENCIA - '+docReportInciden.getContentFileName()&#xD;&#xA;newDoc.id = docReportInciden.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_reportincidencia_shared;&#xD;&#xA;newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
+                <referencedElements xmi:type="process:Data" xmi:id="_NEH0kLvkEe-aQqlcfkyu2Q" name="doc_reportincidencia_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="expression:Expression" xmi:id="_NEH0kbvkEe-aQqlcfkyu2Q" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_NEH0krvkEe-aQqlcfkyu2Q" name="doc_reportincidencia_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_NEH0k7vkEe-aQqlcfkyu2Q" name="gestionId" dataType="_FM7eT7KJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="process:Document" xmi:id="_NEH0lLvkEe-aQqlcfkyu2Q" name="docReportInciden"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_T3RMh7c7Ee-S77edEcWHDw" type="JAVA_METHOD" expression="add">
                 <inputTypes>java.lang.Object</inputTypes>
@@ -2855,7 +2867,9 @@
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_epkWyrMwEe-x9MI1TaNZZg" key="folder_path">
-                <expression xmi:type="expression:Expression" xmi:id="_epkWy7MwEe-x9MI1TaNZZg" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+                <expression xmi:type="expression:Expression" xmi:id="_epkWy7MwEe-x9MI1TaNZZg" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/'+request.subject+'/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_kMqCILv_Ee-aQqlcfkyu2Q" name="request" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.DesDespliegueRequest"/>
+                </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_epkWzLMwEe-x9MI1TaNZZg" key="destinationName">
                 <expression xmi:type="expression:Expression" xmi:id="_epkWzbMwEe-x9MI1TaNZZg" name="destinationName()" content="'ACTA DE ENTREGA DE ITEMS VERIFICADOS - '+docActaEntregaItems.getContentFileName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
@@ -3015,11 +3029,12 @@
               <leftOperand xmi:type="expression:Expression" xmi:id="_QWPdQLM_Ee-x9MI1TaNZZg" name="documents" content="documents" type="TYPE_VARIABLE" returnType="java.util.List">
                 <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_QWPdQbM_Ee-x9MI1TaNZZg" name="documents" multiple="true" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.AlfrescoDocument"/>
               </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_QWPdQrM_Ee-x9MI1TaNZZg" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_actentregaitems_fecha;&#xD;&#xA;newDoc.name = 'ACTA DE ENTREGA DE ITEMS VERIFICADOS - '+docActaEntregaItems.getContentFileName()&#xD;&#xA;newDoc.id = docActaEntregaItems.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_actentregaitems_shared&#xD;&#xA;//newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
-                <referencedElements xmi:type="expression:Expression" xmi:id="_ceECQLNNEe-x9MI1TaNZZg" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                <referencedElements xmi:type="process:Data" xmi:id="_ceECQbNNEe-x9MI1TaNZZg" name="doc_actentregaitems_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
-                <referencedElements xmi:type="process:Document" xmi:id="_ceECQrNNEe-x9MI1TaNZZg" name="docActaEntregaItems"/>
-                <referencedElements xmi:type="process:Data" xmi:id="_ceECQ7NNEe-x9MI1TaNZZg" name="doc_actentregaitems_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_QWPdQrM_Ee-x9MI1TaNZZg" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_actentregaitems_fecha;&#xD;&#xA;newDoc.name = 'ACTA DE ENTREGA DE ITEMS VERIFICADOS - '+docActaEntregaItems.getContentFileName()&#xD;&#xA;newDoc.id = docActaEntregaItems.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_actentregaitems_shared&#xD;&#xA;newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
+                <referencedElements xmi:type="expression:Expression" xmi:id="_7LBsELvjEe-aQqlcfkyu2Q" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_7LBsEbvjEe-aQqlcfkyu2Q" name="doc_actentregaitems_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="process:Document" xmi:id="_7LBsErvjEe-aQqlcfkyu2Q" name="docActaEntregaItems"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_7LBsE7vjEe-aQqlcfkyu2Q" name="doc_actentregaitems_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_7LBsFLvjEe-aQqlcfkyu2Q" name="gestionId" dataType="_FM7eT7KJEe-ZorrYgICcWw"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_QWPdR7M_Ee-x9MI1TaNZZg" type="JAVA_METHOD" expression="add">
                 <inputTypes>java.lang.Object</inputTypes>
@@ -3980,7 +3995,9 @@
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_lZ3UGrQbEe-eidgfEjQpbA" key="folder_path">
-                <expression xmi:type="expression:Expression" xmi:id="_lZ3UG7QbEe-eidgfEjQpbA" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+                <expression xmi:type="expression:Expression" xmi:id="_lZ3UG7QbEe-eidgfEjQpbA" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/'+request.subject+'/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_uSK5kLv_Ee-aQqlcfkyu2Q" name="request" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.DesDespliegueRequest"/>
+                </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_lZ3UHLQbEe-eidgfEjQpbA" key="destinationName">
                 <expression xmi:type="expression:Expression" xmi:id="_lZ3UHbQbEe-eidgfEjQpbA" name="destinationName()" content="'REGISTRO DE ENVÍOS - '+docRegiEnvios.getContentFileName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
@@ -4140,11 +4157,12 @@
               <leftOperand xmi:type="expression:Expression" xmi:id="_X2feILmLEe-t455S89PJOQ" name="documents" content="documents" type="TYPE_VARIABLE" returnType="java.util.List">
                 <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_X2feIbmLEe-t455S89PJOQ" name="documents" multiple="true" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.AlfrescoDocument"/>
               </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_X2feIrmLEe-t455S89PJOQ" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_regienvios_fecha;&#xD;&#xA;newDoc.name = 'REGISTRO DE ENVÍOS - '+docRegiEnvios.getContentFileName()&#xD;&#xA;newDoc.id = docRegiEnvios.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_regienvios_shared;&#xD;&#xA;//newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
-                <referencedElements xmi:type="process:Data" xmi:id="_78cYk7mLEe-t455S89PJOQ" name="doc_regienvios_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
-                <referencedElements xmi:type="expression:Expression" xmi:id="_78cYlLmLEe-t455S89PJOQ" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                <referencedElements xmi:type="process:Document" xmi:id="_78cYlbmLEe-t455S89PJOQ" name="docRegiEnvios"/>
-                <referencedElements xmi:type="process:Data" xmi:id="_78cYlrmLEe-t455S89PJOQ" name="doc_regienvios_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_X2feIrmLEe-t455S89PJOQ" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_regienvios_fecha;&#xD;&#xA;newDoc.name = 'REGISTRO DE ENVÍOS - '+docRegiEnvios.getContentFileName()&#xD;&#xA;newDoc.id = docRegiEnvios.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_regienvios_shared;&#xD;&#xA;newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
+                <referencedElements xmi:type="process:Data" xmi:id="_CodG8LvkEe-aQqlcfkyu2Q" name="doc_regienvios_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_CodG8bvkEe-aQqlcfkyu2Q" name="doc_regienvios_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="expression:Expression" xmi:id="_CodG8rvkEe-aQqlcfkyu2Q" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <referencedElements xmi:type="process:Document" xmi:id="_CodG87vkEe-aQqlcfkyu2Q" name="docRegiEnvios"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_CodG9LvkEe-aQqlcfkyu2Q" name="gestionId" dataType="_FM7eT7KJEe-ZorrYgICcWw"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_X2feJ7mLEe-t455S89PJOQ" type="JAVA_METHOD" expression="add">
                 <inputTypes>java.lang.Object</inputTypes>
@@ -4202,7 +4220,9 @@
                 </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g6VbCrcLEe-S77edEcWHDw" key="folder_path">
-                <expression xmi:type="expression:Expression" xmi:id="_g6VbC7cLEe-S77edEcWHDw" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+                <expression xmi:type="expression:Expression" xmi:id="_g6VbC7cLEe-S77edEcWHDw" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/'+request.subject+'/Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_wTeqALv_Ee-aQqlcfkyu2Q" name="request" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.DesDespliegueRequest"/>
+                </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_g6VbDLcLEe-S77edEcWHDw" key="destinationName">
                 <expression xmi:type="expression:Expression" xmi:id="_g6VbDbcLEe-S77edEcWHDw" name="destinationName()" content="'EVIDENCIA DE ENVÍO DE EMAIL - '+docEvidEnviEmailClient.getContentFileName()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
@@ -4362,11 +4382,12 @@
               <leftOperand xmi:type="expression:Expression" xmi:id="_0RFm_7QbEe-eidgfEjQpbA" name="documents" content="documents" type="TYPE_VARIABLE" returnType="java.util.List">
                 <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_0RFnALQbEe-eidgfEjQpbA" name="documents" multiple="true" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.AlfrescoDocument"/>
               </leftOperand>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_0RFnAbQbEe-eidgfEjQpbA" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_evid_email_recep_client_fecha;&#xD;&#xA;newDoc.name = 'EVIDENCIA DE ENVÍO DE EMAIL - '+docEvidEnviEmailClient.getContentFileName()&#xD;&#xA;newDoc.id = docEvidEnviEmailClient.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_evid_email_recep_client_shared&#xD;&#xA;//newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
-                <referencedElements xmi:type="process:Data" xmi:id="_2qTR47cMEe-S77edEcWHDw" name="doc_evid_email_recep_client_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
-                <referencedElements xmi:type="process:Document" xmi:id="_2qTR5LcMEe-S77edEcWHDw" name="docEvidEnviEmailClient"/>
-                <referencedElements xmi:type="expression:Expression" xmi:id="_2qTR5bcMEe-S77edEcWHDw" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
-                <referencedElements xmi:type="process:Data" xmi:id="_2qTR5rcMEe-S77edEcWHDw" name="doc_evid_email_recep_client_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_0RFnAbQbEe-eidgfEjQpbA" name="addDoc()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = doc_evid_email_recep_client_fecha;&#xD;&#xA;newDoc.name = 'EVIDENCIA DE ENVÍO DE EMAIL - '+docEvidEnviEmailClient.getContentFileName()&#xD;&#xA;newDoc.id = docEvidEnviEmailClient.contentStorageId.toLong()&#xD;&#xA;newDoc.url = doc_evid_email_recep_client_shared&#xD;&#xA;newDoc.caseId = gestionId&#xD;&#xA;newDoc.processId = processInstanceId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
+                <referencedElements xmi:type="expression:Expression" xmi:id="_E6YtULvkEe-aQqlcfkyu2Q" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <referencedElements xmi:type="process:Document" xmi:id="_E6YtUbvkEe-aQqlcfkyu2Q" name="docEvidEnviEmailClient"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_E6YtUrvkEe-aQqlcfkyu2Q" name="doc_evid_email_recep_client_shared" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_E6YtU7vkEe-aQqlcfkyu2Q" name="doc_evid_email_recep_client_fecha" dataType="_FM7eUbKJEe-ZorrYgICcWw"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_E6YtVLvkEe-aQqlcfkyu2Q" name="gestionId" dataType="_FM7eT7KJEe-ZorrYgICcWw"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_0RFnBrQbEe-eidgfEjQpbA" type="JAVA_METHOD" expression="add">
                 <inputTypes>java.lang.Object</inputTypes>
@@ -4424,7 +4445,9 @@
                 <expression xmi:type="expression:Expression" xmi:id="_6Rjry7NDEe-x9MI1TaNZZg" name="atompub" content="atompub" returnTypeFixed="true"/>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_6RjrzLNDEe-x9MI1TaNZZg" key="folder_path">
-                <expression xmi:type="expression:Expression" xmi:id="_6RjrzbNDEe-x9MI1TaNZZg" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+                <expression xmi:type="expression:Expression" xmi:id="_6RjrzbNDEe-x9MI1TaNZZg" name="folder_path()" content="'/BonitaSanms/Gestion de Desarrollo/'+request.subject" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_pGnO8LvkEe-aQqlcfkyu2Q" name="request" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.DesDespliegueRequest"/>
+                </expression>
               </parameters>
               <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_6RjrzrNDEe-x9MI1TaNZZg" key="subfolder_name">
                 <expression xmi:type="expression:Expression" xmi:id="_6Rjrz7NDEe-x9MI1TaNZZg" name="Entrega y Despliegue" content="'Entrega y Despliegue'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
@@ -4760,7 +4783,11 @@
         </elements>
       </elements>
       <data xmi:type="process:BusinessObjectData" xmi:id="_KERgMLKMEe-ZorrYgICcWw" name="request" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.DesDespliegueRequest">
-        <defaultValue xmi:type="expression:Expression" xmi:id="_KERgMbKMEe-ZorrYgICcWw" name="" content="" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object"/>
+        <defaultValue xmi:type="expression:Expression" xmi:id="_CkV4crvjEe-aQqlcfkyu2Q" name="initRequest()" content="def desDespliegueRequestVar = new com.sanms.bonitasanms.model.DesDespliegueRequest()&#xD;&#xA;desDespliegueRequestVar.subject =  subject&#xD;&#xA;return desDespliegueRequestVar" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.DesDespliegueRequest">
+          <referencedElements xmi:type="process:ContractInput" xmi:id="_SWlpMLvjEe-aQqlcfkyu2Q" name="subject">
+            <mapping xmi:type="process:ContractInputMapping" xmi:id="_SWlpMbvjEe-aQqlcfkyu2Q"/>
+          </referencedElements>
+        </defaultValue>
       </data>
       <data xmi:type="process:BusinessObjectData" xmi:id="_MGeBcLKMEe-ZorrYgICcWw" name="documents" multiple="true" dataType="_FM7eVLKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.AlfrescoDocument">
         <defaultValue xmi:type="expression:Expression" xmi:id="_MGeBcbKMEe-ZorrYgICcWw" name="" content="" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object"/>
@@ -4879,8 +4906,11 @@
       <data xmi:type="process:JavaObjectData" xmi:id="_ugeTALjYEe-Cysy6cjVe9Q" name="notificaciones2" dataType="_FM7eUrKJEe-ZorrYgICcWw" className="com.sanms.bonitasanms.model.Notifications">
         <defaultValue xmi:type="expression:Expression" xmi:id="_ugeTAbjYEe-Cysy6cjVe9Q" name="init_notificaciones2()" content="import com.sanms.bonitasanms.model.Notifications&#xD;&#xA;&#xD;&#xA;return new Notifications()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.Notifications"/>
       </data>
+      <data xmi:type="process:Data" xmi:id="_smYzYLviEe-aQqlcfkyu2Q" name="gestionId" dataType="_FM7eT7KJEe-ZorrYgICcWw">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_smYzYbviEe-aQqlcfkyu2Q" content="" returnType="java.lang.Long"/>
+      </data>
       <formMapping xmi:type="process:FormMapping" xmi:id="_FM7eNLKJEe-ZorrYgICcWw">
-        <targetForm xmi:type="expression:Expression" xmi:id="_9UOyQLmIEe-t455S89PJOQ" name="" content="" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
+        <targetForm xmi:type="expression:Expression" xmi:id="_HjnsgLv8Ee-aQqlcfkyu2Q" name="" content="" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
       </formMapping>
       <overviewFormMapping xmi:type="process:FormMapping" xmi:id="_FM7eNrKJEe-ZorrYgICcWw">
         <targetForm xmi:type="expression:Expression" xmi:id="_FM7eN7KJEe-ZorrYgICcWw" name="desDesarrolloCaseOverview" content="1f92def1-1213-4484-bd5e-b30f5fb358c3" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
@@ -5132,7 +5162,11 @@
       <actors xmi:type="process:Actor" xmi:id="_d1sL4LfUEe-KRcHPeK6cww" name="Sistema"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_Nccz8LfREe-KRcHPeK6cww" name="timerNotif" typeClassname="java.lang.Integer"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_fh4z0LjYEe-Cysy6cjVe9Q" name="timerNotif2" typeClassname="java.lang.Integer"/>
-      <contract xmi:type="process:Contract" xmi:id="_FM7ePLKJEe-ZorrYgICcWw"/>
+      <contract xmi:type="process:Contract" xmi:id="_FM7ePLKJEe-ZorrYgICcWw">
+        <inputs xmi:type="process:ContractInput" xmi:id="_P1vdELvjEe-aQqlcfkyu2Q" name="subject">
+          <mapping xmi:type="process:ContractInputMapping" xmi:id="_P1vdEbvjEe-aQqlcfkyu2Q"/>
+        </inputs>
+      </contract>
       <documents xmi:type="process:Document" xmi:id="_a0FXELMpEe-x9MI1TaNZZg" name="docActaEntregaItems">
         <mimeType xmi:type="expression:Expression" xmi:id="_a0FXEbMpEe-x9MI1TaNZZg" name="" content="" returnTypeFixed="true"/>
         <url xmi:type="expression:Expression" xmi:id="_a0FXErMpEe-x9MI1TaNZZg" name="" content="" returnTypeFixed="true"/>
@@ -5438,7 +5472,7 @@
                 </children>
                 <layoutConstraint xmi:type="notation:Bounds" xmi:id="_6S5B8bf4Ee-KRcHPeK6cww" x="111" y="64"/>
               </children>
-              <layoutConstraint xmi:type="notation:Bounds" xmi:id="__0O37bNIEe-x9MI1TaNZZg" x="518" y="27" width="144" height="72"/>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="__0O37bNIEe-x9MI1TaNZZg" x="510" y="27" width="144" height="72"/>
             </children>
             <children xmi:type="notation:Shape" xmi:id="_btyQXbNXEe-x9MI1TaNZZg" type="3005" element="_btyQULNXEe-x9MI1TaNZZg" fontName="Segoe UI" fillColor="14334392" lineColor="10710316">
               <children xmi:type="notation:DecorationNode" xmi:id="_btyQX7NXEe-x9MI1TaNZZg" type="5005"/>
@@ -5682,7 +5716,7 @@
         <layoutConstraint xmi:type="notation:Location" xmi:id="_DDH597NCEe-x9MI1TaNZZg" y="-10"/>
       </children>
       <styles xmi:type="notation:FontStyle" xmi:id="_DDH59LNCEe-x9MI1TaNZZg" fontName="Segoe UI"/>
-      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_DDH59bNCEe-x9MI1TaNZZg" points="[-40, -26, 0, 151]$[-40, -142, 0, 35]"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_DDH59bNCEe-x9MI1TaNZZg" points="[-40, -26, -7, 382]$[-40, -373, -7, 35]"/>
       <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_DDH5-LNCEe-x9MI1TaNZZg" id="(1.0,0.52)"/>
     </edges>
     <edges xmi:type="notation:Connector" xmi:id="_EsVTc7NCEe-x9MI1TaNZZg" type="4001" element="_EsVTcLNCEe-x9MI1TaNZZg" source="_zeGF0LNBEe-x9MI1TaNZZg" target="_-ZNvmLNBEe-x9MI1TaNZZg" roundedBendpointsRadius="10" routing="Rectilinear">
