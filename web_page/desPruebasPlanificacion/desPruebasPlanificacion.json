@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "desPruebasPlanificacion",
   "name" : "desPruebasPlanificacion",
-  "lastUpdate" : 1734963219881,
+  "lastUpdate" : 1735248158727,
   "rows" : [
     [
       {
@@ -302,6 +302,58 @@
                   },
                   "label" : {
                     "type" : "interpolation",
+                    "value" : "Gerente QA"
+                  },
+                  "labelPosition" : {
+                    "type" : "constant",
+                    "value" : "top"
+                  },
+                  "labelWidth" : {
+                    "type" : "constant",
+                    "value" : 4
+                  },
+                  "allowHTML" : {
+                    "type" : "constant",
+                    "value" : true
+                  },
+                  "text" : {
+                    "type" : "interpolation",
+                    "value" : "{{nom_gerenteqa.firstname}} {{nom_gerenteqa.lastname}}"
+                  },
+                  "alignment" : {
+                    "type" : "constant",
+                    "value" : "left"
+                  }
+                },
+                "reference" : "d958ca21-2870-4118-befd-e62dcea20dab",
+                "hasValidationError" : false,
+                "id" : "pbText"
+              }
+            ],
+            [
+              {
+                "type" : "component",
+                "dimension" : {
+                  "xs" : 12,
+                  "sm" : 12,
+                  "md" : 12,
+                  "lg" : 12
+                },
+                "propertyValues" : {
+                  "cssClasses" : {
+                    "type" : "constant",
+                    "value" : ""
+                  },
+                  "hidden" : {
+                    "type" : "expression",
+                    "value" : "existeMotivo == 0"
+                  },
+                  "labelHidden" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "label" : {
+                    "type" : "interpolation",
                     "value" : "Motivo de Rechazo del Gerente"
                   },
                   "labelPosition" : {
@@ -441,7 +493,7 @@
                   },
                   "hidden" : {
                     "type" : "expression",
-                    "value" : "formInput.validarDocumentos != 'No'"
+                    "value" : "formInput.validarDocumentos != \"No\""
                   },
                   "labelPosition" : {
                     "type" : "constant",
@@ -481,7 +533,7 @@
                   },
                   "required" : {
                     "type" : "expression",
-                    "value" : "!(formInput.validarDocumentos != 'No')"
+                    "value" : "!(formInput.validarDocumentos != \"No\")"
                   },
                   "minLength" : {
                     "type" : "constant",
@@ -645,7 +697,7 @@
                   },
                   "hidden" : {
                     "type" : "expression",
-                    "value" : "aux != 'Sí'"
+                    "value" : "formInput.valInputs != \"Sí\" || formInput.validarDocumentos != \"Sí\""
                   },
                   "text" : {
                     "type" : "interpolation",
@@ -766,7 +818,7 @@
                   },
                   "hidden" : {
                     "type" : "expression",
-                    "value" : "formInput.valInputs != 'Sí'"
+                    "value" : "formInput.valInputs != \"Sí\" || formInput.validarDocumentos != \"Sí\""
                   },
                   "labelPosition" : {
                     "type" : "constant",
@@ -798,7 +850,7 @@
                   },
                   "required" : {
                     "type" : "expression",
-                    "value" : "!(formInput.valInputs != 'Sí')"
+                    "value" : "!(formInput.valInputs != \"Sí\" || formInput.validarDocumentos != \"Sí\")"
                   },
                   "url" : {
                     "type" : "constant",
@@ -1003,7 +1055,7 @@
         "{\r",
         "  \"docPps\" : null,\r",
         "  \"motivoR\" : \"\",\r",
-        "  \"validarDocumentos\" : false, \r",
+        "  \"validarDocumentos\" : \"\", \r",
         "   \"valInputs\":\"\"\r",
         "}"
       ],
@@ -1030,7 +1082,7 @@
         "return {",
         "\tdocPps: $data.formInput.docPps,",
         "\tmotivoR: $data.formInput.motivoR,",
-        "\tvalidarDocumentos: $data.formInput.validarDocumentos == \"Sí\"",
+        "\tvalidarDocumentos: $data.formInput.validarDocumentos == \"Sí\",",
         "    valInputs: $data.formInput.valInputs == \"Sí\"",
         "}"
       ],
@@ -1055,7 +1107,11 @@
       "value" : [
         "../API/bpm/caseVariable/{{metadata.processInstanceId}}/mostrarNombreEjecutor"
       ],
-      "advancedOptions" : { },
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
       "exposed" : false
     },
     "metadata" : {
@@ -1075,11 +1131,7 @@
       "value" : [
         "../API/identity/user/{{m_nombre.value}}"
       ],
-      "advancedOptions" : {
-        "headers" : "",
-        "statusCode" : "",
-        "failedResponseValue" : ""
-      },
+      "advancedOptions" : { },
       "exposed" : false
     },
     "request" : {
@@ -1137,6 +1189,22 @@
       "type" : "url",
       "value" : [
         "../API/bpm/caseVariable/{{metadata.processInstanceId}}/motivoRechazo2"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "m_nombre2" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/caseVariable/{{metadata.processInstanceId}}/nomGerenteQA"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "nom_gerenteqa" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user/{{m_nombre2.value}}"
       ],
       "advancedOptions" : { },
       "exposed" : false
