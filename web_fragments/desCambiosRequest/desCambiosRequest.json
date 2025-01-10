@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "desCambiosRequest",
   "name" : "desCambiosRequest",
-  "lastUpdate" : 1736376849033,
+  "lastUpdate" : 1736460323819,
   "rows" : [
     [
       {
@@ -24,7 +24,7 @@
           },
           "text" : {
             "type" : "interpolation",
-            "value" : "<b>Solicitud a Marketing"
+            "value" : "<b>Datos del Proyecto"
           },
           "level" : {
             "type" : "constant",
@@ -91,7 +91,7 @@
                 },
                 "label" : {
                   "type" : "interpolation",
-                  "value" : "Area Solicitante"
+                  "value" : "Código del Proyecto"
                 },
                 "labelPosition" : {
                   "type" : "constant",
@@ -107,7 +107,7 @@
                 },
                 "text" : {
                   "type" : "interpolation",
-                  "value" : "{{metadata.originArea}}"
+                  "value" : "{{request.subject}}"
                 },
                 "alignment" : {
                   "type" : "constant",
@@ -143,7 +143,7 @@
                 },
                 "label" : {
                   "type" : "interpolation",
-                  "value" : "Gerente Solicitante"
+                  "value" : "Descripción"
                 },
                 "labelPosition" : {
                   "type" : "constant",
@@ -159,7 +159,7 @@
                 },
                 "text" : {
                   "type" : "interpolation",
-                  "value" : "{{requester.firstname}} {{requester.lastname}}"
+                  "value" : "{{request.descripcion}}"
                 },
                 "alignment" : {
                   "type" : "constant",
@@ -195,7 +195,7 @@
                 },
                 "label" : {
                   "type" : "interpolation",
-                  "value" : "Asunto"
+                  "value" : "Líder del Proyecto"
                 },
                 "labelPosition" : {
                   "type" : "constant",
@@ -211,7 +211,7 @@
                 },
                 "text" : {
                   "type" : "interpolation",
-                  "value" : "{{request.subject}}"
+                  "value" : "{{liderProyecto.firstname}}\n{{liderProyecto.lastname}}"
                 },
                 "alignment" : {
                   "type" : "constant",
@@ -247,7 +247,7 @@
                 },
                 "label" : {
                   "type" : "interpolation",
-                  "value" : "Tipo de Documento a Elaborar"
+                  "value" : "Aprobador de Cambios"
                 },
                 "labelPosition" : {
                   "type" : "constant",
@@ -263,7 +263,7 @@
                 },
                 "text" : {
                   "type" : "interpolation",
-                  "value" : "{{request.tipo}}"
+                  "value" : "{{aprobadorCambios.firstname}}\n{{aprobadorCambios.lastname}}"
                 },
                 "alignment" : {
                   "type" : "constant",
@@ -271,6 +271,58 @@
                 }
               },
               "reference" : "b5637148-6918-4609-895d-8189b2b89e88",
+              "hasValidationError" : false,
+              "id" : "pbText"
+            }
+          ],
+          [
+            {
+              "type" : "component",
+              "dimension" : {
+                "xs" : 12,
+                "sm" : 12,
+                "md" : 12,
+                "lg" : 12
+              },
+              "propertyValues" : {
+                "cssClasses" : {
+                  "type" : "constant",
+                  "value" : ""
+                },
+                "hidden" : {
+                  "type" : "constant",
+                  "value" : false
+                },
+                "labelHidden" : {
+                  "type" : "constant",
+                  "value" : false
+                },
+                "label" : {
+                  "type" : "interpolation",
+                  "value" : "Equipo de Revisión"
+                },
+                "labelPosition" : {
+                  "type" : "constant",
+                  "value" : "top"
+                },
+                "labelWidth" : {
+                  "type" : "constant",
+                  "value" : 12
+                },
+                "allowHTML" : {
+                  "type" : "constant",
+                  "value" : true
+                },
+                "text" : {
+                  "type" : "interpolation",
+                  "value" : "{{equipoRevision.firstname}}\n{{equipoRevision.lastname}}"
+                },
+                "alignment" : {
+                  "type" : "constant",
+                  "value" : "left"
+                }
+              },
+              "reference" : "b29ce21d-2287-4049-846e-8724eebcdb98",
               "hasValidationError" : false,
               "id" : "pbText"
             }
@@ -287,7 +339,11 @@
       "value" : [
         "../{{context.request_ref.link}}"
       ],
-      "advancedOptions" : { },
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
       "exposed" : false
     },
     "metadata" : {
@@ -295,15 +351,11 @@
       "value" : [
         "../{{context.processMetadata_ref.link}}"
       ],
-      "advancedOptions" : { },
-      "exposed" : false
-    },
-    "requester" : {
-      "type" : "url",
-      "value" : [
-        "../API/identity/user/{{request.requesterId}}"
-      ],
-      "advancedOptions" : { },
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
       "exposed" : false
     },
     "context" : {
@@ -311,7 +363,11 @@
       "value" : [
         "../API/bpm/userTask/{{taskId}}/context"
       ],
-      "advancedOptions" : { },
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
       "exposed" : false
     },
     "taskId" : {
@@ -319,6 +375,38 @@
       "value" : [
         "id"
       ],
+      "exposed" : false
+    },
+    "liderProyecto" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user/{{request.idLiderProyecto}}"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
+      "exposed" : false
+    },
+    "aprobadorCambios" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user/{{request.idAprobadorCambios}}"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
+      "exposed" : false
+    },
+    "equipoRevision" : {
+      "type" : "url",
+      "value" : [
+        "../API/identity/user/{{request.idEquipoRevision}}"
+      ],
+      "advancedOptions" : { },
       "exposed" : false
     }
   },
