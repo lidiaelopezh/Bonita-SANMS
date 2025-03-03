@@ -2342,6 +2342,31 @@
               <operator xmi:type="expression:Operator" xmi:id="_FBxD0YZaEe-43IMl1VSnYQ" type="ASSIGNMENT"/>
             </outputs>
           </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_V65DkPOgEe-0fu8PIkpWxw" name="añadir id" definitionId="scripting-groovy-script" event="ON_ENTER" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_V65DkfOgEe-0fu8PIkpWxw" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_V65DkvOgEe-0fu8PIkpWxw" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_V65Dk_OgEe-0fu8PIkpWxw" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_V65DlPOgEe-0fu8PIkpWxw" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_V65DlfOgEe-0fu8PIkpWxw" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_V65DlvOgEe-0fu8PIkpWxw" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_V65Dl_OgEe-0fu8PIkpWxw" name="newScript()" content="def lista =  doc_ids&#xD;&#xA;lista.add(matrizTrazabilidad.contentStorageId.toLong())&#xD;&#xA;return lista&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:Document" xmi:id="_C4i8kPO3Ee-0fu8PIkpWxw" name="matrizTrazabilidad"/>
+                  <referencedElements xmi:type="process:Data" xmi:id="_C4i8kfO3Ee-0fu8PIkpWxw" name="doc_ids" multiple="true" dataType="_7Z4MH3UMEe-HefDx5L_qeg"/>
+                </expression>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_V65DmfOgEe-0fu8PIkpWxw">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_V65DmvOgEe-0fu8PIkpWxw" name="doc_ids" content="doc_ids" type="TYPE_VARIABLE" returnType="java.util.List">
+                <referencedElements xmi:type="process:Data" xmi:id="_na9BAfOgEe-0fu8PIkpWxw" name="doc_ids" multiple="true" dataType="_7Z4MH3UMEe-HefDx5L_qeg"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_V65Dm_OgEe-0fu8PIkpWxw" name="newScript()" content="result" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.util.List">
+                <referencedElements xmi:type="definition:Output" xmi:id="_na9BAvOgEe-0fu8PIkpWxw" name="result" type="java.lang.Object"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_V65DnfOgEe-0fu8PIkpWxw" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
           <loopCondition xmi:type="expression:Expression" xmi:id="_ROEd9IZZEe-43IMl1VSnYQ" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
           <loopMaximum xmi:type="expression:Expression" xmi:id="_ROEd9YZZEe-43IMl1VSnYQ" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
           <cardinalityExpression xmi:type="expression:Expression" xmi:id="_ROEd9oZZEe-43IMl1VSnYQ" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
@@ -2752,7 +2777,7 @@
         <defaultValue xmi:type="expression:Expression" xmi:id="_fsw8IYZZEe-43IMl1VSnYQ" content=""/>
       </data>
       <data xmi:type="process:Data" xmi:id="_kktKkN6BEe-jWIxKwXwEIA" name="doc_ids" multiple="true" dataType="_7Z4MH3UMEe-HefDx5L_qeg">
-        <defaultValue xmi:type="expression:Expression" xmi:id="_kktKkd6BEe-jWIxKwXwEIA" content="" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.util.List"/>
+        <defaultValue xmi:type="expression:Expression" xmi:id="_kktKkd6BEe-jWIxKwXwEIA" name="init_doc_ids()" content="def lista = [];&#xD;&#xA;return lista;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.util.List"/>
       </data>
       <connectors xmi:type="process:Connector" xmi:id="_1gUsQN6DEe-jWIxKwXwEIA" name="Ids de los documentos" definitionId="scripting-groovy-script" event="ON_FINISH" ignoreErrors="true" definitionVersion="1.0.1">
         <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_1gUsQd6DEe-jWIxKwXwEIA" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
@@ -2763,8 +2788,9 @@
             <expression xmi:type="expression:Expression" xmi:id="_1gUsRd6DEe-jWIxKwXwEIA" returnType="java.util.List" returnTypeFixed="true"/>
           </parameters>
           <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_1gUsRt6DEe-jWIxKwXwEIA" key="fakeScriptExpression">
-            <expression xmi:type="expression:Expression" xmi:id="_1gUsR96DEe-jWIxKwXwEIA" name="newScript()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;def lista = []&#xD;&#xA;for(AlfrescoDocument d in documents){&#xD;&#xA; lista.add(d.id)&#xD;&#xA;}&#xD;&#xA;//Agregar Aqui cualquier documento inicializado&#xD;&#xA;return lista" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
-              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_1gUsSN6DEe-jWIxKwXwEIA" name="documents" multiple="true" dataType="_7Z4MJHUMEe-HefDx5L_qeg" className="com.sanms.bonitasanms.model.AlfrescoDocument"/>
+            <expression xmi:type="expression:Expression" xmi:id="_1gUsR96DEe-jWIxKwXwEIA" name="newScript()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;def lista = doc_ids&#xD;&#xA;for(AlfrescoDocument d in documents){&#xD;&#xA; lista.add(d.id)&#xD;&#xA;}&#xD;&#xA;//Agregar Aqui cualquier documento inicializado&#xD;&#xA;return lista" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true">
+              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_Mu51IPOgEe-0fu8PIkpWxw" name="documents" multiple="true" dataType="_7Z4MJHUMEe-HefDx5L_qeg" className="com.sanms.bonitasanms.model.AlfrescoDocument"/>
+              <referencedElements xmi:type="process:Data" xmi:id="_Mu51IfOgEe-0fu8PIkpWxw" name="doc_ids" multiple="true" dataType="_7Z4MH3UMEe-HefDx5L_qeg"/>
             </expression>
           </parameters>
         </configuration>
@@ -3003,10 +3029,10 @@
         <decisionTable xmi:type="decision:DecisionTable" xmi:id="_3LwYQYcsEe-_-blLfnhVXw"/>
         <condition xmi:type="expression:Expression" xmi:id="_3LwYQocsEe-_-blLfnhVXw" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
       </connections>
-      <actors xmi:type="process:Actor" xmi:id="_F8RsUHUQEe-HefDx5L_qeg" name="Líder de Diseño" initiator="true"/>
+      <actors xmi:type="process:Actor" xmi:id="_F8RsUHUQEe-HefDx5L_qeg" name="Líder de Diseño"/>
       <actors xmi:type="process:Actor" xmi:id="_Hx80gHUQEe-HefDx5L_qeg" name="Equipo de Diseño"/>
       <actors xmi:type="process:Actor" xmi:id="_JwWa4HUQEe-HefDx5L_qeg" name="Comité Técnico"/>
-      <actors xmi:type="process:Actor" xmi:id="_D8boYHdpEe-I6uUfVDUULw" name="Sistema"/>
+      <actors xmi:type="process:Actor" xmi:id="_D8boYHdpEe-I6uUfVDUULw" name="Sistema" initiator="true"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_50fvEHdoEe-I6uUfVDUULw" name="timerNotif" typeClassname="java.lang.Integer"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_KW-BAM3bEe-hxLuu4ZdZmw" name="formatoDisenoSoftware" typeClassname="java.lang.String"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_W1xm0M6mEe-RE_t-Jlu_Bg" name="formatoMatriz" typeClassname="java.lang.String"/>

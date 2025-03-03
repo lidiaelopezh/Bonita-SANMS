@@ -2039,6 +2039,81 @@
           <operator xmi:type="expression:Operator" xmi:id="_f8AhLt6BEe-jWIxKwXwEIA" type="ASSIGNMENT"/>
         </outputs>
       </connectors>
+      <connectors xmi:type="process:Connector" xmi:id="_rbsxUPLqEe-0fu8PIkpWxw" name="Eliminar documentos" definitionId="database-postgresql92" event="ON_FINISH" definitionVersion="1.0.0">
+        <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_rbsxUfLqEe-0fu8PIkpWxw" definitionId="database-postgresql92" version="1.0.0" modelVersion="7.12.0-004">
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_rbsxUvLqEe-0fu8PIkpWxw" key="driver">
+            <expression xmi:type="expression:Expression" xmi:id="_rbsxU_LqEe-0fu8PIkpWxw" name="org.postgresql.Driver" content="org.postgresql.Driver" returnTypeFixed="true"/>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_rbsxVPLqEe-0fu8PIkpWxw" key="url">
+            <expression xmi:type="expression:Expression" xmi:id="_rbsxVfLqEe-0fu8PIkpWxw" name="url()" content="return 'jdbc:postgresql://'+parametrosGlobales.databaseURL+'/Bonita'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+              <referencedElements xmi:type="process:JavaObjectData" xmi:id="_yTfIgPLqEe-0fu8PIkpWxw" name="parametrosGlobales" dataType="_gUbo4nRIEe-6Z4zy9WNfYA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+            </expression>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_rbsxVvLqEe-0fu8PIkpWxw" key="script">
+            <expression xmi:type="expression:Expression" xmi:id="_rbsxV_LqEe-0fu8PIkpWxw" name="&lt;pattern-expression>" content="DELETE FROM &quot;public&quot;.&quot;document&quot;&#xD;&#xA;WHERE &quot;id&quot; = ANY(array${doc_ids});" type="TYPE_PATTERN" returnTypeFixed="true">
+              <referencedElements xmi:type="expression:Expression" xmi:id="_yTfIgfLqEe-0fu8PIkpWxw" name="doc_ids" content="doc_ids" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="expression:Expression" xmi:id="_yTfIgvLqEe-0fu8PIkpWxw" name="doc_ids" content="doc_ids" type="TYPE_VARIABLE" returnType="java.util.List">
+                  <referencedElements xmi:type="process:Data" xmi:id="_yTfIg_LqEe-0fu8PIkpWxw" name="doc_ids" multiple="true" dataType="_gUbo33RIEe-6Z4zy9WNfYA"/>
+                </referencedElements>
+              </referencedElements>
+            </expression>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_rbsxWPLqEe-0fu8PIkpWxw" key="username">
+            <expression xmi:type="expression:Expression" xmi:id="_rbsxWfLqEe-0fu8PIkpWxw" name="username()" content="parametrosGlobales.databaseUser" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+              <referencedElements xmi:type="process:JavaObjectData" xmi:id="_rbsxWvLqEe-0fu8PIkpWxw" name="parametrosGlobales" dataType="_gUbo4nRIEe-6Z4zy9WNfYA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+            </expression>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_rbsxW_LqEe-0fu8PIkpWxw" key="password">
+            <expression xmi:type="expression:Expression" xmi:id="_rbsxXPLqEe-0fu8PIkpWxw" name="newScript()" content="parametrosGlobales.databasePass" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+              <referencedElements xmi:type="process:JavaObjectData" xmi:id="_rbsxXfLqEe-0fu8PIkpWxw" name="parametrosGlobales" dataType="_gUbo4nRIEe-6Z4zy9WNfYA" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+            </expression>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_rbsxXvLqEe-0fu8PIkpWxw" key="separator">
+            <expression xmi:type="expression:Expression" xmi:id="_rbsxX_LqEe-0fu8PIkpWxw" content="" returnTypeFixed="true"/>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_rbsxYPLqEe-0fu8PIkpWxw" key="outputType">
+            <expression xmi:type="expression:Expression" xmi:id="_rbsxYfLqEe-0fu8PIkpWxw" name="outputType" returnTypeFixed="true"/>
+          </parameters>
+          <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_rbsxYvLqEe-0fu8PIkpWxw" key="wizardMode">
+            <expression xmi:type="expression:Expression" xmi:id="_rbsxY_LqEe-0fu8PIkpWxw" name="true" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+          </parameters>
+        </configuration>
+        <outputs xmi:type="expression:Operation" xmi:id="_rbsxZPLqEe-0fu8PIkpWxw">
+          <leftOperand xmi:type="expression:Expression" xmi:id="_rbsxZfLqEe-0fu8PIkpWxw"/>
+          <rightOperand xmi:type="expression:Expression" xmi:id="_rbsxZvLqEe-0fu8PIkpWxw" name="resultset" content="resultset" type="CONNECTOR_OUTPUT_TYPE" returnType="java.sql.ResultSet">
+            <referencedElements xmi:type="definition:Output" xmi:id="_rbsxZ_LqEe-0fu8PIkpWxw" name="resultset" type="java.sql.ResultSet"/>
+          </rightOperand>
+          <operator xmi:type="expression:Operator" xmi:id="_rbsxaPLqEe-0fu8PIkpWxw" type="ASSIGNMENT"/>
+        </outputs>
+        <outputs xmi:type="expression:Operation" xmi:id="_rbsxafLqEe-0fu8PIkpWxw">
+          <leftOperand xmi:type="expression:Expression" xmi:id="_rbsxavLqEe-0fu8PIkpWxw"/>
+          <rightOperand xmi:type="expression:Expression" xmi:id="_rbsxa_LqEe-0fu8PIkpWxw" name="singleResult" content="singleResult" type="CONNECTOR_OUTPUT_TYPE" returnType="java.lang.Object">
+            <referencedElements xmi:type="definition:Output" xmi:id="_rbsxbPLqEe-0fu8PIkpWxw" name="singleResult" type="java.lang.Object"/>
+          </rightOperand>
+          <operator xmi:type="expression:Operator" xmi:id="_rbsxbfLqEe-0fu8PIkpWxw" type="ASSIGNMENT"/>
+        </outputs>
+        <outputs xmi:type="expression:Operation" xmi:id="_rbsxbvLqEe-0fu8PIkpWxw">
+          <leftOperand xmi:type="expression:Expression" xmi:id="_rbsxb_LqEe-0fu8PIkpWxw"/>
+          <rightOperand xmi:type="expression:Expression" xmi:id="_rbsxcPLqEe-0fu8PIkpWxw" name="oneRowNColResult" content="oneRowNColResult" type="CONNECTOR_OUTPUT_TYPE" returnType="java.util.List">
+            <referencedElements xmi:type="definition:Output" xmi:id="_rbsxcfLqEe-0fu8PIkpWxw" name="oneRowNColResult" type="java.util.List"/>
+          </rightOperand>
+          <operator xmi:type="expression:Operator" xmi:id="_rbsxcvLqEe-0fu8PIkpWxw" type="ASSIGNMENT"/>
+        </outputs>
+        <outputs xmi:type="expression:Operation" xmi:id="_rbsxc_LqEe-0fu8PIkpWxw">
+          <leftOperand xmi:type="expression:Expression" xmi:id="_rbsxdPLqEe-0fu8PIkpWxw"/>
+          <rightOperand xmi:type="expression:Expression" xmi:id="_rbsxdfLqEe-0fu8PIkpWxw" name="nRowOneColResult" content="nRowOneColResult" type="CONNECTOR_OUTPUT_TYPE" returnType="java.util.List">
+            <referencedElements xmi:type="definition:Output" xmi:id="_rbsxdvLqEe-0fu8PIkpWxw" name="nRowOneColResult" type="java.util.List"/>
+          </rightOperand>
+          <operator xmi:type="expression:Operator" xmi:id="_rbsxd_LqEe-0fu8PIkpWxw" type="ASSIGNMENT"/>
+        </outputs>
+        <outputs xmi:type="expression:Operation" xmi:id="_rbsxePLqEe-0fu8PIkpWxw">
+          <leftOperand xmi:type="expression:Expression" xmi:id="_rbsxefLqEe-0fu8PIkpWxw"/>
+          <rightOperand xmi:type="expression:Expression" xmi:id="_rbsxevLqEe-0fu8PIkpWxw" name="tableResult" content="tableResult" type="CONNECTOR_OUTPUT_TYPE" returnType="java.util.List">
+            <referencedElements xmi:type="definition:Output" xmi:id="_rbsxe_LqEe-0fu8PIkpWxw" name="tableResult" type="java.util.List"/>
+          </rightOperand>
+          <operator xmi:type="expression:Operator" xmi:id="_rbsxfPLqEe-0fu8PIkpWxw" type="ASSIGNMENT"/>
+        </outputs>
+      </connectors>
       <formMapping xmi:type="process:FormMapping" xmi:id="_FI08n3bFEe-yN-OrOvfnKA">
         <targetForm xmi:type="expression:Expression" xmi:id="_xh1_0HbNEe-yN-OrOvfnKA" name="DesRequirementsInitialization" content="a7f5c374-f384-498a-a7b8-bde3c6cccbbf" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
       </formMapping>
@@ -2149,7 +2224,7 @@
       </connections>
       <connections xmi:type="process:SequenceFlow" xmi:id="_H_9tYM3bEe-Os7QKqwCBNA" target="_KmYxcHbFEe-yN-OrOvfnKA" source="_GzJ8AM3bEe-Os7QKqwCBNA">
         <decisionTable xmi:type="decision:DecisionTable" xmi:id="_H_9tYc3bEe-Os7QKqwCBNA"/>
-        <condition xmi:type="expression:Expression" xmi:id="_H_9tYs3bEe-Os7QKqwCBNA" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+        <condition xmi:type="expression:Expression" xmi:id="_H_9tYs3bEe-Os7QKqwCBNA" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
       </connections>
       <connections xmi:type="process:SequenceFlow" xmi:id="_ZA4QsM3bEe-Os7QKqwCBNA" target="_GzJ8AM3bEe-Os7QKqwCBNA" source="_AgzNIM3bEe-Os7QKqwCBNA">
         <decisionTable xmi:type="decision:DecisionTable" xmi:id="_ZA4Qsc3bEe-Os7QKqwCBNA"/>
@@ -2159,9 +2234,9 @@
         <decisionTable xmi:type="decision:DecisionTable" xmi:id="_Dt0wcc6kEe-RE_t-Jlu_Bg"/>
         <condition xmi:type="expression:Expression" xmi:id="_Dt0wcs6kEe-RE_t-Jlu_Bg" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
       </connections>
-      <actors xmi:type="process:Actor" xmi:id="_IAftQHbFEe-yN-OrOvfnKA" name="ResponsableRequisitos" initiator="true"/>
+      <actors xmi:type="process:Actor" xmi:id="_IAftQHbFEe-yN-OrOvfnKA" name="ResponsableRequisitos"/>
       <actors xmi:type="process:Actor" xmi:id="_It5l0HbFEe-yN-OrOvfnKA" name="EquipoRequisitos"/>
-      <actors xmi:type="process:Actor" xmi:id="_vWnrMIcwEe-_-blLfnhVXw" name="Sistema"/>
+      <actors xmi:type="process:Actor" xmi:id="_vWnrMIcwEe-_-blLfnhVXw" name="Sistema" initiator="true"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_qWkwMIcZEe-_-blLfnhVXw" name="timerNotif" typeClassname="java.lang.Integer"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_rZo_gI2XEe-Fn9FNgo2org" name="formatoRequisitos" typeClassname="java.lang.String"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_gix-UM1LEe-ISbJEof8D8g" name="formatoMatrizTrazabilidad" typeClassname="java.lang.String"/>
@@ -2697,7 +2772,7 @@
         <layoutConstraint xmi:type="notation:Location" xmi:id="_H_9tZ83bEe-Os7QKqwCBNA" y="-10"/>
       </children>
       <styles xmi:type="notation:FontStyle" xmi:id="_H_9tZM3bEe-Os7QKqwCBNA" fontName="Segoe UI"/>
-      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_H_9tZc3bEe-Os7QKqwCBNA" points="[-100, -11, 184, 310]$[-194, -11, 90, 310]$[-194, -203, 90, 118]$[-290, -203, -6, 118]$[-290, -320, -6, 1]"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_H_9tZc3bEe-Os7QKqwCBNA" points="[-100, -11, 184, 310]$[-194, -11, 90, 310]$[-194, -251, 90, 70]$[-290, -251, -6, 70]$[-290, -320, -6, 1]"/>
       <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_H_9taM3bEe-Os7QKqwCBNA" id="(1.0,0.62)"/>
       <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_H_9tac3bEe-Os7QKqwCBNA" id="(0.796875,0.984375)"/>
     </edges>
