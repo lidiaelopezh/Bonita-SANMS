@@ -24,8 +24,22 @@
           <expectedDuration xmi:type="expression:Expression" xmi:id="_m5_YoxlpEfCwxsJNq9xdpw" name="" content="" returnType="java.lang.Long" returnTypeFixed="true"/>
         </elements>
       </elements>
+      <data xmi:type="process:BusinessObjectData" xmi:id="_KA2GMBltEfC3zonIqlu-LQ" name="processMetadata" dataType="_m5_YxBlpEfCwxsJNq9xdpw" className="com.sanms.bonitasanms.model.ProcessMetadata">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_fpQZFhltEfC3zonIqlu-LQ" name="initProcessMetadata()" content="def processMetadataVar = new com.sanms.bonitasanms.model.ProcessMetadata()&#xD;&#xA;processMetadataVar.processInstanceId =      ?.processInstanceId&#xD;&#xA;processMetadataVar.managers =      ?.managers&#xD;&#xA;processMetadataVar.originArea =      ?.originArea&#xD;&#xA;processMetadataVar.currentTask =      ?.currentTask&#xD;&#xA;processMetadataVar.subject =      ?.subject&#xD;&#xA;return processMetadataVar" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.ProcessMetadata"/>
+      </data>
+      <data xmi:type="process:BusinessObjectData" xmi:id="_VPQfYBltEfC3zonIqlu-LQ" name="request" dataType="_m5_YxBlpEfCwxsJNq9xdpw" className="com.sanms.bonitasanms.model.EncuestaSatisRequest">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_fGRAxhltEfC3zonIqlu-LQ" name="initRequest()" content="def encuestaSatisRequestVar = new com.sanms.bonitasanms.model.EncuestaSatisRequest()&#xD;&#xA;encuestaSatisRequestVar.requesterId = requestInput?.requesterId&#xD;&#xA;encuestaSatisRequestVar.subject = requestInput?.subject&#xD;&#xA;encuestaSatisRequestVar.proyectos = {&#xD;&#xA;&#x9;def encuestaProjectsList = []&#xD;&#xA;&#x9;//For each item collected in multiple input&#xD;&#xA;&#x9;requestInput?.proyectos.each{&#xD;&#xA;&#x9;&#x9;//Add EncuestaProjects instance&#xD;&#xA;&#x9;&#x9;encuestaProjectsList.add({ currentEncuestaProjectsInput ->&#xD;&#xA;&#x9;&#x9;&#x9;def encuestaProjectsVar = encuestaProjectsDAO.findByPersistenceId(currentEncuestaProjectsInput.persistenceId_string?.trim() ? currentEncuestaProjectsInput.persistenceId_string.toLong() : null)&#xD;&#xA;&#x9;&#x9;&#x9;if(!encuestaProjectsVar) {&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;throw new IllegalArgumentException(&quot;The aggregated reference of type `EncuestaProjects` with the persistence id &quot; + currentEncuestaProjectsInput.persistenceId_string?.trim() ? currentEncuestaProjectsInput.persistenceId_string.toLong() : null + &quot; has not been found.&quot;)&#xD;&#xA;&#x9;&#x9;&#x9;}&#xD;&#xA;&#x9;&#x9;&#x9;return encuestaProjectsVar&#xD;&#xA;&#x9;&#x9;}(it))&#xD;&#xA;&#x9;}&#xD;&#xA;&#x9;return encuestaProjectsList}()&#xD;&#xA;return encuestaSatisRequestVar" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.EncuestaSatisRequest">
+          <referencedElements xmi:type="process:ContractInput" xmi:id="_fGRAxxltEfC3zonIqlu-LQ" name="requestInput" type="COMPLEX"/>
+          <referencedElements xmi:type="expression:Expression" xmi:id="_fGRAyBltEfC3zonIqlu-LQ" name="encuestaProjectsDAO" content="encuestaProjectsDAO" type="TYPE_BUSINESS_OBJECT_DAO" returnType="com.sanms.bonitasanms.model.EncuestaProjectsDAO" returnTypeFixed="true"/>
+        </defaultValue>
+      </data>
+      <data xmi:type="process:BusinessObjectData" xmi:id="_lQbc8BltEfC3zonIqlu-LQ" name="data" dataType="_m5_YxBlpEfCwxsJNq9xdpw" className="com.sanms.bonitasanms.model.EncuestaProjects">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_qHKiZBltEfC3zonIqlu-LQ" name="initData()" content="def encuestaProjectsVar = new com.sanms.bonitasanms.model.EncuestaProjects()&#xD;&#xA;encuestaProjectsVar.proyecto = dataInput?.proyecto&#xD;&#xA;encuestaProjectsVar.cliente = dataInput?.cliente&#xD;&#xA;encuestaProjectsVar.envio = dataInput?.envio&#xD;&#xA;return encuestaProjectsVar" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.sanms.bonitasanms.model.EncuestaProjects">
+          <referencedElements xmi:type="process:ContractInput" xmi:id="_qHKiZRltEfC3zonIqlu-LQ" name="dataInput" type="COMPLEX" multiple="true"/>
+        </defaultValue>
+      </data>
       <formMapping xmi:type="process:FormMapping" xmi:id="_m5_YpBlpEfCwxsJNq9xdpw">
-        <targetForm xmi:type="expression:Expression" xmi:id="_m5_YpRlpEfCwxsJNq9xdpw" name="" content="" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
+        <targetForm xmi:type="expression:Expression" xmi:id="_sbOPsBltEfC3zonIqlu-LQ" name="newForm12" content="49194bca-8e28-45d0-8ab7-09a09ceab77d" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
       </formMapping>
       <overviewFormMapping xmi:type="process:FormMapping" xmi:id="_m5_YphlpEfCwxsJNq9xdpw">
         <targetForm xmi:type="expression:Expression" xmi:id="_m5_YpxlpEfCwxsJNq9xdpw" name="" content="" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
@@ -35,7 +49,16 @@
         <condition xmi:type="expression:Expression" xmi:id="_m5_YqhlpEfCwxsJNq9xdpw" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
       </connections>
       <actors xmi:type="process:Actor" xmi:id="_m5_YqxlpEfCwxsJNq9xdpw" documentation="Este es un ejemplo de actor que está mapeado a cualquier usuario de la organización ACME" name="Employee actor" initiator="true"/>
-      <contract xmi:type="process:Contract" xmi:id="_m5_YrBlpEfCwxsJNq9xdpw"/>
+      <contract xmi:type="process:Contract" xmi:id="_m5_YrBlpEfCwxsJNq9xdpw">
+        <inputs xmi:type="process:ContractInput" xmi:id="_fGRAwBltEfC3zonIqlu-LQ" name="requestInput" type="COMPLEX" dataReference="request">
+          <inputs xmi:type="process:ContractInput" xmi:id="_fGRAwhltEfC3zonIqlu-LQ" name="subject"/>
+        </inputs>
+        <inputs xmi:type="process:ContractInput" xmi:id="_qHKiYBltEfC3zonIqlu-LQ" name="dataInput" type="COMPLEX" multiple="true" dataReference="data">
+          <inputs xmi:type="process:ContractInput" xmi:id="_qHKiYRltEfC3zonIqlu-LQ" name="proyecto"/>
+          <inputs xmi:type="process:ContractInput" xmi:id="_qHKiYhltEfC3zonIqlu-LQ" name="cliente"/>
+          <inputs xmi:type="process:ContractInput" xmi:id="_qHKiYxltEfC3zonIqlu-LQ" name="envio" type="BOOLEAN"/>
+        </inputs>
+      </contract>
       <searchIndexes xmi:type="process:SearchIndex" xmi:id="_m5_YrRlpEfCwxsJNq9xdpw">
         <name xmi:type="expression:Expression" xmi:id="_m5_YrhlpEfCwxsJNq9xdpw" content="" returnTypeFixed="true"/>
         <value xmi:type="expression:Expression" xmi:id="_m5_YrxlpEfCwxsJNq9xdpw" content="" returnTypeFixed="true"/>
