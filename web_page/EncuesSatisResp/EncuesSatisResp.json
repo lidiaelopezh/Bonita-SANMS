@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "EncuesSatisResp",
   "name" : "EncuesSatisResp",
-  "lastUpdate" : 1745263896877,
+  "lastUpdate" : 1745353062181,
   "rows" : [
     [
       {
@@ -299,17 +299,19 @@
                   },
                   "value" : {
                     "type" : "variable",
-                    "value" : ""
+                    "value" : "data[id].calific"
                   },
                   "type" : {
                     "type" : "constant",
                     "value" : "number"
                   },
                   "min" : {
-                    "type" : "constant"
+                    "type" : "constant",
+                    "value" : 0
                   },
                   "max" : {
-                    "type" : "constant"
+                    "type" : "constant",
+                    "value" : 100
                   },
                   "step" : {
                     "type" : "constant",
@@ -369,7 +371,7 @@
                   },
                   "value" : {
                     "type" : "variable",
-                    "value" : ""
+                    "value" : "formInput.doc"
                   },
                   "errorContent" : {
                     "type" : "variable",
@@ -432,11 +434,12 @@
                     "value" : 4
                   },
                   "placeholder" : {
-                    "type" : "interpolation"
+                    "type" : "interpolation",
+                    "value" : ""
                   },
                   "value" : {
                     "type" : "variable",
-                    "value" : ""
+                    "value" : "data[id].motivo"
                   },
                   "type" : {
                     "type" : "constant",
@@ -797,14 +800,28 @@
     "formOutput" : {
       "type" : "expression",
       "value" : [
-        "if( $data.data ){",
-        "\treturn {",
-        "\t\t//map data variable to expected task contract input",
-        "\t\tdataInput: $data.data.map( it => ({",
-        "\t\t\tenvio: it.envio !== undefined ? it.envio : null",
-        "\t\t}))",
-        "\t}",
-        "}"
+        "if ($data.data) {\r",
+        "  const selectedIndex = $data.formInput.selectedIndex;\r",
+        "\r",
+        "  return {\r",
+        "    dataInput: $data.data.map((it, index) => ({\r",
+        "      // campos fijos para conservar persistencia\r",
+        "      proyecto: it.proyecto ? it.proyecto : \"-\",\r",
+        "      cliente: it.cliente ? it.cliente : \"-\",\r",
+        "      persistenceId: it.persistenceId,\r",
+        "      persistenceVersion: it.persistenceVersion,\r",
+        "\r",
+        "      // campos editables\r",
+        "      envio: it.envio !== undefined ? it.envio : false,\r",
+        "      motivo: it.motivo ? it.motivo : \"-\",\r",
+        "      calific: (it.calific !== null && it.calific !== undefined) ? it.calific : -1,\r",
+        "      \r",
+        "    })),\r",
+        "\r",
+        "    // asignar doc solo si hay un índice válido y el doc está cargado\r",
+        "    doc: $data.formInput.doc || null\r",
+        "  };\r",
+        "}\r"
       ],
       "exposed" : false
     },
@@ -838,6 +855,15 @@
       "type" : "constant",
       "value" : [
         ""
+      ],
+      "exposed" : false
+    },
+    "formInput" : {
+      "type" : "json",
+      "value" : [
+        "{\r",
+        "  \"doc\" : [ ]\r",
+        "}"
       ],
       "exposed" : false
     }
