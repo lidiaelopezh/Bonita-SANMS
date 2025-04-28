@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "EncuesSatisResp",
   "name" : "EncuesSatisResp",
-  "lastUpdate" : 1745619135948,
+  "lastUpdate" : 1745880491486,
   "rows" : [
     [
       {
@@ -249,7 +249,7 @@
                   },
                   "value" : {
                     "type" : "variable",
-                    "value" : "data[formInput.id].envio"
+                    "value" : "formInput.envioaux"
                   }
                 },
                 "reference" : "3ca9521f-17c9-4134-b0ae-d72785dc6b98",
@@ -273,7 +273,7 @@
                   },
                   "hidden" : {
                     "type" : "expression",
-                    "value" : "!data[formInput.id].envio"
+                    "value" : "!formInput.envioaux"
                   },
                   "required" : {
                     "type" : "constant",
@@ -352,7 +352,7 @@
                   },
                   "hidden" : {
                     "type" : "expression",
-                    "value" : "!data[formInput.id].envio"
+                    "value" : "!formInput.envioaux"
                   },
                   "required" : {
                     "type" : "constant",
@@ -412,7 +412,7 @@
                   },
                   "hidden" : {
                     "type" : "expression",
-                    "value" : "data[formInput.id].envio !== false || !data[formInput.id].cliente"
+                    "value" : "formInput.envioaux !== false || !data[formInput.id].cliente"
                   },
                   "required" : {
                     "type" : "constant",
@@ -695,21 +695,23 @@
         "  return {\r",
         "    dataInput: $data.data.map((it, index) => ({\r",
         "      // campos fijos para conservar persistencia\r",
-        "      proyecto: it.proyecto ? it.proyecto : \"-\",\r",
-        "      cliente: it.cliente ? it.cliente : \"-\",\r",
         "      persistenceId: it.persistenceId,\r",
         "      persistenceVersion: it.persistenceVersion,\r",
+        "      proyecto: it.proyecto ? it.proyecto : \"-\",\r",
+        "      cliente: it.cliente ? it.cliente : \"-\",\r",
+        "      envio: it.envio !== undefined ? it.envio : false, \r",
+        "      \r",
         "\r",
         "      // campos editables\r",
-        "      envio: it.envio !== undefined ? it.envio : false,\r",
-        "      motivo: it.motivo ? it.motivo : \"-\",\r",
         "      calific: (it.calific !== null && it.calific !== undefined) ? it.calific : 0,\r",
+        "      motivo: it.motivo ? it.motivo : \" \",\r",
         "      evidencia: it.evidencia ? it.evidencia : \"\",\r",
         "    })),\r",
         "\r",
         "    // asignar doc solo si hay un índice válido y el doc está cargado\r",
         "    doc: $data.formInput.doc || null,\r",
-        "    id: $data.formInput.id\r",
+        "    id: $data.formInput.id,\r",
+        "    envioaux: $data.formInput.envioaux\r",
         "  };\r",
         "}\r"
       ],
@@ -732,13 +734,16 @@
     "proyectoSelectOptions" : {
       "type" : "expression",
       "value" : [
-        "\r",
         "return $data.data\r",
         "  .map(function(p, i) {\r",
         "    return {\r",
         "      label: p.proyecto + \" - \" + p.cliente,\r",
-        "      value: i\r",
+        "      value: i, // el índice ORIGINAL\r",
+        "      envio: p.envio\r",
         "    };\r",
+        "  })\r",
+        "  .filter(function(p) {\r",
+        "    return p.envio === false;\r",
         "  });\r"
       ],
       "exposed" : false
@@ -755,15 +760,9 @@
       "value" : [
         "{\r",
         "  \"doc\" : null,\r",
-        "  \"id\" : \"\"\r",
+        "  \"id\" : \"\",\r",
+        "  \"envioaux\": false\r",
         "}"
-      ],
-      "exposed" : false
-    },
-    "inicial" : {
-      "type" : "businessdata",
-      "value" : [
-        "{\"displayValue\":\"find [com.sanms.bonitasanms.model.EncuestaProjects]\",\"businessObjectName\":\"EncuestaProjects\",\"query\":{\"name\":\"find\",\"displayName\":\"find\"},\"id\":\"com.sanms.bonitasanms.model.EncuestaProjects\",\"filters\":[],\"pagination\":{\"p\":\"0\",\"c\":\"10\"}}"
       ],
       "exposed" : false
     }

@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "EncuestaSatisfFinal",
   "name" : "EncuestaSatisfFinal",
-  "lastUpdate" : 1745527714595,
+  "lastUpdate" : 1745881456312,
   "rows" : [
     [
       {
@@ -147,6 +147,42 @@
                   "type" : "constant",
                   "value" : false
                 },
+                "text" : {
+                  "type" : "interpolation",
+                  "value" : "Encuestas Recibidas:"
+                },
+                "level" : {
+                  "type" : "constant",
+                  "value" : "Level 3"
+                },
+                "alignment" : {
+                  "type" : "constant",
+                  "value" : "left"
+                }
+              },
+              "reference" : "fb892769-ead4-48e4-8e46-8511a4238cb6",
+              "hasValidationError" : false,
+              "id" : "pbTitle"
+            }
+          ],
+          [
+            {
+              "type" : "component",
+              "dimension" : {
+                "xs" : 12,
+                "sm" : 12,
+                "md" : 12,
+                "lg" : 12
+              },
+              "propertyValues" : {
+                "cssClasses" : {
+                  "type" : "constant",
+                  "value" : ""
+                },
+                "hidden" : {
+                  "type" : "constant",
+                  "value" : false
+                },
                 "allowHTML" : {
                   "type" : "constant",
                   "value" : true
@@ -203,7 +239,6 @@
               "dimension" : {
                 "xs" : 12,
                 "sm" : 12,
-                "md" : 12,
                 "lg" : 12
               },
               "propertyValues" : {
@@ -225,12 +260,114 @@
                 },
                 "alignment" : {
                   "type" : "constant",
-                  "value" : "left"
+                  "value" : "right"
                 }
               },
               "reference" : "28f67cf9-5a3d-4301-a3e0-9a94dd5ddfb9",
               "hasValidationError" : false,
               "id" : "pbTitle"
+            }
+          ],
+          [
+            {
+              "type" : "component",
+              "dimension" : {
+                "xs" : 12,
+                "sm" : 12,
+                "md" : 12,
+                "lg" : 12
+              },
+              "propertyValues" : {
+                "cssClasses" : {
+                  "type" : "constant",
+                  "value" : ""
+                },
+                "hidden" : {
+                  "type" : "constant",
+                  "value" : false
+                },
+                "text" : {
+                  "type" : "interpolation",
+                  "value" : "Encuestas Sin Respuesta:"
+                },
+                "level" : {
+                  "type" : "constant",
+                  "value" : "Level 3"
+                },
+                "alignment" : {
+                  "type" : "constant",
+                  "value" : "left"
+                }
+              },
+              "reference" : "1ced0a12-9f83-47e5-a5a0-8facb029c821",
+              "hasValidationError" : false,
+              "id" : "pbTitle"
+            }
+          ],
+          [
+            {
+              "type" : "component",
+              "dimension" : {
+                "xs" : 12,
+                "sm" : 12,
+                "md" : 12,
+                "lg" : 12
+              },
+              "propertyValues" : {
+                "cssClasses" : {
+                  "type" : "constant",
+                  "value" : ""
+                },
+                "hidden" : {
+                  "type" : "constant",
+                  "value" : false
+                },
+                "allowHTML" : {
+                  "type" : "constant",
+                  "value" : true
+                },
+                "headers" : {
+                  "type" : "constant",
+                  "value" : [
+                    "Proyecto",
+                    "Cliente",
+                    "Envio",
+                    "Motivo"
+                  ]
+                },
+                "content" : {
+                  "type" : "expression",
+                  "value" : "dataSinEnvio"
+                },
+                "columnsKey" : {
+                  "type" : "constant",
+                  "value" : [
+                    "proyecto",
+                    "cliente",
+                    "envio",
+                    "motivo"
+                  ]
+                },
+                "selectedRow" : {
+                  "type" : "variable",
+                  "value" : ""
+                },
+                "striped" : {
+                  "type" : "constant",
+                  "value" : true
+                },
+                "condensed" : {
+                  "type" : "constant",
+                  "value" : false
+                },
+                "bordered" : {
+                  "type" : "constant",
+                  "value" : true
+                }
+              },
+              "reference" : "2ae499f1-36be-42d4-ae7c-f86e4dbbf042",
+              "hasValidationError" : false,
+              "id" : "pbTable"
             }
           ]
         ]
@@ -511,18 +648,21 @@
     "dataFormateada" : {
       "type" : "expression",
       "value" : [
-        "return $data.data.map(function(item) {\r",
-        "  return {\r",
-        "    proyecto: item.proyecto || \"-\",\r",
-        "    cliente: item.cliente || \"-\",\r",
-        "    envio: item.envio ? \"Sí\" : \"No\",\r",
-        "    calific: item.calific != null ? item.calific : \"-\",\r",
-        "    motivo: item.motivo || \"Sin motivo\",\r",
-        "    evidencia: item.evidencia\r",
-        "      ? \"<a href='\" + item.evidencia + \"' target='_blank'>Ver documento</a>\"\r",
-        "      : \"Sin dato\"\r",
-        "  };\r",
-        "});\r"
+        "return $data.data\r",
+        "  .filter(function(item) {\r",
+        "    return item.envio === true; // <-- Solo los enviados\r",
+        "  })\r",
+        "  .map(function(item) {\r",
+        "    return {\r",
+        "      proyecto: item.proyecto || \"-\",\r",
+        "      cliente: item.cliente || \"-\",\r",
+        "      envio: \"Sí\",  // <-- siempre \"Sí\" porque ya filtramos\r",
+        "      calific: item.calific != null ? item.calific : \"-\",\r",
+        "      evidencia: item.evidencia\r",
+        "        ? \"<a href='\" + item.evidencia + \"' target='_blank'>Ver Documento</a>\"\r",
+        "        : \"Sin dato\"\r",
+        "    };\r",
+        "  });\r"
       ],
       "exposed" : false
     },
@@ -536,6 +676,24 @@
         "    return \"Sin evidencia\";\r",
         "  }\r",
         "};\r"
+      ],
+      "exposed" : false
+    },
+    "dataSinEnvio" : {
+      "type" : "expression",
+      "value" : [
+        "return $data.data\r",
+        "  .filter(function(item) {\r",
+        "    return item.envio === false; // <-- Filtrar solo los de envio falso\r",
+        "  })\r",
+        "  .map(function(item) {\r",
+        "    return {\r",
+        "      proyecto: item.proyecto || \"-\",\r",
+        "      cliente: item.cliente || \"-\",\r",
+        "      envio: \"No\",  // <-- ya sabemos que es falso, no necesitamos condicionar\r",
+        "      motivo: item.motivo || \"Sin motivo\"\r",
+        "    };\r",
+        "  });\r"
       ],
       "exposed" : false
     }
