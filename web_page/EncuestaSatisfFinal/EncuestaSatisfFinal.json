@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "EncuestaSatisfFinal",
   "name" : "EncuestaSatisfFinal",
-  "lastUpdate" : 1745943586788,
+  "lastUpdate" : 1748634569935,
   "rows" : [
     [
       {
@@ -44,7 +44,7 @@
                 },
                 "level" : {
                   "type" : "constant",
-                  "value" : "Level 1"
+                  "value" : "Level 2"
                 },
                 "cssClasses" : {
                   "type" : "constant",
@@ -52,7 +52,7 @@
                 },
                 "text" : {
                   "type" : "interpolation",
-                  "value" : "{{ task.displayName }}"
+                  "value" : "<b>{{ task.displayName }}"
                 },
                 "alignment" : {
                   "type" : "constant",
@@ -192,7 +192,7 @@
                   "value" : [
                     "Proyecto",
                     "Cliente",
-                    "Envio",
+                    "Envió",
                     "Calificación",
                     "Evidencia"
                   ]
@@ -633,8 +633,9 @@
       "type" : "expression",
       "value" : [
         "const valores = $data.data\r",
-        "  .map(item => parseFloat(item.calific))\r",
-        "  .filter(val => val > 0);\r",
+        "  .filter(item => item.envio === true)                  // Solo los enviados\r",
+        "  .map(item => parseFloat(item.calific))                // Convertimos a número\r",
+        "  .filter(val => !isNaN(val));                          // Excluimos valores no numéricos\r",
         "\r",
         "if (valores.length === 0) {\r",
         "  return 0;\r",

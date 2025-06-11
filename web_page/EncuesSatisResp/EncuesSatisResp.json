@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "EncuesSatisResp",
   "name" : "EncuesSatisResp",
-  "lastUpdate" : 1746202615651,
+  "lastUpdate" : 1748534130855,
   "rows" : [
     [
       {
@@ -376,7 +376,7 @@
                   },
                   "placeholder" : {
                     "type" : "interpolation",
-                    "value" : ".msg"
+                    "value" : "Subir archivo"
                   },
                   "url" : {
                     "type" : "constant",
@@ -452,7 +452,7 @@
                   },
                   "value" : {
                     "type" : "variable",
-                    "value" : "data[formInput.id].motivo"
+                    "value" : "formInput.motivoaux"
                   },
                   "type" : {
                     "type" : "constant",
@@ -690,28 +690,28 @@
       "type" : "expression",
       "value" : [
         "if ($data.data) {\r",
-        "  const selectedIndex = $data.formInput.selectedIndex;\r",
+        "  const envioaux = $data.formInput.envioaux === true;\r",
         "\r",
         "  return {\r",
-        "    dataInput: $data.data.map((it, index) => ({\r",
+        "    dataInput: $data.data.map((it) => ({\r",
         "      // campos fijos para conservar persistencia\r",
         "      persistenceId: it.persistenceId,\r",
         "      persistenceVersion: it.persistenceVersion,\r",
-        "      proyecto: it.proyecto ? it.proyecto : \"-\",\r",
-        "      cliente: it.cliente ? it.cliente : \"-\",\r",
-        "      envio: it.envio !== undefined ? it.envio : false, \r",
-        "      \r",
+        "      proyecto: it.proyecto || \"-\",\r",
+        "      cliente: it.cliente || \"-\",\r",
+        "      envio: it.envio !== undefined ? it.envio : false,\r",
         "\r",
-        "      // campos editables\r",
+        "      // lógica: limpiar calificación si envioaux es falso\r",
         "      calific: (it.calific !== null && it.calific !== undefined) ? it.calific : 0,\r",
-        "      motivo: it.motivo ? it.motivo : \" \",\r",
-        "      evidencia: it.evidencia ? it.evidencia : \"\",\r",
+        "      evidencia: it.evidencia || \"\",\r",
+        "      motivo: it.motivo || \"\"\r",
         "    })),\r",
         "\r",
-        "    // asignar doc solo si hay un índice válido y el doc está cargado\r",
-        "    doc: $data.formInput.doc || null,\r",
+        "    // auxiliares según envío\r",
+        "    doc: envioaux ? ($data.formInput.doc || null) : null,\r",
         "    id: $data.formInput.id,\r",
-        "    envioaux: $data.formInput.envioaux\r",
+        "    envioaux: envioaux,\r",
+        "    motivoaux: envioaux ? \"\" : ($data.formInput.motivoaux || \"\")\r",
         "  };\r",
         "}\r"
       ],
@@ -738,12 +738,13 @@
         "  .map(function(p, i) {\r",
         "    return {\r",
         "      label: p.proyecto + \" - \" + p.cliente,\r",
-        "      value: i, // el índice ORIGINAL\r",
-        "      envio: p.envio\r",
+        "      value: i,\r",
+        "      envio: p.envio,\r",
+        "      motivo: p.motivo\r",
         "    };\r",
         "  })\r",
         "  .filter(function(p) {\r",
-        "    return p.envio === false;\r",
+        "    return p.envio === false && (!p.motivo || p.motivo.trim() === \"\");\r",
         "  });\r"
       ],
       "exposed" : false
@@ -761,7 +762,8 @@
         "{\r",
         "  \"doc\" : null,\r",
         "  \"id\" : \"\",\r",
-        "  \"envioaux\": false\r",
+        "  \"envioaux\": false,\r",
+        "  \"motivoaux\": \"\"\r",
         "}"
       ],
       "exposed" : false
