@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "GarantiaIngresarInformacion",
   "name" : "GarantiaIngresarInformacion",
-  "lastUpdate" : 1751043503112,
+  "lastUpdate" : 1751389141571,
   "rows" : [
     [
       {
@@ -1187,8 +1187,8 @@
                                 "value" : "URL"
                               },
                               "targetUrl" : {
-                                "type" : "constant",
-                                "value" : "http://"
+                                "type" : "expression",
+                                "value" : "plantillaGarantia.value"
                               },
                               "pageToken" : {
                                 "type" : "constant"
@@ -1207,7 +1207,7 @@
                               },
                               "target" : {
                                 "type" : "constant",
-                                "value" : "_self"
+                                "value" : "_blank"
                               },
                               "appToken" : {
                                 "type" : "constant"
@@ -1316,8 +1316,8 @@
                                 "value" : "URL"
                               },
                               "targetUrl" : {
-                                "type" : "constant",
-                                "value" : "http://"
+                                "type" : "expression",
+                                "value" : "plantillaMantenimiento.value"
                               },
                               "pageToken" : {
                                 "type" : "constant"
@@ -1336,7 +1336,7 @@
                               },
                               "target" : {
                                 "type" : "constant",
-                                "value" : "_self"
+                                "value" : "_blank"
                               },
                               "appToken" : {
                                 "type" : "constant"
@@ -1445,8 +1445,8 @@
                                 "value" : "URL"
                               },
                               "targetUrl" : {
-                                "type" : "constant",
-                                "value" : "http://"
+                                "type" : "expression",
+                                "value" : "plantillaSoporte.value"
                               },
                               "pageToken" : {
                                 "type" : "constant"
@@ -1465,7 +1465,7 @@
                               },
                               "target" : {
                                 "type" : "constant",
-                                "value" : "_self"
+                                "value" : "_blank"
                               },
                               "appToken" : {
                                 "type" : "constant"
@@ -1562,58 +1562,6 @@
               {
                 "type" : "component",
                 "dimension" : {
-                  "xs" : 12,
-                  "sm" : 12,
-                  "md" : 12,
-                  "lg" : 12
-                },
-                "propertyValues" : {
-                  "cssClasses" : {
-                    "type" : "constant",
-                    "value" : ""
-                  },
-                  "hidden" : {
-                    "type" : "constant",
-                    "value" : false
-                  },
-                  "labelHidden" : {
-                    "type" : "constant",
-                    "value" : true
-                  },
-                  "label" : {
-                    "type" : "interpolation",
-                    "value" : "Default label"
-                  },
-                  "labelPosition" : {
-                    "type" : "constant",
-                    "value" : "top"
-                  },
-                  "labelWidth" : {
-                    "type" : "constant",
-                    "value" : 4
-                  },
-                  "allowHTML" : {
-                    "type" : "constant",
-                    "value" : true
-                  },
-                  "text" : {
-                    "type" : "interpolation",
-                    "value" : "{{tieneAdenda}}"
-                  },
-                  "alignment" : {
-                    "type" : "constant",
-                    "value" : "left"
-                  }
-                },
-                "reference" : "c9711e77-40b0-476a-b002-86e53305fde5",
-                "hasValidationError" : false,
-                "id" : "pbText"
-              }
-            ],
-            [
-              {
-                "type" : "component",
-                "dimension" : {
                   "md" : 12,
                   "sm" : 12,
                   "xs" : 12,
@@ -1637,7 +1585,7 @@
                   },
                   "label" : {
                     "type" : "interpolation",
-                    "value" : "Submit"
+                    "value" : "Enviar"
                   },
                   "dataToSend" : {
                     "type" : "expression",
@@ -1679,6 +1627,29 @@
                   "dimension" : {
                     "type" : "constant",
                     "value" : 12
+                  },
+                  "assign" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "url" : {
+                    "type" : "interpolation"
+                  },
+                  "responseStatusCode" : {
+                    "type" : "variable",
+                    "value" : ""
+                  },
+                  "dataFromSuccess" : {
+                    "type" : "variable",
+                    "value" : ""
+                  },
+                  "closeOnSuccess" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "modalId" : {
+                    "type" : "constant",
+                    "value" : ""
                   }
                 },
                 "reference" : "f1cdd9a4-f1e8-4627-bb39-a7f025059ab7",
@@ -1838,6 +1809,71 @@
       "value" : [
         "{}"
       ],
+      "exposed" : false
+    },
+    "processMetaData" : {
+      "type" : "url",
+      "value" : [
+        "../{{context.processMetadata_ref.link}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "plantillaGarantia" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/processParameter/{{processDefinitionId.processDefinitionId}}/formatoGarantia"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
+      "exposed" : false
+    },
+    "idProceso" : {
+      "type" : "expression",
+      "value" : [
+        "return data.processMetaData.processInstanceId;"
+      ],
+      "exposed" : false
+    },
+    "nombrePlantilla" : {
+      "type" : "constant",
+      "value" : [
+        "formatoGarantia"
+      ],
+      "exposed" : false
+    },
+    "id" : {
+      "type" : "expression",
+      "value" : [
+        "return data.processMetaData.processInstanceId;"
+      ],
+      "exposed" : false
+    },
+    "processDefinitionId" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/case/{{processMetaData.processInstanceId}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "plantillaMantenimiento" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/processParameter/{{processDefinitionId.processDefinitionId}}/formatoMantenimiento"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "plantillaSoporte" : {
+      "type" : "url",
+      "value" : [
+        "../API/bpm/processParameter/{{processDefinitionId.processDefinitionId}}/formatoSoporte"
+      ],
+      "advancedOptions" : { },
       "exposed" : false
     }
   },

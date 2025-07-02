@@ -2,7 +2,7 @@
   "modelVersion" : "2.2",
   "id" : "GarantiaReporte",
   "name" : "GarantiaReporte",
-  "lastUpdate" : 1750971706007,
+  "lastUpdate" : 1751485786359,
   "rows" : [
     [
       {
@@ -213,8 +213,20 @@
                     "Nro de Contrato",
                     "Cliente",
                     "Fecha Inicio",
-                    "Fecha Fin"
+                    "Fecha Fin",
+                    "Tipo Garantía"
                   ]
+                },
+                "type" : {
+                  "type" : "constant",
+                  "value" : "Variable"
+                },
+                "apiUrl" : {
+                  "type" : "constant",
+                  "value" : "../API/"
+                },
+                "params" : {
+                  "type" : "constant"
                 },
                 "content" : {
                   "type" : "expression",
@@ -226,12 +238,23 @@
                     "nroContrato",
                     "nombreCliente",
                     "fechaInicio",
-                    "fechaFin"
+                    "fechaFin",
+                    "tipoGarantia"
                   ]
+                },
+                "sortColumns" : {
+                  "type" : "constant"
                 },
                 "selectedRow" : {
                   "type" : "variable",
                   "value" : ""
+                },
+                "pageSize" : {
+                  "type" : "constant",
+                  "value" : 10
+                },
+                "filter" : {
+                  "type" : "constant"
                 },
                 "striped" : {
                   "type" : "constant",
@@ -243,12 +266,12 @@
                 },
                 "bordered" : {
                   "type" : "constant",
-                  "value" : false
+                  "value" : true
                 }
               },
-              "reference" : "9d4ec4ca-4f2d-438e-a6da-a3e416717a8a",
+              "reference" : "073803e2-7ca9-4a1d-b8a9-d897305b6b38",
               "hasValidationError" : false,
-              "id" : "pbTable"
+              "id" : "pbDataTable"
             }
           ]
         ]
@@ -343,6 +366,29 @@
                   "dimension" : {
                     "type" : "constant",
                     "value" : 12
+                  },
+                  "assign" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "url" : {
+                    "type" : "interpolation"
+                  },
+                  "responseStatusCode" : {
+                    "type" : "variable",
+                    "value" : ""
+                  },
+                  "dataFromSuccess" : {
+                    "type" : "variable",
+                    "value" : ""
+                  },
+                  "closeOnSuccess" : {
+                    "type" : "constant",
+                    "value" : false
+                  },
+                  "modalId" : {
+                    "type" : "constant",
+                    "value" : ""
                   }
                 },
                 "reference" : "7082efd5-93dd-4b26-b5ec-b32761a443a6",
@@ -479,25 +525,45 @@
       ],
       "exposed" : false
     },
-    "data" : {
-      "type" : "businessdata",
-      "value" : [
-        "{\"displayValue\":\"find [com.sanms.bonitasanms.model.GarantiaRequest]\",\"businessObjectName\":\"GarantiaRequest\",\"query\":{\"name\":\"find\",\"displayName\":\"find\"},\"id\":\"com.sanms.bonitasanms.model.GarantiaRequest\",\"filters\":[],\"pagination\":{\"p\":\"0\",\"c\":\"10\"}}"
-      ],
-      "exposed" : false
-    },
     "dataFormateada" : {
       "type" : "expression",
       "value" : [
-        "return $data.data\r",
+        "const hoy = new Date();\r",
+        "\r",
+        "const prioridadTipoGarantia = {\r",
+        "  \"Garantía\": 1,\r",
+        "  \"Mantenimiento\": 2,\r",
+        "  \"Soporte\": 3\r",
+        "};\r",
+        "\r",
+        "return $data.informacionSelect\r",
         "  .filter(d => d.nroContrato) // Filtra si nroContrato existe\r",
         "  .map(d => ({\r",
         "    nroContrato: d.nroContrato,\r",
         "    nombreCliente: d.nombreCliente,\r",
         "    fechaInicio: new Date(d.fechaInicio).toLocaleDateString(\"es-ES\"),\r",
-        "    fechaFin: new Date(d.fechaFin).toLocaleDateString(\"es-ES\")\r",
+        "    fechaFin: new Date(d.fechaFin).toLocaleDateString(\"es-ES\"),\r",
+        "    tipoGarantia: d.tipoGarantia,\r",
+        "    _fechaFinDate: new Date(d.fechaFin) // campo auxiliar para ordenar\r",
         "  }))\r",
-        "  .sort((a, b) => new Date(a.fechaFin) - new Date(b.fechaFin));\r"
+        "  .sort((a, b) => {\r",
+        "    const prioridadA = prioridadTipoGarantia[a.tipoGarantia] || 999;\r",
+        "    const prioridadB = prioridadTipoGarantia[b.tipoGarantia] || 999;\r",
+        "\r",
+        "    if (prioridadA !== prioridadB) {\r",
+        "      return prioridadA - prioridadB;\r",
+        "    }\r",
+        "\r",
+        "    // Mismo tipoGarantia → ordena por cercanía de fechaFin a hoy\r",
+        "    const diffA = Math.abs(a._fechaFinDate - hoy);\r",
+        "    const diffB = Math.abs(b._fechaFinDate - hoy);\r",
+        "    return diffA - diffB;\r",
+        "  })\r",
+        "  .map(d => {\r",
+        "    // Elimina el campo auxiliar antes de retornar\r",
+        "    const { _fechaFinDate, ...resto } = d;\r",
+        "    return resto;\r",
+        "  });\r"
       ],
       "exposed" : false
     },
@@ -508,6 +574,26 @@
         "  \"fechaEnvio\" : \"\"\r",
         "}"
       ],
+      "exposed" : false
+    },
+    "processMetaData" : {
+      "type" : "url",
+      "value" : [
+        "../{{context.processMetadata_ref.link}}"
+      ],
+      "advancedOptions" : { },
+      "exposed" : false
+    },
+    "informacionSelect" : {
+      "type" : "url",
+      "value" : [
+        "../API/bdm/businessData/com.sanms.bonitasanms.model.GarantiaRequest?p=0&q=find&c=10000"
+      ],
+      "advancedOptions" : {
+        "headers" : "",
+        "statusCode" : "",
+        "failedResponseValue" : ""
+      },
       "exposed" : false
     }
   },
