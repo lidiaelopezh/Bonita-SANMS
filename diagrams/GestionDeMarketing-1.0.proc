@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:actormapping="http://www.bonitasoft.org/ns/actormapping/6.0" xmlns:configuration="http://www.bonitasoft.org/ns/studio/configuration" xmlns:connectorconfiguration="http://wwww.bonitasoft.org/model/connector/configuration" xmlns:decision="http://www.bonitasoft.org/ns/studio/process/decision" xmlns:definition="http://www.bonitasoft.org/ns/connector/definition/6.1" xmlns:expression="http://www.bonitasoft.org/ns/studio/expression" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:parameter="http://www.bonitasoft.org/ns/studio/parameter" xmlns:process="http://www.bonitasoft.org/ns/studio/process" xsi:schemaLocation="http://www.bonitasoft.org/ns/studio/process/decision http://www.bonitasoft.org/ns/studio/process#//decision">
   <process:MainProcess xmi:id="_hmHnMI4TEe6TifhlKGETCQ" name="GestionDeMarketing" author="eortega" bonitaVersion="7.14.0" bonitaModelVersion="7.12.0-004">
-    <elements xmi:type="process:Pool" xmi:id="_hmHnMY4TEe6TifhlKGETCQ" documentation="Solicitud a Marketing para elaborar material gráfico. " name="Pieza Grafica" displayName="MK-001 - Pieza Gráfica">
+    <elements xmi:type="process:Pool" xmi:id="_hmHnMY4TEe6TifhlKGETCQ" documentation="Solicitud a Marketing para elaborar material gráfico. " name="Pieza Grafica" version="2.0" displayName="MK-001 - Pieza Gráfica">
       <elements xmi:type="process:Lane" xmi:id="_hmHnMo4TEe6TifhlKGETCQ" name="Gerente de Area Solicitante" actor="_xpYPcI4TEe6TifhlKGETCQ">
         <elements xmi:type="process:StartEvent" xmi:id="_hmHnM44TEe6TifhlKGETCQ" name="Inicio1" outgoing="_hmHnSI4TEe6TifhlKGETCQ">
           <dynamicLabel xmi:type="expression:Expression" xmi:id="_hmHnNI4TEe6TifhlKGETCQ" name="" content="" returnTypeFixed="true"/>
@@ -175,9 +175,11 @@
               </parameters>
             </configuration>
             <outputs xmi:type="expression:Operation" xmi:id="_OQDKa6TQEe6aV_67GHFwFg">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_OQDKbKTQEe6aV_67GHFwFg"/>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_OQDKbaTQEe6aV_67GHFwFg" name="document_id" content="document_id" type="CONNECTOR_OUTPUT_TYPE">
-                <referencedElements xmi:type="definition:Output" xmi:id="_OQDKbqTQEe6aV_67GHFwFg" name="document_id" type="java.lang.String"/>
+              <leftOperand xmi:type="expression:Expression" xmi:id="_OQDKbKTQEe6aV_67GHFwFg" name="docSolicitudUpload" content="docSolicitudUpload" type="TYPE_VARIABLE">
+                <referencedElements xmi:type="process:Data" xmi:id="_yPO4gHheEfCYb7LRkX4aSg" name="docSolicitudUpload" dataType="_hmHnYY4TEe6TifhlKGETCQ"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_OQDKbaTQEe6aV_67GHFwFg" name="docid()" content="document_id.split(&quot;;&quot;)[0]" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="definition:Output" xmi:id="_yPO4gXheEfCYb7LRkX4aSg" name="document_id" type="java.lang.String"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_OQDKb6TQEe6aV_67GHFwFg" type="ASSIGNMENT"/>
             </outputs>
@@ -204,6 +206,160 @@
                 <referencedElements xmi:type="definition:Output" xmi:id="_DXbvHaTdEe6aV_67GHFwFg" name="result" type="java.lang.Object"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_DXbvHqTdEe6aV_67GHFwFg" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="__YJ2kHheEfCYb7LRkX4aSg" name="Compratir Documento" definitionId="rest-post" event="ON_FINISH" ignoreErrors="true" definitionVersion="1.3.0">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="__YJ2kXheEfCYb7LRkX4aSg" definitionId="rest-post" version="1.3.0" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2knheEfCYb7LRkX4aSg" key="url">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2k3heEfCYb7LRkX4aSg" name="url()" content="parametrosGlobales.alfrescoURL + 'alfresco/api/-default-/public/alfresco/versions/1/shared-links'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="__YJ2lHheEfCYb7LRkX4aSg" name="parametrosGlobales" dataType="_hmHnYo4TEe6TifhlKGETCQ" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2lXheEfCYb7LRkX4aSg" key="contentType">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2lnheEfCYb7LRkX4aSg" name="application/json" content="application/json" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2l3heEfCYb7LRkX4aSg" key="charset">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2mHheEfCYb7LRkX4aSg" name="UTF-8" content="UTF-8" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2mXheEfCYb7LRkX4aSg" key="urlCookies">
+                <expression xmi:type="expression:TableExpression" xmi:id="__YJ2mnheEfCYb7LRkX4aSg"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2m3heEfCYb7LRkX4aSg" key="urlHeaders">
+                <expression xmi:type="expression:TableExpression" xmi:id="__YJ2nHheEfCYb7LRkX4aSg">
+                  <expressions xmi:type="expression:ListExpression" xmi:id="__YJ2nXheEfCYb7LRkX4aSg">
+                    <expressions xmi:type="expression:Expression" xmi:id="__YJ2nnheEfCYb7LRkX4aSg" name="newScript()" content="'Authorization'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT"/>
+                    <expressions xmi:type="expression:Expression" xmi:id="__YJ2n3heEfCYb7LRkX4aSg" name="newScript()" content="def user = parametrosGlobales.alfrescoUser&#xD;&#xA;def pass = parametrosGlobales.alfrescoPass&#xD;&#xA;&#xD;&#xA;def cred = user+&quot;:&quot;+pass&#xD;&#xA;&#xD;&#xA;return &quot;Basic &quot;+cred.bytes.encodeBase64().toString()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                      <referencedElements xmi:type="process:JavaObjectData" xmi:id="__YJ2oHheEfCYb7LRkX4aSg" name="parametrosGlobales" dataType="_hmHnYo4TEe6TifhlKGETCQ" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                    </expressions>
+                  </expressions>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2oXheEfCYb7LRkX4aSg" key="body">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2onheEfCYb7LRkX4aSg" name="&lt;pattern-expression>" content="{&#xD;&#xA;&#x9;&quot;nodeId&quot;: &quot;${docSolicitudUpload}&quot;&#xD;&#xA;}" type="TYPE_PATTERN" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="__YJ2o3heEfCYb7LRkX4aSg" name="docSolicitudUpload" content="docSolicitudUpload" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                    <referencedElements xmi:type="expression:Expression" xmi:id="__YJ2pHheEfCYb7LRkX4aSg" name="docSolicitudUpload" content="docSolicitudUpload" type="TYPE_VARIABLE">
+                      <referencedElements xmi:type="process:Data" xmi:id="__YJ2pXheEfCYb7LRkX4aSg" name="docSolicitudUpload" dataType="_hmHnYY4TEe6TifhlKGETCQ"/>
+                    </referencedElements>
+                  </referencedElements>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2pnheEfCYb7LRkX4aSg" key="do_not_follow_redirect">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2p3heEfCYb7LRkX4aSg" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2qHheEfCYb7LRkX4aSg" key="ignore_body">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2qXheEfCYb7LRkX4aSg" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2qnheEfCYb7LRkX4aSg" key="TLS">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2q3heEfCYb7LRkX4aSg" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2rHheEfCYb7LRkX4aSg" key="hostname_verifier">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2rXheEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2rnheEfCYb7LRkX4aSg" key="trust_store_file">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2r3heEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2sHheEfCYb7LRkX4aSg" key="trust_store_password">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2sXheEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2snheEfCYb7LRkX4aSg" key="key_store_file">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2s3heEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2tHheEfCYb7LRkX4aSg" key="key_store_password">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2tXheEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2tnheEfCYb7LRkX4aSg" key="auth_type">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2t3heEfCYb7LRkX4aSg" name="NONE" content="NONE" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2uHheEfCYb7LRkX4aSg" key="auth_username">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2uXheEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2unheEfCYb7LRkX4aSg" key="auth_password">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2u3heEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2vHheEfCYb7LRkX4aSg" key="auth_host">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2vXheEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2vnheEfCYb7LRkX4aSg" key="auth_port">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2v3heEfCYb7LRkX4aSg" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2wHheEfCYb7LRkX4aSg" key="auth_realm">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2wXheEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2wnheEfCYb7LRkX4aSg" key="auth_preemptive">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2w3heEfCYb7LRkX4aSg" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2xHheEfCYb7LRkX4aSg" key="proxy_protocol">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2xXheEfCYb7LRkX4aSg" name="HTTP" content="HTTP" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2xnheEfCYb7LRkX4aSg" key="proxy_host">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2x3heEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2yHheEfCYb7LRkX4aSg" key="proxy_port">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2yXheEfCYb7LRkX4aSg" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2ynheEfCYb7LRkX4aSg" key="proxy_username">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2y3heEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2zHheEfCYb7LRkX4aSg" key="proxy_password">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2zXheEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ2znheEfCYb7LRkX4aSg" key="socket_timeout_ms">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ2z3heEfCYb7LRkX4aSg" name="60000" content="60000" returnType="java.lang.Integer" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ20HheEfCYb7LRkX4aSg" key="connection_timeout_ms">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ20XheEfCYb7LRkX4aSg" name="60000" content="60000" returnType="java.lang.Integer" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="__YJ20nheEfCYb7LRkX4aSg" key="trust_strategy">
+                <expression xmi:type="expression:Expression" xmi:id="__YJ203heEfCYb7LRkX4aSg" name="DEFAULT" content="DEFAULT" returnTypeFixed="true"/>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="__YJ21HheEfCYb7LRkX4aSg">
+              <leftOperand xmi:type="expression:Expression" xmi:id="__YJ21XheEfCYb7LRkX4aSg" name="docSolicitudShared" content="docSolicitudShared" type="TYPE_VARIABLE">
+                <referencedElements xmi:type="process:Data" xmi:id="_G5Uh8HhfEfCYb7LRkX4aSg" name="docSolicitudShared" dataType="_hmHnYY4TEe6TifhlKGETCQ"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="__YJ21nheEfCYb7LRkX4aSg" name="newScript()" content="parametrosGlobales.alfrescoURL + &quot;share/s/&quot;+bodyAsObject.entry.id" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="definition:Output" xmi:id="_G5Uh8XhfEfCYb7LRkX4aSg" name="bodyAsObject" type="java.lang.Object"/>
+                <referencedElements xmi:type="process:JavaObjectData" xmi:id="_G5Uh8nhfEfCYb7LRkX4aSg" name="parametrosGlobales" dataType="_hmHnYo4TEe6TifhlKGETCQ" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="__YJ22HheEfCYb7LRkX4aSg" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_dFaJoHhfEfCYb7LRkX4aSg" name="Agregar Documento" definitionId="scripting-groovy-script" event="ON_FINISH" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_dFaJoXhfEfCYb7LRkX4aSg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dFaJonhfEfCYb7LRkX4aSg" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_dFaJo3hfEfCYb7LRkX4aSg" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dFaJpHhfEfCYb7LRkX4aSg" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_dFaJpXhfEfCYb7LRkX4aSg" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_dFaJpnhfEfCYb7LRkX4aSg" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_dFaJp3hfEfCYb7LRkX4aSg" name="newScript()" content="return &quot; &quot;&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true"/>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_14unYHhhEfCYb7LRkX4aSg">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_14unYXhhEfCYb7LRkX4aSg" name="docSolicitudFecha" content="docSolicitudFecha" type="TYPE_VARIABLE">
+                <referencedElements xmi:type="process:Data" xmi:id="_14unYnhhEfCYb7LRkX4aSg" name="docSolicitudFecha" dataType="_hmHnYY4TEe6TifhlKGETCQ"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_14unY3hhEfCYb7LRkX4aSg" name="newScript()" content="def author = apiAccessor.getIdentityAPI().getUser(solicitud_a_Marketing.author)&#xD;&#xA;def date = solicitud_a_Marketing.creationDate.format(&quot;dd/MM/yyyy 'a las' hh:mm:ss a&quot;)&#xD;&#xA;return &quot;Subido por &quot;+author.firstName+&quot; &quot;+author.lastName+&quot; el &quot;+date;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="expression:Expression" xmi:id="_14unZHhhEfCYb7LRkX4aSg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                <referencedElements xmi:type="process:Document" xmi:id="_14unZXhhEfCYb7LRkX4aSg" name="solicitud_a_Marketing"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_14unZnhhEfCYb7LRkX4aSg" type="ASSIGNMENT"/>
+            </outputs>
+            <outputs xmi:type="expression:Operation" xmi:id="_dFaJqHhfEfCYb7LRkX4aSg">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_dFaJqXhfEfCYb7LRkX4aSg" name="documents" content="documents" type="TYPE_VARIABLE" returnType="java.util.List">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_uVbOAHhhEfCYb7LRkX4aSg" name="documents" multiple="true" dataType="_hmHnZI4TEe6TifhlKGETCQ" className="com.sanms.bonitasanms.model.AlfrescoDocument"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_dFaJqnhfEfCYb7LRkX4aSg" name="newScript()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = docSolicitudFecha;&#xD;&#xA;newDoc.name = 'SOLICITUD DE PIEZA GRÁFICA - ' + solicitud_a_Marketing.getContentFileName()&#xD;&#xA;newDoc.id = solicitud_a_Marketing.contentStorageId.toLong()&#xD;&#xA;newDoc.url = docSolicitudShared&#xD;&#xA;newDoc.caseId = processInstanceId&#xD;&#xA;newDoc.processId = processDefinitionId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
+                <referencedElements xmi:type="process:Data" xmi:id="_W9xgMHhjEfCYb7LRkX4aSg" name="docSolicitudFecha" dataType="_hmHnYY4TEe6TifhlKGETCQ"/>
+                <referencedElements xmi:type="process:Document" xmi:id="_W9xgMXhjEfCYb7LRkX4aSg" name="solicitud_a_Marketing"/>
+                <referencedElements xmi:type="expression:Expression" xmi:id="_W9xgMnhjEfCYb7LRkX4aSg" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <referencedElements xmi:type="expression:Expression" xmi:id="_W9xgM3hjEfCYb7LRkX4aSg" name="processDefinitionId" content="processDefinitionId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_W9xgNHhjEfCYb7LRkX4aSg" name="docSolicitudShared" dataType="_hmHnYY4TEe6TifhlKGETCQ"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_dFaJrHhfEfCYb7LRkX4aSg" type="JAVA_METHOD" expression="add">
+                <inputTypes>java.lang.Object</inputTypes>
+              </operator>
             </outputs>
           </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_7YIEUI4hEe6TifhlKGETCQ">
@@ -2052,9 +2208,11 @@
               </parameters>
             </configuration>
             <outputs xmi:type="expression:Operation" xmi:id="_ORkBzqTaEe6aV_67GHFwFg">
-              <leftOperand xmi:type="expression:Expression" xmi:id="_ORkBz6TaEe6aV_67GHFwFg"/>
-              <rightOperand xmi:type="expression:Expression" xmi:id="_ORkB0KTaEe6aV_67GHFwFg" name="document_id" content="document_id" type="CONNECTOR_OUTPUT_TYPE">
-                <referencedElements xmi:type="definition:Output" xmi:id="_ORkB0aTaEe6aV_67GHFwFg" name="document_id" type="java.lang.String"/>
+              <leftOperand xmi:type="expression:Expression" xmi:id="_ORkBz6TaEe6aV_67GHFwFg" name="docPresupuestoUpload" content="docPresupuestoUpload" type="TYPE_VARIABLE">
+                <referencedElements xmi:type="process:Data" xmi:id="_dos1MHhlEfCYb7LRkX4aSg" name="docPresupuestoUpload" dataType="_hmHnYY4TEe6TifhlKGETCQ"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_ORkB0KTaEe6aV_67GHFwFg" name="newScript()" content="document_id.split(&quot;;&quot;)[0]" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="definition:Output" xmi:id="_dos1MXhlEfCYb7LRkX4aSg" name="document_id" type="java.lang.String"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_ORkB0qTaEe6aV_67GHFwFg" type="ASSIGNMENT"/>
             </outputs>
@@ -2081,6 +2239,160 @@
                 <referencedElements xmi:type="definition:Output" xmi:id="_IyMy3aTWEe6aV_67GHFwFg" name="result" type="java.lang.Object"/>
               </rightOperand>
               <operator xmi:type="expression:Operator" xmi:id="_IyMy3qTWEe6aV_67GHFwFg" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_89VyQHhkEfCYb7LRkX4aSg" name="Compratir Documento1" definitionId="rest-post" event="ON_FINISH" ignoreErrors="true" definitionVersion="1.3.0">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_89VyQXhkEfCYb7LRkX4aSg" definitionId="rest-post" version="1.3.0" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyQnhkEfCYb7LRkX4aSg" key="url">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyQ3hkEfCYb7LRkX4aSg" name="url()" content="parametrosGlobales.alfrescoURL + 'alfresco/api/-default-/public/alfresco/versions/1/shared-links'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true">
+                  <referencedElements xmi:type="process:JavaObjectData" xmi:id="_89VyRHhkEfCYb7LRkX4aSg" name="parametrosGlobales" dataType="_hmHnYo4TEe6TifhlKGETCQ" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyRXhkEfCYb7LRkX4aSg" key="contentType">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyRnhkEfCYb7LRkX4aSg" name="application/json" content="application/json" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyR3hkEfCYb7LRkX4aSg" key="charset">
+                <expression xmi:type="expression:Expression" xmi:id="_89VySHhkEfCYb7LRkX4aSg" name="UTF-8" content="UTF-8" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VySXhkEfCYb7LRkX4aSg" key="urlCookies">
+                <expression xmi:type="expression:TableExpression" xmi:id="_89VySnhkEfCYb7LRkX4aSg"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyS3hkEfCYb7LRkX4aSg" key="urlHeaders">
+                <expression xmi:type="expression:TableExpression" xmi:id="_89VyTHhkEfCYb7LRkX4aSg">
+                  <expressions xmi:type="expression:ListExpression" xmi:id="_89VyTXhkEfCYb7LRkX4aSg">
+                    <expressions xmi:type="expression:Expression" xmi:id="_89VyTnhkEfCYb7LRkX4aSg" name="newScript()" content="'Authorization'" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT"/>
+                    <expressions xmi:type="expression:Expression" xmi:id="_89VyT3hkEfCYb7LRkX4aSg" name="newScript()" content="def user = parametrosGlobales.alfrescoUser&#xD;&#xA;def pass = parametrosGlobales.alfrescoPass&#xD;&#xA;&#xD;&#xA;def cred = user+&quot;:&quot;+pass&#xD;&#xA;&#xD;&#xA;return &quot;Basic &quot;+cred.bytes.encodeBase64().toString()" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                      <referencedElements xmi:type="process:JavaObjectData" xmi:id="_89VyUHhkEfCYb7LRkX4aSg" name="parametrosGlobales" dataType="_hmHnYo4TEe6TifhlKGETCQ" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+                    </expressions>
+                  </expressions>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyUXhkEfCYb7LRkX4aSg" key="body">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyUnhkEfCYb7LRkX4aSg" name="&lt;pattern-expression>" content="{&#xD;&#xA;&#x9;&quot;nodeId&quot;: &quot;${docPresupuestoUpload}&quot;&#xD;&#xA;}" type="TYPE_PATTERN" returnTypeFixed="true">
+                  <referencedElements xmi:type="expression:Expression" xmi:id="_AEf7AHhmEfCYb7LRkX4aSg" name="docPresupuestoUpload" content="docPresupuestoUpload" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                    <referencedElements xmi:type="expression:Expression" xmi:id="_AEf7AXhmEfCYb7LRkX4aSg" name="docPresupuestoUpload" content="docPresupuestoUpload" type="TYPE_VARIABLE">
+                      <referencedElements xmi:type="process:Data" xmi:id="_AEf7AnhmEfCYb7LRkX4aSg" name="docPresupuestoUpload" dataType="_hmHnYY4TEe6TifhlKGETCQ"/>
+                    </referencedElements>
+                  </referencedElements>
+                </expression>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyVnhkEfCYb7LRkX4aSg" key="do_not_follow_redirect">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyV3hkEfCYb7LRkX4aSg" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyWHhkEfCYb7LRkX4aSg" key="ignore_body">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyWXhkEfCYb7LRkX4aSg" name="false" content="false" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyWnhkEfCYb7LRkX4aSg" key="TLS">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyW3hkEfCYb7LRkX4aSg" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyXHhkEfCYb7LRkX4aSg" key="hostname_verifier">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyXXhkEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyXnhkEfCYb7LRkX4aSg" key="trust_store_file">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyX3hkEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyYHhkEfCYb7LRkX4aSg" key="trust_store_password">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyYXhkEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyYnhkEfCYb7LRkX4aSg" key="key_store_file">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyY3hkEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyZHhkEfCYb7LRkX4aSg" key="key_store_password">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyZXhkEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyZnhkEfCYb7LRkX4aSg" key="auth_type">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyZ3hkEfCYb7LRkX4aSg" name="NONE" content="NONE" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyaHhkEfCYb7LRkX4aSg" key="auth_username">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyaXhkEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyanhkEfCYb7LRkX4aSg" key="auth_password">
+                <expression xmi:type="expression:Expression" xmi:id="_89Vya3hkEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VybHhkEfCYb7LRkX4aSg" key="auth_host">
+                <expression xmi:type="expression:Expression" xmi:id="_89VybXhkEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VybnhkEfCYb7LRkX4aSg" key="auth_port">
+                <expression xmi:type="expression:Expression" xmi:id="_89Vyb3hkEfCYb7LRkX4aSg" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VycHhkEfCYb7LRkX4aSg" key="auth_realm">
+                <expression xmi:type="expression:Expression" xmi:id="_89VycXhkEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VycnhkEfCYb7LRkX4aSg" key="auth_preemptive">
+                <expression xmi:type="expression:Expression" xmi:id="_89Vyc3hkEfCYb7LRkX4aSg" name="true" content="true" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VydHhkEfCYb7LRkX4aSg" key="proxy_protocol">
+                <expression xmi:type="expression:Expression" xmi:id="_89VydXhkEfCYb7LRkX4aSg" name="HTTP" content="HTTP" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VydnhkEfCYb7LRkX4aSg" key="proxy_host">
+                <expression xmi:type="expression:Expression" xmi:id="_89Vyd3hkEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyeHhkEfCYb7LRkX4aSg" key="proxy_port">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyeXhkEfCYb7LRkX4aSg" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyenhkEfCYb7LRkX4aSg" key="proxy_username">
+                <expression xmi:type="expression:Expression" xmi:id="_89Vye3hkEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyfHhkEfCYb7LRkX4aSg" key="proxy_password">
+                <expression xmi:type="expression:Expression" xmi:id="_89VyfXhkEfCYb7LRkX4aSg" content="" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VyfnhkEfCYb7LRkX4aSg" key="socket_timeout_ms">
+                <expression xmi:type="expression:Expression" xmi:id="_89Vyf3hkEfCYb7LRkX4aSg" name="60000" content="60000" returnType="java.lang.Integer" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VygHhkEfCYb7LRkX4aSg" key="connection_timeout_ms">
+                <expression xmi:type="expression:Expression" xmi:id="_89VygXhkEfCYb7LRkX4aSg" name="60000" content="60000" returnType="java.lang.Integer" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_89VygnhkEfCYb7LRkX4aSg" key="trust_strategy">
+                <expression xmi:type="expression:Expression" xmi:id="_89Vyg3hkEfCYb7LRkX4aSg" name="DEFAULT" content="DEFAULT" returnTypeFixed="true"/>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_89VyhHhkEfCYb7LRkX4aSg">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_89VyhXhkEfCYb7LRkX4aSg" name="docPresupuestoShared" content="docPresupuestoShared" type="TYPE_VARIABLE">
+                <referencedElements xmi:type="process:Data" xmi:id="_AEhJIHhmEfCYb7LRkX4aSg" name="docPresupuestoShared" dataType="_hmHnYY4TEe6TifhlKGETCQ"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_89Vyh3hkEfCYb7LRkX4aSg" name="newScript()" content="parametrosGlobales.alfrescoURL + &quot;share/s/&quot;+bodyAsObject.entry.id" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="definition:Output" xmi:id="_89VyiHhkEfCYb7LRkX4aSg" name="bodyAsObject" type="java.lang.Object"/>
+                <referencedElements xmi:type="process:JavaObjectData" xmi:id="_89VyiXhkEfCYb7LRkX4aSg" name="parametrosGlobales" dataType="_hmHnYo4TEe6TifhlKGETCQ" className="com.sanms.bonitasanms.model.GlobalParameters"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_89VyinhkEfCYb7LRkX4aSg" type="ASSIGNMENT"/>
+            </outputs>
+          </connectors>
+          <connectors xmi:type="process:Connector" xmi:id="_8-r2EHhkEfCYb7LRkX4aSg" name="Agregar Documento1" definitionId="scripting-groovy-script" event="ON_FINISH" ignoreErrors="true" definitionVersion="1.0.1">
+            <configuration xmi:type="connectorconfiguration:ConnectorConfiguration" xmi:id="_8-r2EXhkEfCYb7LRkX4aSg" definitionId="scripting-groovy-script" version="1.0.1" modelVersion="7.12.0-004">
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_8-r2EnhkEfCYb7LRkX4aSg" key="script">
+                <expression xmi:type="expression:Expression" xmi:id="_8-r2E3hkEfCYb7LRkX4aSg" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_8-r2FHhkEfCYb7LRkX4aSg" key="variables">
+                <expression xmi:type="expression:Expression" xmi:id="_8-r2FXhkEfCYb7LRkX4aSg" returnType="java.util.List" returnTypeFixed="true"/>
+              </parameters>
+              <parameters xmi:type="connectorconfiguration:ConnectorParameter" xmi:id="_8-r2FnhkEfCYb7LRkX4aSg" key="fakeScriptExpression">
+                <expression xmi:type="expression:Expression" xmi:id="_8-r2F3hkEfCYb7LRkX4aSg" name="newScript()" content="return &quot; &quot;&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object" returnTypeFixed="true"/>
+              </parameters>
+            </configuration>
+            <outputs xmi:type="expression:Operation" xmi:id="_8-r2GHhkEfCYb7LRkX4aSg">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_8-r2GXhkEfCYb7LRkX4aSg" name="docPresupuestoFecha" content="docPresupuestoFecha" type="TYPE_VARIABLE">
+                <referencedElements xmi:type="process:Data" xmi:id="_KgrmAHhmEfCYb7LRkX4aSg" name="docPresupuestoFecha" dataType="_hmHnYY4TEe6TifhlKGETCQ"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_8-r2G3hkEfCYb7LRkX4aSg" name="newScript()" content="def author = apiAccessor.getIdentityAPI().getUser(presupuesto_de_Marketing.author)&#xD;&#xA;def date = presupuesto_de_Marketing.creationDate.format(&quot;dd/MM/yyyy 'a las' hh:mm:ss a&quot;)&#xD;&#xA;return &quot;Subido por &quot;+author.firstName+&quot; &quot;+author.lastName+&quot; el &quot;+date;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT">
+                <referencedElements xmi:type="expression:Expression" xmi:id="_KgrmAXhmEfCYb7LRkX4aSg" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+                <referencedElements xmi:type="process:Document" xmi:id="_KgrmAnhmEfCYb7LRkX4aSg" name="presupuesto_de_Marketing"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_8-r2HnhkEfCYb7LRkX4aSg" type="ASSIGNMENT"/>
+            </outputs>
+            <outputs xmi:type="expression:Operation" xmi:id="_8-r2H3hkEfCYb7LRkX4aSg">
+              <leftOperand xmi:type="expression:Expression" xmi:id="_8-r2IHhkEfCYb7LRkX4aSg" name="documents" content="documents" type="TYPE_VARIABLE" returnType="java.util.List">
+                <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_8-r2IXhkEfCYb7LRkX4aSg" name="documents" multiple="true" dataType="_hmHnZI4TEe6TifhlKGETCQ" className="com.sanms.bonitasanms.model.AlfrescoDocument"/>
+              </leftOperand>
+              <rightOperand xmi:type="expression:Expression" xmi:id="_8-r2InhkEfCYb7LRkX4aSg" name="newScript()" content="import com.sanms.bonitasanms.model.AlfrescoDocument&#xD;&#xA;&#xD;&#xA;def newDoc = new AlfrescoDocument()&#xD;&#xA;newDoc.author = docPresupuestoFecha;&#xD;&#xA;newDoc.name = 'PRESUPUESTO DE PIEZA GRÁFICA - ' + presupuesto_de_Marketing.getContentFileName()&#xD;&#xA;newDoc.id = presupuesto_de_Marketing.contentStorageId.toLong()&#xD;&#xA;newDoc.url = docPresupuestoShared&#xD;&#xA;newDoc.caseId = processInstanceId&#xD;&#xA;newDoc.processId = processDefinitionId&#xD;&#xA;&#xD;&#xA;return newDoc&#xD;&#xA;" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object">
+                <referencedElements xmi:type="expression:Expression" xmi:id="_KgrmA3hmEfCYb7LRkX4aSg" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <referencedElements xmi:type="expression:Expression" xmi:id="_KgrmBHhmEfCYb7LRkX4aSg" name="processDefinitionId" content="processDefinitionId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_KgrmBXhmEfCYb7LRkX4aSg" name="docPresupuestoFecha" dataType="_hmHnYY4TEe6TifhlKGETCQ"/>
+                <referencedElements xmi:type="process:Document" xmi:id="_KgrmBnhmEfCYb7LRkX4aSg" name="presupuesto_de_Marketing"/>
+                <referencedElements xmi:type="process:Data" xmi:id="_KgrmB3hmEfCYb7LRkX4aSg" name="docPresupuestoShared" dataType="_hmHnYY4TEe6TifhlKGETCQ"/>
+              </rightOperand>
+              <operator xmi:type="expression:Operator" xmi:id="_8-r2KHhkEfCYb7LRkX4aSg" type="JAVA_METHOD" expression="add">
+                <inputTypes>java.lang.Object</inputTypes>
+              </operator>
             </outputs>
           </connectors>
           <operations xmi:type="expression:Operation" xmi:id="_fKrOwY4vEe66pp47mjXXNA">
@@ -3436,6 +3748,27 @@
           <referencedElements xmi:type="expression:Expression" xmi:id="_B5AFInfPEfCyzomY_nSwJw" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
         </defaultValue>
       </data>
+      <data xmi:type="process:Data" xmi:id="_NFKOkHheEfCYb7LRkX4aSg" name="docSolicitudUpload" dataType="_hmHnYY4TEe6TifhlKGETCQ">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_NFKOkXheEfCYb7LRkX4aSg" content=""/>
+      </data>
+      <data xmi:type="process:Data" xmi:id="_P6akcHheEfCYb7LRkX4aSg" name="docSolicitudFecha" dataType="_hmHnYY4TEe6TifhlKGETCQ">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_P6akcXheEfCYb7LRkX4aSg" content=""/>
+      </data>
+      <data xmi:type="process:Data" xmi:id="_R9LtcHheEfCYb7LRkX4aSg" name="docSolicitudShared" dataType="_hmHnYY4TEe6TifhlKGETCQ">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_R9LtcXheEfCYb7LRkX4aSg" content=""/>
+      </data>
+      <data xmi:type="process:BusinessObjectData" xmi:id="_TW2ZoHhfEfCYb7LRkX4aSg" name="documents" multiple="true" dataType="_hmHnZI4TEe6TifhlKGETCQ" className="com.sanms.bonitasanms.model.AlfrescoDocument">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_TW2ZoXhfEfCYb7LRkX4aSg" name="" content="" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Object"/>
+      </data>
+      <data xmi:type="process:Data" xmi:id="_BphNgHhlEfCYb7LRkX4aSg" name="docPresupuestoFecha" dataType="_hmHnYY4TEe6TifhlKGETCQ">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_BphNgXhlEfCYb7LRkX4aSg" content=""/>
+      </data>
+      <data xmi:type="process:Data" xmi:id="_CXWj4HhlEfCYb7LRkX4aSg" name="docPresupuestoShared" dataType="_hmHnYY4TEe6TifhlKGETCQ">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_CXWj4XhlEfCYb7LRkX4aSg" content=""/>
+      </data>
+      <data xmi:type="process:Data" xmi:id="_DSfWcHhlEfCYb7LRkX4aSg" name="docPresupuestoUpload" dataType="_hmHnYY4TEe6TifhlKGETCQ">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_DSfWcXhlEfCYb7LRkX4aSg" content=""/>
+      </data>
       <formMapping xmi:type="process:FormMapping" xmi:id="_hmHnRI4TEe6TifhlKGETCQ">
         <targetForm xmi:type="expression:Expression" xmi:id="_dhrkkI4XEe6TifhlKGETCQ" name="mrktRequest" content="a077201c-dd21-4aa3-864d-769605e73f8b" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
       </formMapping>
@@ -3974,7 +4307,6 @@
         <parameters xmi:type="parameter:Parameter" xmi:id="_Jj7Wosm1Ee6E2e9r2SNh2g" name="gruposAnaMarketing" typeClassname="java.lang.String"/>
       </configurations>
       <parameters xmi:type="parameter:Parameter" xmi:id="_RF6WcKTLEe6aV_67GHFwFg" name="alfrescoPresupuesto" typeClassname="java.lang.String"/>
-      <parameters xmi:type="parameter:Parameter" xmi:id="_SHB1MKTLEe6aV_67GHFwFg" name="alfrescoInforme" typeClassname="java.lang.String"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_rz2jQKTMEe6aV_67GHFwFg" name="alfrescoSolicitud" typeClassname="java.lang.String"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_9Rw0ELGPEe6FCsqUyueE2w" name="notificationTimer" typeClassname="java.lang.Integer"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_i5tBYMdrEe6ItJgBL5ViLQ" name="gruposAnaMarketing" typeClassname="java.lang.String"/>
